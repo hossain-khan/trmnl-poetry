@@ -9,7 +9,9 @@ A [TRMNL](https://trmnl.com) e-ink plugin that displays public-domain English po
 - **Zero API Keys Required**: Polls `https://poetrydb.org` directly for classic public-domain poems.
 - **Poet Metadata & Literary Stats**: A Node 24 serverless transform ([`src/transform.js`](src/transform.js)) enriches each poem with `/author/{name}/info` (lifespan, nationality, literary period, and top themes) plus computed line and word counts.
 - **Multi-Device & Multi-View Layouts**: Tailored for all 4 TRMNL views (`full`, `half_horizontal`, `half_vertical`, `quadrant`), landscape & portrait orientations, and e-ink resolutions (TRMNL OG `800×480`, TRMNL X `1040×780`, Frame `2560×1440`, Kindle).
-- **Line-Count-Safe Typography**: Automatically scales verse typography and line spacing by poem length while filtering by maximum line count.
+- **Stanza-Aware Excerpts**: The transform splits poems into stanzas; compact views show complete lines followed by an honest “N more lines” notice instead of ellipsis clamping or mid-word cuts.
+- **Device-Aware Typography**: Adapts verse size and line budgets by line count, device width (`trmnl.device.width`), and orientation. TRMNL Frame gets its own large-type ramp, and portrait `half_vertical`/`quadrant` slots become full poetry columns rather than squeezed postcards.
+- **Line-Count-Safe Typography**: Automatically scales verse typography and line spacing by poem length and longest line while filtering by maximum line count.
 
 ## Custom Fields
 
@@ -17,7 +19,7 @@ A [TRMNL](https://trmnl.com) e-ink plugin that displays public-domain English po
 | :--- | :--- | :--- | :--- |
 | **Maximum Poem Length** (`max_lines`) | `select` | `14` | Filter poems up to `8`, `14`, or `20` lines |
 | **Filter by Poet** (`author`) | `string` | *(blank)* | Optional poet name (e.g., `Emily Dickinson`, `William Shakespeare`) |
-| **Poem Alignment** (`text_alignment`) | `select` | `left` | Book Page (`left`) or `center` alignment |
+| **Poem Alignment** (`text_alignment`) | `select` | `center` | Book Page (`left`) or `center` alignment |
 | **Show Line Count** (`show_metadata`) | `boolean` | `true` | Show/hide poet metadata, line count, and word count |
 | **Custom Plugin Title** (`custom_title`) | `string` | `Daily Poem` | Optional title bar override |
 

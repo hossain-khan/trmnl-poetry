@@ -30,18 +30,31 @@ async function run(input) {
     .split(/\s+/)
     .filter(Boolean).length;
 
-  let stanzaCount = 1;
-  let inBlank = false;
+  // Split the poem on blank lines so views can show complete stanzas instead of
+  // clamping at an arbitrary character or line boundary.
+  const stanzas = [];
+  let currentStanza = [];
   for (const line of lines) {
     if (String(line).trim() === "") {
-      if (!inBlank) {
-        stanzaCount += 1;
-        inBlank = true;
+      if (currentStanza.length > 0) {
+        stanzas.push(currentStanza);
+        currentStanza = [];
       }
     } else {
-      inBlank = false;
+      currentStanza.push(line);
     }
   }
+  if (currentStanza.length > 0) {
+    stanzas.push(currentStanza);
+  }
+  if (stanzas.length === 0) {
+    stanzas.push([]);
+  }
+
+  const longestLineLength = lines.reduce(
+    (longest, line) => Math.max(longest, String(line).trim().length),
+    0
+  );
 
   let authorInfo = input.author_info || null;
 
@@ -83,7 +96,10 @@ async function run(input) {
       lines,
       linecount: lineCount,
       word_count: wordCount,
-      stanza_count: stanzaCount,
+      stanza_count: stanzas.length,
+      stanzas,
+      first_stanza: stanzas[0],
+      longest_line_length: longestLineLength,
     },
     author_info: authorInfo,
   };

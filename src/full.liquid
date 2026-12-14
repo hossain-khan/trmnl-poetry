@@ -2,24 +2,23 @@
   FULL.LIQUID - Inverse Plaque (with Poet Bio) + Framed Book Page
 {% endcomment %}
 
-<div class="layout layout--col gap--medium lg:gap--large">
+<div class="layout layout--col {{ layout_gap_class }}">
   {% if has_poem %}
-  <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium lg:gap--large w--full h--full w--min-0">
+  <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 {{ layout_gap_class }} w--full h--full w--min-0">
     {% comment %} Left Dark Plaque (Landscape) / Top Banner (Portrait) {% endcomment %}
-    <div class="col--span-4 inverse rounded p--4 md:p--5 lg:p--6 flex flex--col flex--center-y gap--small lg:gap--medium w--full w--max-full w--min-0 {{ align_class }}">
+    <div class="col--span-4 inverse rounded {{ plaque_pad_class }} {{ plaque_flex_class }} gap--small lg:gap--medium w--full w--max-full w--min-0 {{ align_class }}">
       <div class="flex flex--col gap--xsmall lg:gap--small w--full w--max-full w--min-0">
         <div>
-          <img class="image image--adaptive w--5 h--5 lg:w--6 lg:h--6" src="{{ quote_icon_data_uri }}" alt="" />
+          <img class="{{ plaque_quote_class }}" src="{{ quote_icon_data_uri }}" alt="" />
         </div>
-        {% assign title_len = poem_title | size %}
-        <span class="title {% if title_len > 35 %}title--small md:title--base lg:title--large{% else %}title--base md:title--large lg:title--xlarge{% endif %} w--full w--max-full w--min-0" data-clamp="5" data-clamp-lg="6">
+        <span class="title {{ plaque_title_class }} w--full w--max-full w--min-0" data-clamp="5" data-clamp-lg="6">
           {{ poem_title }}
         </span>
-        <span class="description lg:description--large w--full w--max-full w--min-0" data-clamp="2">
+        <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="2">
           <em>by {{ poem_author }}</em>
         </span>
         {% if show_metadata and author_lifespan != blank or author_nationality != blank %}
-        <span class="label label--small lg:label--base w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
+        <span class="{{ plaque_meta_class }} {{ label_align_class }} w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
           {{ author_lifespan }}{% if author_lifespan != blank and author_nationality != blank %} · {% endif %}{{ author_nationality }}
         </span>
         {% endif %}
@@ -28,18 +27,18 @@
       {% if show_metadata %}
       <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0 {{ align_class }}">
         {% if author_period != blank %}
-        <span class="label label--small w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
+        <span class="{{ plaque_meta_class }} {{ label_align_class }} w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
           {{ author_period }}
         </span>
         {% endif %}
         {% if author_themes != blank %}
-        <span class="label label--small w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
+        <span class="{{ plaque_meta_class }} {{ label_align_class }} w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
           {{ author_themes }}
         </span>
         {% endif %}
         <div class="divider"></div>
         <div>
-          <span class="label label--small lg:label--base {{ align_class }}">
+          <span class="{{ plaque_stat_class }} {{ label_align_class }} {{ align_class }}">
             {{ actual_line_count }} LINES{% if poem_word_count > 0 %} · {{ poem_word_count }} WORDS{% endif %}
           </span>
         </div>
@@ -48,7 +47,7 @@
     </div>
 
     {% comment %} Right Reading Pane: Framed Book Page {% endcomment %}
-    <div class="col--span-8 outline p--4 md:p--5 lg:p--6 flex flex--col flex--center-y {% if actual_line_count > 14 %}gap--none{% else %}gap--xsmall lg:gap--small{% endif %} w--full h--full w--max-full w--min-0 {{ align_class }}">
+    <div class="col--span-8 outline {{ reading_pad_class }} flex flex--col flex--center-y {{ full_verse_gap_class }} w--full h--full w--max-full w--min-0 {{ align_class }}"{% if actual_line_count <= 14 %} data-pixel-perfect="true"{% endif %}>
       {% for line in poem_lines %}
         {% assign trimmed_line = line | strip %}
         {% if trimmed_line == "" %}
