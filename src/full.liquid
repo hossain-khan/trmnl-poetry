@@ -11,7 +11,8 @@
         <div>
           <img class="image image--adaptive w--5 h--5 lg:w--6 lg:h--6" src="{{ quote_icon_data_uri }}" alt="" />
         </div>
-        <span class="title title--base md:title--large lg:title--xlarge w--full w--max-full w--min-0" data-clamp="4" data-clamp-lg="5">
+        {% assign title_len = poem_title | size %}
+        <span class="title {% if title_len > 35 %}title--small md:title--base lg:title--large{% else %}title--base md:title--large lg:title--xlarge{% endif %} w--full w--max-full w--min-0" data-clamp="5" data-clamp-lg="6">
           {{ poem_title }}
         </span>
         <span class="description lg:description--large w--full w--max-full w--min-0" data-clamp="2">

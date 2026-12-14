@@ -4,8 +4,9 @@
 
 <div class="layout layout--col gap--small lg:gap--medium">
   {% if has_poem %}
-  <div class="inverse rounded p--3 lg:p--4 flex flex--col gap--xsmall w--full w--max-full w--min-0 {{ align_class }}">
-    <span class="title title--small md:title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2">
+  {% assign title_len = poem_title | size %}
+  <div class="inverse rounded p--3 lg:p--4 flex flex--col gap--xsmall no-shrink w--full w--max-full w--min-0 {{ align_class }}">
+    <span class="title {% if title_len > 35 %}title--small lg:title--base{% else %}title--small md:title--base lg:title--large{% endif %} w--full w--max-full w--min-0" data-clamp="2">
       {{ poem_title }}
     </span>
     <span class="description w--full w--max-full w--min-0" data-clamp="1">
@@ -13,8 +14,8 @@
     </span>
   </div>
 
-  <div class="outline p--3 lg:p--4 flex flex--col flex--center-y gap--none w--full h--full w--max-full w--min-0 {{ align_class }}">
-    {% for line in poem_lines limit: 11 %}
+  <div class="outline p--3 lg:p--4 flex flex--col flex--center-y gap--none grow w--full w--max-full w--min-0 {{ align_class }}">
+    {% for line in poem_lines limit: 14 %}
       {% assign trimmed_line = line | strip %}
       {% if trimmed_line == "" %}
         <span class="{{ vert_verse_class }} w--full w--max-full w--min-0">&nbsp;</span>
@@ -22,9 +23,9 @@
         <span class="{{ vert_verse_class }} w--full w--max-full w--min-0">{{ line }}</span>
       {% endif %}
     {% endfor %}
-    {% if actual_line_count > 11 %}
+    {% if actual_line_count > 14 %}
       <span class="label label--small text--gray-30 1bit:text--black w--full w--max-full w--min-0">
-        ... +{{ actual_line_count | minus: 11 }} more lines
+        ... +{{ actual_line_count | minus: 14 }} more lines
       </span>
     {% endif %}
   </div>
