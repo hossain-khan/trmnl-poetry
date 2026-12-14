@@ -18,9 +18,8 @@ custom_fields:
   name: About This Plugin
   field_type: author_bio
   category: life
+  email_address: trmnl@hossain.dev
   description: Displays a public-domain poem from PoetryDB with adaptive book-page typography for every TRMNL screen size. Works best with a daily (1440m) or hourly (60m) refresh interval.
-  github_url: https://github.com/hossain-khan/trmnl-poetry
-  learn_more_url: https://github.com/thundercomb/poetrydb
 - keyname: max_lines
   field_type: select
   name: Maximum Poem Length
@@ -40,11 +39,11 @@ custom_fields:
 - keyname: text_alignment
   field_type: select
   name: Poem Alignment
-  description: Choose classic left-aligned book layout or centered verse
+  description: Choose centered verse or left-aligned book layout
   options:
-  - Book Page (Left): left
   - Centered: center
-  default: left
+  - Book Page (Left): left
+  default: center
   optional: true
 - keyname: show_metadata
   field_type: boolean

@@ -9,7 +9,7 @@
 
 {% assign author_filter = trmnl.plugin_settings.custom_fields_values.author | default: "" | strip %}
 {% assign max_lines_pref = trmnl.plugin_settings.custom_fields_values.max_lines | default: "14" %}
-{% assign text_alignment = trmnl.plugin_settings.custom_fields_values.text_alignment | default: "left" %}
+{% assign text_alignment = trmnl.plugin_settings.custom_fields_values.text_alignment | default: "center" %}
 
 {% if text_alignment == "center" %}
   {% assign align_class = "text--center" %}

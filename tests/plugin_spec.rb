@@ -36,7 +36,7 @@ RSpec.describe 'Daily Poem' do
     {
       'max_lines' => '14',
       'author' => '',
-      'text_alignment' => 'left',
+      'text_alignment' => 'center',
       'show_metadata' => 'true',
       'custom_title' => 'Daily Poem'
     }
