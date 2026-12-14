@@ -166,7 +166,7 @@
 {% endcomment %}
 {% assign plaque_title_class = "title--base md:title--large lg:title--xlarge" %}
 {% assign half_h_title_class = "title--small lg:title--base" %}
-{% assign vert_title_class = "title--small md:title--base lg:title--large" %}
+{% assign vert_title_class = "title--small md:title--base" %}
 {% assign quad_title_class = "title--small" %}
 {% if title_len > 35 %}
   {% assign plaque_title_class = "title--small md:title--base lg:title--large" %}
@@ -178,10 +178,10 @@
 {% assign plaque_quote_class = "image image--adaptive w--5 h--5 lg:w--6 lg:h--6" %}
 {% assign quad_author_class = "label label--small lg:label--base label--outline" %}
 {% assign plaque_pad_class = "p--4 md:p--5 lg:p--6" %}
-{% assign compact_pad_class = "p--3 lg:p--4" %}
+{% assign compact_pad_class = "p--3" %}
 {% assign card_pad_class = "p--3 lg:p--4" %}
 {% assign layout_gap_class = "gap--medium lg:gap--large" %}
-{% assign view_gap_class = "gap--small lg:gap--medium" %}
+{% assign view_gap_class = "gap--small" %}
 {% assign half_h_gap_class = "gap--medium" %}
 {% assign quad_gap_class = "gap--xsmall lg:gap--small" %}
 {% assign full_verse_gap_class = "gap--xsmall lg:gap--small" %}
@@ -226,7 +226,7 @@
 {% assign quad_line_limit = 4 %}
 {% if is_x %}
   {% assign half_h_excerpt_limit = 10 %}
-  {% assign vert_line_limit = 20 %}
+  {% assign vert_line_limit = 10 %}
   {% assign quad_line_limit = 10 %}
 {% endif %}
 {% if is_portrait %}
@@ -235,13 +235,9 @@
   {% assign quad_line_limit = 6 %}
   {% if is_x %}
     {% assign half_h_excerpt_limit = 12 %}
-    {% assign vert_line_limit = 20 %}
+    {% assign vert_line_limit = 12 %}
     {% assign quad_line_limit = 12 %}
   {% endif %}
-{% endif %}
-
-{% if is_x and is_portrait and actual_line_count <= 14 %}
-  {% assign vert_verse_class = "description--xlarge" %}
 {% endif %}
 
 {% assign quad_shown_count = first_stanza_lines.size | at_most: quad_line_limit %}

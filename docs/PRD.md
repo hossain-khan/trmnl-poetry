@@ -103,7 +103,7 @@ Each of the 4 TRMNL views uses a purpose-built layout rather than naively scalin
 - `src/shared.liquid`: Poem data resolution (`data[0]`), 404/empty guards, responsive typography helpers, inline book/quill SVG icon, and reusable partials (`poem_header`, `poem_lines`, `empty_poem_state`).
 - `src/full.liquid`, `src/half_horizontal.liquid`, `src/half_vertical.liquid`, `src/quadrant.liquid`: Responsive view templates.
 - `.trmnlp.yml` & `assets/demo/sample-data.json`: Local preview and demo payload using real PoetryDB data.
-- `tests/plugin_spec.rb`: RSpec + headless browser coverage across `og_png`, `og_bwry`, `v2`, `frame`, and `amazon_kindle_2024` (landscape & portrait, all 4 views), including short poems, 14-line sonnets, long lines, 404 empty state, and custom field toggles.
+- `tests/plugin_spec.rb`: RSpec + headless browser coverage across `og_png`, `og_bwry`, `v2`, `frame`, and `amazon_kindle_2024` (landscape & portrait, all 4 views), including 4-line, 8-line two-stanza, 14-line, 6-long-line, 20-line, unbreakable-word, no-author-bio, left-aligned, 404/no-match, unavailable/error, and toggled-metadata scenarios, plus a large text scale matrix (`text_scale: large`).
 
 ---
 

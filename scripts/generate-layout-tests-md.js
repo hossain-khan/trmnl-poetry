@@ -26,6 +26,8 @@ const DEVICE_ORIENTATIONS = [
   { device: 'v2', orientation: 'portrait', label: 'TRMNL X (`v2`) — Portrait (780×1040)' },
   { device: 'frame', orientation: 'landscape', label: 'TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)' },
   { device: 'frame', orientation: 'portrait', label: 'TRMNL Frame (`frame` / `color-6a`) — Portrait (1440×2560)' },
+  { device: 'amazon_kindle_2024', orientation: 'landscape', label: 'Amazon Kindle 2024 (`amazon_kindle_2024`) — Landscape (800×480 CSS, 4-bit)' },
+  { device: 'amazon_kindle_2024', orientation: 'portrait', label: 'Amazon Kindle 2024 (`amazon_kindle_2024`) — Portrait (480×800 CSS, 4-bit)' },
 ];
 
 // Matches: "... data variation scenarios [scenario_id] Scenario Label renders on device (orientation, view)"

@@ -239,6 +239,130 @@ RSpec.describe 'Daily Poem' do
         expected_text: 'One line of verse to fill the page,'
       },
       {
+        id: 'eight_lines_two_stanzas',
+        label: 'Eight lines in two stanzas (max_lines = 8)',
+        payload: {
+          'status' => 200,
+          'author_info' => {
+            'name' => 'A. Poet',
+            'lifespan' => '1800–1880',
+            'nationality' => 'English',
+            'period' => '19th century',
+            'themes' => %w[time memory hope]
+          },
+          'data' => [
+            {
+              'title' => 'Eight Lines in Two Stanzas',
+              'author' => 'A. Poet',
+              'linecount' => '8',
+              'lines' => [
+                'First stanza line one,',
+                'First stanza line two,',
+                'First stanza line three,',
+                'First stanza line four.',
+                '',
+                'Second stanza line one,',
+                'Second stanza line two,',
+                'Second stanza line three,',
+                'Second stanza line four.'
+              ]
+            }
+          ]
+        },
+        fields: { 'max_lines' => '8' },
+        expected_text: 'First stanza line one,'
+      },
+      {
+        id: 'no_author_info',
+        label: 'Poem with no author biography',
+        payload: {
+          'status' => 200,
+          'data' => [
+            {
+              'title' => 'Orphaned Verse',
+              'author' => 'A. Poet',
+              'linecount' => '4',
+              'lines' => [
+                'A poem with no biography,',
+                'Still finds its way to light,',
+                'No lifespan and no period,',
+                'Just lines to read at night.'
+              ]
+            }
+          ]
+        },
+        mocks: {
+          'https://poetrydb.org/author/A.%20Poet/info' => {
+            json: { 'status' => 404, 'reason' => 'Not found' }
+          }
+        },
+        fields: {},
+        expected_text: 'A poem with no biography,'
+      },
+      {
+        id: 'unavailable_error',
+        label: 'PoetryDB error / poem unavailable',
+        payload: { 'status' => 500, 'reason' => 'PoetryDB unavailable' },
+        fields: {},
+        expected_text: 'Poem Unavailable'
+      },
+      {
+        id: 'unbreakable_word',
+        label: 'Unbreakable long token',
+        payload: {
+          'status' => 200,
+          'author_info' => {
+            'name' => 'A. Poet',
+            'lifespan' => '1800–1880',
+            'nationality' => 'English',
+            'period' => '19th century',
+            'themes' => %w[language form]
+          },
+          'data' => [
+            {
+              'title' => 'An Unbreakable Word',
+              'author' => 'A. Poet',
+              'linecount' => '2',
+              'lines' => [
+                'Pneumonoultramicroscopicsilicovolcanoconiosis',
+                'ends the line.'
+              ]
+            }
+          ]
+        },
+        fields: {},
+        expected_text: 'Pneumonoultramicroscopicsilicovolcanoconiosis'
+      },
+      {
+        id: 'left_aligned',
+        label: 'Left-aligned book-page verse',
+        payload: {
+          'status' => 200,
+          'author_info' => {
+            'name' => 'Emily Dickinson',
+            'lifespan' => '1830–1886',
+            'nationality' => 'American',
+            'period' => '19th century',
+            'themes' => %w[nature death faith]
+          },
+          'data' => [
+            {
+              'title' => 'A sloop of amber slips away',
+              'author' => 'Emily Dickinson',
+              'linecount' => '4',
+              'lines' => [
+                'A sloop of amber slips away',
+                'Upon an ether sea,',
+                'And wrecks in peace a purple tar,',
+                'The son of ecstasy.'
+              ]
+            }
+          ]
+        },
+        fields: { 'text_alignment' => 'left' },
+        expected_text: 'A sloop of amber slips away'
+      },
+      {
         id: 'centered_toggled',
         label: 'Centered verse alignment with hidden metadata',
         payload: nil,
@@ -247,7 +371,7 @@ RSpec.describe 'Daily Poem' do
       }
     ]
 
-    targets = %w[og_png og_bwry v2 frame]
+    targets = %w[og_png og_bwry v2 frame amazon_kindle_2024]
 
     scenarios.each do |scenario|
       context "[#{scenario[:id]}] #{scenario[:label]}" do
@@ -261,7 +385,10 @@ RSpec.describe 'Daily Poem' do
                   device:,
                   orientation:,
                   variables: vars,
-                  custom_fields: custom_fields.merge(scenario[:fields])
+                  custom_fields: custom_fields.merge(scenario[:fields]),
+                  mocks: {
+                    'https://poetrydb.org/author/Michael%20Drayton/info' => { json: author_info_sample }
+                  }.merge(scenario[:mocks] || {})
                 }
                 render_opts[:palette] = 'color-6a' if device == 'frame'
                 screen = trmnl.render(**render_opts)
@@ -269,6 +396,18 @@ RSpec.describe 'Daily Poem' do
                 if scenario[:id] == 'short_poem'
                   expect(screen.text).to include('The son of ecstasy.')
                   expect(screen.text).not_to include('…')
+                end
+                if scenario[:id] == 'eight_lines_two_stanzas'
+                  expect(screen.text).to include('First stanza line four.')
+                  if %w[half_horizontal quadrant].include?(view)
+                    expect(screen.text).to include('4 more lines')
+                    expect(screen.text).not_to include('Second stanza line one,')
+                  else
+                    expect(screen.text).to include('Second stanza line three,')
+                  end
+                end
+                if scenario[:id] == 'unavailable_error'
+                  expect(screen.text).to include('UNAVAILABLE')
                 end
                 if scenario[:id] == 'twenty_lines' && view == 'full'
                   expect(screen.text).to include('A twentieth to keep the dream.')
@@ -278,6 +417,32 @@ RSpec.describe 'Daily Poem' do
                 expect(screen).to have_no_problems
               end
             end
+          end
+        end
+      end
+    end
+  end
+
+  context 'large text scale matrix' do
+    %w[og_png og_bwry v2 frame amazon_kindle_2024].each do |device|
+      %w[landscape portrait].each do |orientation|
+        %w[full half_horizontal half_vertical quadrant].each do |view|
+          it "renders on #{device} (#{orientation}, #{view}) at large text scale" do
+            render_opts = {
+              view:,
+              device:,
+              orientation:,
+              text_scale: 'large',
+              variables: { 'data' => sample_data },
+              custom_fields:,
+              mocks: { 'https://poetrydb.org/author/Michael%20Drayton/info' => { json: author_info_sample } }
+            }
+            render_opts[:palette] = 'color-6a' if device == 'frame'
+            screen = trmnl.render(**render_opts)
+            expect(screen.text).to include('Into these Loves who but for Passion looks,')
+            expect(screen).to have_no_cut_text
+            expect(screen).to have_no_overflow
+            expect(screen).to have_no_problems
           end
         end
       end

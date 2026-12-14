@@ -2,6 +2,24 @@
 // Enriches PoetryDB's random poem with poet biography/metadata from `/author/{name}/info`
 // and derived literary metrics (word_count, stanza_count).
 
+const WORD_BREAK_CHUNK = 16;
+
+// Long unbreakable tokens (unusual words, URLs) can exceed a narrow view's
+// text box. Insert <wbr> at safe boundaries for display; metrics stay based on
+// the raw line so line lengths and word counts remain accurate.
+function breakLongTokens(line) {
+  return String(line).replace(/\S+/g, (token) => {
+    if (token.length <= WORD_BREAK_CHUNK) {
+      return token;
+    }
+    const parts = [];
+    for (let index = 0; index < token.length; index += WORD_BREAK_CHUNK) {
+      parts.push(token.slice(index, index + WORD_BREAK_CHUNK));
+    }
+    return parts.join("<wbr>");
+  });
+}
+
 async function run(input) {
   if (!input || typeof input !== "object") {
     return input;
@@ -55,6 +73,8 @@ async function run(input) {
     (longest, line) => Math.max(longest, String(line).trim().length),
     0
   );
+  const displayLines = lines.map(breakLongTokens);
+  const displayStanzas = stanzas.map((stanza) => stanza.map(breakLongTokens));
 
   let authorInfo = input.author_info || null;
 
@@ -93,12 +113,12 @@ async function run(input) {
     poem: {
       title: rawPoem.title,
       author: rawPoem.author || "Unknown Poet",
-      lines,
+      lines: displayLines,
       linecount: lineCount,
       word_count: wordCount,
       stanza_count: stanzas.length,
-      stanzas,
-      first_stanza: stanzas[0],
+      stanzas: displayStanzas,
+      first_stanza: displayStanzas[0],
       longest_line_length: longestLineLength,
     },
     author_info: authorInfo,
