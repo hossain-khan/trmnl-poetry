@@ -16,7 +16,7 @@ The bundled references in `.claude/skills/trmnl/references/` are **verbatim copi
 ## 2. Project Layout (`trmnlp` Standard)
 
 ```text
-trmnl-plugin-template/
+trmnl-poetry/
 ├── .trmnlp.yml                   # Local dev config, mock custom_fields & sample merge variables
 ├── bin/trmnlp                    # Official CLI wrapper (local `trmnl_preview` gem or `trmnl/trmnlp` Docker image)
 ├── src/
@@ -26,8 +26,7 @@ trmnl-plugin-template/
 │   ├── half_horizontal.liquid    # Half horizontal view (800×240)
 │   ├── half_vertical.liquid      # Half vertical view (400×480)
 │   ├── quadrant.liquid           # Quadrant view (400×240)
-│   ├── transform.js.example      # Optional JavaScript serverless transform template
-│   └── transform.py.example      # Optional Python serverless transform template
+│   └── transform.js                # Node 24 serverless transform (poet info & stanza stats)
 ├── tests/
 │   └── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
 └── assets/
