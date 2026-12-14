@@ -18,7 +18,7 @@
           <em>by {{ poem_author }}</em>
         </span>
         {% if show_metadata and author_lifespan != blank or author_nationality != blank %}
-        <span class="label label--small lg:label--base w--full w--max-full w--min-0" data-clamp="1">
+        <span class="label label--small lg:label--base w--full w--max-full w--min-0" data-clamp="2">
           {{ author_lifespan }}{% if author_lifespan != blank and author_nationality != blank %} · {% endif %}{{ author_nationality }}
         </span>
         {% endif %}

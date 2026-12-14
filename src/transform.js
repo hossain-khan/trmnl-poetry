@@ -53,8 +53,10 @@ async function run(input) {
         const json = await res.json();
         const info = Array.isArray(json) ? json[0] : json;
         if (info && info.name) {
-          const born = info.born ? String(info.born).trim() : "";
-          const died = info.died ? String(info.died).trim() : "";
+          const bornRaw = info.born ? String(info.born).trim() : "";
+          const diedRaw = info.died ? String(info.died).trim() : "";
+          const born = (bornRaw.match(/\b(\d{4})\b/) || [])[1] || bornRaw;
+          const died = (diedRaw.match(/\b(\d{4})\b/) || [])[1] || diedRaw;
           const lifespan = born && died ? `${born}–${died}` : born ? `b. ${born}` : "";
           authorInfo = {
             name: info.name,
