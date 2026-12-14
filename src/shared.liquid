@@ -118,8 +118,8 @@
 {% if has_poem %}
   {% if first_stanza_lines == nil or first_stanza_lines.size == 0 %}
     {% assign stanza_seen = false %}
-    {% capture first_stanza_raw %}{% for line in poem_lines %}{% assign trimmed_line = line | strip %}{% if trimmed_line == "" %}{% break %}{% endif %}{% if stanza_seen %}§{% endif %}{{ line }}{% assign stanza_seen = true %}{% endfor %}{% endcapture %}
-    {% assign first_stanza_lines = first_stanza_raw | split: "§" %}
+    {% capture first_stanza_raw %}{% for line in poem_lines %}{% assign trimmed_line = line | strip %}{% if trimmed_line == "" %}{% break %}{% endif %}{% if stanza_seen %}__STANZA_SEP__{% endif %}{{ line }}{% assign stanza_seen = true %}{% endfor %}{% endcapture %}
+    {% assign first_stanza_lines = first_stanza_raw | split: "__STANZA_SEP__" %}
   {% endif %}
 {% endif %}
 {% if stanza_count == nil %}
@@ -264,7 +264,7 @@
   {% assign half_h_verse_gap_class = "gap--small" %}
   {% assign vert_verse_gap_class = "gap--xsmall" %}
   {% assign quad_verse_gap_class = "gap--small" %}
-  {% assign plaque_flex_class = "flex flex--col flex--between" %}
+  {% assign plaque_flex_class = "flex flex--col flex--center-y" %}
   {% assign quad_outer_class = "flex flex--col flex--between" %}
   {% if actual_line_count >= 10 %}
     {% assign vert_verse_flex_class = "flex flex--col flex--between" %}
