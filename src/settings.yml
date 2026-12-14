@@ -6,6 +6,7 @@ name: Daily Poem
 description: Daily public-domain poems
 
 framework_version: latest
+serverless_language: node
 
 strategy: polling
 refresh_interval: 1440

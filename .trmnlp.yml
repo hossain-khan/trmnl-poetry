@@ -12,6 +12,15 @@ custom_fields:
   custom_title: "Daily Poem"
 
 variables:
+  author_info:
+    name: "Michael Drayton"
+    lifespan: "1563–1631"
+    nationality: "English"
+    period: "English Renaissance"
+    themes:
+      - "love"
+      - "devotion"
+      - "poetry"
   data:
     - title: "To the Reader of These Sonnets"
       author: "Michael Drayton"

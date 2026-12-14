@@ -1,5 +1,5 @@
 {% comment %}
-  HALF_HORIZONTAL.LIQUID - Inverse Plaque + Framed RichText Excerpt (800x240 OG / 1040x390 X)
+  HALF_HORIZONTAL.LIQUID - Inverse Plaque + Framed Excerpt (800x240 OG / 1040x390 X)
 {% endcomment %}
 
 <div class="layout layout--row gap--medium">
@@ -16,7 +16,9 @@
       </div>
       {% if show_metadata %}
       <div>
-        <span class="label label--small">{{ actual_line_count }} LINES</span>
+        <span class="label label--small" data-clamp="1">
+          {% if author_lifespan != blank %}{{ author_lifespan }}{% if author_nationality != blank %} · {{ author_nationality }}{% endif %}{% else %}{{ actual_line_count }} LINES{% endif %}
+        </span>
       </div>
       {% endif %}
     </div>

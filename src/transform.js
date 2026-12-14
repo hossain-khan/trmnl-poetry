@@ -1,0 +1,88 @@
+// Serverless Transform (Node 24) for Daily Poem
+// Enriches PoetryDB's random poem with poet biography/metadata from `/author/{name}/info`
+// and derived literary metrics (word_count, stanza_count).
+
+async function run(input) {
+  if (!input || typeof input !== "object") {
+    return input;
+  }
+
+  if (input.status === 404) {
+    return input;
+  }
+
+  const rawPoem =
+    Array.isArray(input.data) && input.data[0]
+      ? input.data[0]
+      : input.title && Array.isArray(input.lines)
+        ? input
+        : null;
+
+  if (!rawPoem || !rawPoem.title || !Array.isArray(rawPoem.lines) || rawPoem.lines.length === 0) {
+    return input;
+  }
+
+  const lines = rawPoem.lines;
+  const lineCount = Number(rawPoem.linecount) || lines.length;
+  const wordCount = lines
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+  let stanzaCount = 1;
+  let inBlank = false;
+  for (const line of lines) {
+    if (String(line).trim() === "") {
+      if (!inBlank) {
+        stanzaCount += 1;
+        inBlank = true;
+      }
+    } else {
+      inBlank = false;
+    }
+  }
+
+  let authorInfo = input.author_info || null;
+
+  if (!authorInfo && rawPoem.author && typeof fetch === "function") {
+    try {
+      const url = `https://poetrydb.org/author/${encodeURIComponent(rawPoem.author)}/info`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(2500) });
+      if (res.ok) {
+        const json = await res.json();
+        const info = Array.isArray(json) ? json[0] : json;
+        if (info && info.name) {
+          const born = info.born ? String(info.born).trim() : "";
+          const died = info.died ? String(info.died).trim() : "";
+          const lifespan = born && died ? `${born}–${died}` : born ? `b. ${born}` : "";
+          authorInfo = {
+            name: info.name,
+            lifespan,
+            nationality: info.nationality || "",
+            period: info.period || "",
+            themes: Array.isArray(info.themes) ? info.themes.slice(0, 3) : [],
+            forms: Array.isArray(info.forms) ? info.forms.slice(0, 2) : [],
+            poem_count: info.poem_count || null,
+            summary: info.summary || "",
+          };
+        }
+      }
+    } catch (_err) {
+      // Gracefully fall back without author_info if PoetryDB /info is slow or unavailable
+    }
+  }
+
+  return {
+    ...input,
+    poem: {
+      title: rawPoem.title,
+      author: rawPoem.author || "Unknown Poet",
+      lines,
+      linecount: lineCount,
+      word_count: wordCount,
+      stanza_count: stanzaCount,
+    },
+    author_info: authorInfo,
+  };
+}

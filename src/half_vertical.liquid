@@ -9,7 +9,7 @@
       {{ poem_title }}
     </span>
     <span class="description w--full w--max-full w--min-0" data-clamp="1">
-      <em>by {{ poem_author }}</em>
+      <em>by {{ poem_author }}</em>{% if show_metadata and author_lifespan != blank %} · {{ author_lifespan }}{% endif %}
     </span>
   </div>
 

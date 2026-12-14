@@ -34,9 +34,16 @@
 {% assign poem_author = "" %}
 {% assign poem_lines = nil %}
 {% assign poem_linecount = 0 %}
+{% assign poem_word_count = 0 %}
 
 {% if status != 404 %}
-  {% if data and data[0] and data[0].title and data[0].lines %}
+  {% if poem and poem.title and poem.lines %}
+    {% assign poem_title = poem.title %}
+    {% assign poem_author = poem.author | default: "Unknown Poet" %}
+    {% assign poem_lines = poem.lines %}
+    {% assign poem_linecount = poem.linecount | default: poem.lines.size | plus: 0 %}
+    {% assign poem_word_count = poem.word_count | default: 0 | plus: 0 %}
+  {% elsif data and data[0] and data[0].title and data[0].lines %}
     {% assign poem_title = data[0].title %}
     {% assign poem_author = data[0].author | default: "Unknown Poet" %}
     {% assign poem_lines = data[0].lines %}
@@ -46,6 +53,19 @@
     {% assign poem_author = author | default: "Unknown Poet" %}
     {% assign poem_lines = lines %}
     {% assign poem_linecount = linecount | default: lines.size | plus: 0 %}
+  {% endif %}
+{% endif %}
+
+{% assign author_lifespan = "" %}
+{% assign author_nationality = "" %}
+{% assign author_period = "" %}
+{% assign author_themes = "" %}
+{% if author_info %}
+  {% assign author_lifespan = author_info.lifespan | default: "" %}
+  {% assign author_nationality = author_info.nationality | default: "" %}
+  {% assign author_period = author_info.period | default: "" %}
+  {% if author_info.themes and author_info.themes.size > 0 %}
+    {% assign author_themes = author_info.themes | join: " · " %}
   {% endif %}
 {% endif %}
 

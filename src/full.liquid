@@ -1,5 +1,5 @@
 {% comment %}
-  FULL.LIQUID - Inverse Plaque + Framed Book Page (800x480 OG / 1040x780 X / 2560x1440 Frame)
+  FULL.LIQUID - Inverse Plaque (with Poet Bio) + Framed Book Page
 {% endcomment %}
 
 <div class="layout layout--col gap--medium lg:gap--large">
@@ -17,13 +17,30 @@
         <span class="description lg:description--large w--full w--max-full w--min-0" data-clamp="2">
           <em>by {{ poem_author }}</em>
         </span>
+        {% if show_metadata and author_lifespan != blank or author_nationality != blank %}
+        <span class="label label--small lg:label--base w--full w--max-full w--min-0" data-clamp="1">
+          {{ author_lifespan }}{% if author_lifespan != blank and author_nationality != blank %} · {% endif %}{{ author_nationality }}
+        </span>
+        {% endif %}
       </div>
 
       {% if show_metadata %}
       <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
+        {% if author_period != blank %}
+        <span class="label label--small w--full w--max-full w--min-0" data-clamp="2">
+          {{ author_period }}
+        </span>
+        {% endif %}
+        {% if author_themes != blank %}
+        <span class="label label--small w--full w--max-full w--min-0" data-clamp="1">
+          {{ author_themes }}
+        </span>
+        {% endif %}
         <div class="divider"></div>
         <div>
-          <span class="label label--small lg:label--base">{{ actual_line_count }} LINES</span>
+          <span class="label label--small lg:label--base">
+            {{ actual_line_count }} LINES{% if poem_word_count > 0 %} · {{ poem_word_count }} WORDS{% endif %}
+          </span>
         </div>
       </div>
       {% endif %}

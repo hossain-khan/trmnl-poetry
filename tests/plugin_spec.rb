@@ -7,11 +7,28 @@ RSpec.describe 'Daily Poem' do
     JSON.parse(File.read(File.expand_path('../assets/demo/sample-data.json', __dir__)))
   end
 
+  let(:author_info_sample) do
+    [
+      {
+        'name' => 'Michael Drayton',
+        'born' => '1563',
+        'died' => '1631',
+        'nationality' => 'English',
+        'period' => 'English Renaissance',
+        'themes' => %w[love devotion poetry],
+        'forms' => ['Sonnet sequence'],
+        'poem_count' => 43,
+        'summary' => 'Michael Drayton was an English poet of the Elizabethan era.'
+      }
+    ]
+  end
+
   let(:mocks) do
     {
       'https://poetrydb.org/linecount,random/-8;1' => { json: sample_data },
       'https://poetrydb.org/linecount,random/-14;1' => { json: sample_data },
-      'https://poetrydb.org/linecount,random/-20;1' => { json: sample_data }
+      'https://poetrydb.org/linecount,random/-20;1' => { json: sample_data },
+      'https://poetrydb.org/author/Michael%20Drayton/info' => { json: author_info_sample }
     }
   end
 
