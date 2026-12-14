@@ -291,6 +291,10 @@ img {
   font-size: 0.875rem;
 }
 
+.control-field input {
+  min-inline-size: 15.5rem;
+}
+
 .poem-card {
   display: grid;
   grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
@@ -465,6 +469,9 @@ img {
 }
 
 .preview-figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   margin: 0;
   padding: 1rem;
   border: 1px solid var(--border);
