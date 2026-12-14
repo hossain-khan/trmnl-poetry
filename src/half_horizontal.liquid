@@ -5,7 +5,7 @@
 <div class="layout layout--row {{ half_h_gap_class }}">
   {% if has_poem %}
   <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 {{ half_h_gap_class }} w--full h--full w--min-0">
-    <div class="col--span-4 inverse rounded {{ compact_pad_class }} {{ compact_flex_class }} gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
+    <div class="col--span-4 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 inverse rounded {{ compact_pad_class }} {{ compact_flex_class }} gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
       <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
         <span class="title {{ half_h_title_class }} w--full w--max-full w--min-0" data-clamp="2">
           {{ poem_title }}
@@ -23,7 +23,7 @@
       {% endif %}
     </div>
 
-    <div class="col--span-8 outline {{ compact_pad_class }} flex flex--col flex--center-y gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
+    <div class="col--span-8 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 outline {{ compact_pad_class }} flex flex--col flex--center-y gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
       <div class="flex flex--col {{ half_h_verse_gap_class }} {{ half_h_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
         {% for line in first_stanza_lines limit: half_h_excerpt_limit %}
           {% assign trimmed_line = line | strip %}
