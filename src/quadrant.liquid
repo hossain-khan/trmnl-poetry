@@ -1,5 +1,5 @@
 {% comment %}
-  QUADRANT.LIQUID - Framed Postcard Verse (400x240 OG / 520x390 X)
+  QUADRANT.LIQUID - Postcard Verse with Author Pill (400x240 OG / 520x390 X)
 {% endcomment %}
 
 <div class="layout layout--col layout--center gap--xsmall lg:gap--small">
@@ -8,12 +8,12 @@
     <div>
       <img class="image image--adaptive w--4 h--4 lg:w--5 lg:h--5" src="{{ quote_icon_data_uri }}" alt="" />
     </div>
-    <div class="description lg:description--large w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="5">
+    <div class="description lg:description--large w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="5" data-pixel-perfect="true">
       {% for line in poem_lines limit: 5 %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}
     </div>
-    <span class="label label--small lg:label--base text--gray-30 1bit:text--black w--full w--max-full w--min-0" data-clamp="1">
-      — {{ poem_author }}
-    </span>
+    <div>
+      <span class="label label--small lg:label--base label--outline" data-clamp="1">{{ poem_author }}</span>
+    </div>
   </div>
   {% else %}
     {% render "empty_poem_state", size: "quadrant", is_not_found: is_not_found %}
