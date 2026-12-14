@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Daily Poem for TRMNL — public-domain English poetry with poet biographies and archival typography, powered by PoetryDB." />
+  <title>Daily Poem — TRMNL E-Ink Plugin</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top">
+        <img class="brand-icon" src="assets/icon.svg" alt="" width="36" height="36" />
+        <div>
+          <span class="brand-title">Daily Poem</span>
+          <span class="brand-sub">TRMNL E-Ink Edition</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="https://github.com/hossain-khan/trmnl-poetry" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary" href="https://trmnl.com/recipes" target="_blank" rel="noopener noreferrer">Install on TRMNL</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="eyebrow">Public-Domain Anthology · Keyless PoetryDB</p>
+      <h1 id="hero-heading">A quiet page of classic verse, typeset for e-ink every day.</h1>
+      <p class="hero-copy">
+        Daily Poem brings curated public-domain English poetry and poet biographies to TRMNL OG, TRMNL X, and Frame displays—automatically adapting line budgets and typography to your screen.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://trmnl.com/recipes" target="_blank" rel="noopener noreferrer">Add Recipe to TRMNL</a>
+        <a class="btn btn-secondary btn-lg" href="#eink-previews">See E-Ink Renders</a>
+      </div>
+    </section>
+
+    <section class="reader-section" aria-labelledby="reader-heading">
+      <div class="reader-controls">
+        <div class="controls-left">
+          <h2 id="reader-heading" class="section-label">Today’s Broadside</h2>
+          <span id="font-badge" class="font-badge" title="Typography automatically matched to poem era and theme">Folio Serif</span>
+        </div>
+        <div class="controls-right">
+          <label class="control-field">
+            <span class="sr-only">Maximum lines</span>
+            <select id="max-lines-select" aria-label="Maximum poem length">
+              <option value="8">Up to 8 lines</option>
+              <option value="14" selected>Up to 14 lines</option>
+              <option value="20">Up to 20 lines</option>
+            </select>
+          </label>
+          <label class="control-field">
+            <span class="sr-only">Filter by poet</span>
+            <input id="author-input" type="search" placeholder="Any poet (e.g. Dickinson)" aria-label="Filter by poet" />
+          </label>
+          <button id="refresh-btn" class="btn btn-secondary" type="button">New Poem</button>
+        </div>
+      </div>
+
+      <article id="poem-card" class="poem-card" data-theme-font="folio" aria-live="polite">
+        <aside class="poet-plaque">
+          <div class="plaque-top">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <h3 id="poem-title" class="poem-title">Loading poem…</h3>
+            <p id="poem-author" class="poem-author"></p>
+            <p id="poet-lifespan" class="poet-meta"></p>
+          </div>
+          <div class="plaque-bottom">
+            <p id="poet-period" class="poet-period"></p>
+            <ul id="poet-themes" class="theme-list" aria-label="Poem themes"></ul>
+            <p id="poet-summary" class="poet-summary"></p>
+            <div class="plaque-divider" aria-hidden="true"></div>
+            <p id="poem-stats" class="poem-stats"></p>
+          </div>
+        </aside>
+
+        <div class="poem-page">
+          <div id="poem-lines" class="poem-lines"></div>
+          <p id="poem-status" class="poem-status" hidden></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="eink-previews" class="previews-section" aria-labelledby="previews-heading">
+      <div class="section-head">
+        <h2 id="previews-heading">Built for Every TRMNL Display</h2>
+        <p>Tested across 1-bit TRMNL OG, TRMNL X, and 31.5″ TRMNL Frame in both landscape and portrait.</p>
+      </div>
+      <div class="preview-grid">
+        <figure class="preview-figure">
+          <img src="assets/preview-og.png" alt="Daily Poem rendered on TRMNL OG 1-bit display showing Shakespeare's Sonnet" loading="lazy" width="800" height="480" />
+          <figcaption>TRMNL OG (800×480, 1-bit e-ink)</figcaption>
+        </figure>
+        <figure class="preview-figure">
+          <img src="assets/preview-x.png" alt="Daily Poem rendered on TRMNL X display showing Michael Drayton's Sonnet" loading="lazy" width="1040" height="780" />
+          <figcaption>TRMNL X (1040×780, 4-bit grayscale)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="cta-heading">
+      <div>
+        <h2 id="cta-heading">Bring classic poetry to your desk or wall</h2>
+        <p>Zero API keys, customizable line limits (8 / 14 / 20), optional poet filter, and daily or hourly refresh.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="https://trmnl.com/recipes" target="_blank" rel="noopener noreferrer">Install from TRMNL Store</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Powered by <a href="https://poetrydb.org" target="_blank" rel="noopener noreferrer">PoetryDB</a> · Built for <a href="https://trmnl.com" target="_blank" rel="noopener noreferrer">TRMNL</a></p>
+      <p><a href="https://github.com/hossain-khan/trmnl-poetry" target="_blank" rel="noopener noreferrer">Source &amp; Documentation</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
