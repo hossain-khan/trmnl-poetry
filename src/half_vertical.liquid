@@ -1,34 +1,35 @@
 {% comment %}
-  HALF_VERTICAL.LIQUID - Book-Page Column (400x480 OG / 520x780 X)
+  HALF_VERTICAL.LIQUID - Framed Book-Page Column (400x480 OG / 520x780 X)
 {% endcomment %}
 
-<div class="layout layout--col gap--small lg:gap--medium">
+<div class="layout layout--col">
   {% if has_poem %}
-  <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0 {{ align_class }}">
-    <span class="title title--small md:title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2">
-      {{ poem_title }}
-    </span>
-    <span class="description text--gray-30 1bit:text--black w--full w--max-full w--min-0" data-clamp="1">
-      <em>by {{ poem_author }}</em>
-    </span>
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="flex flex--col gap--none w--full w--max-full w--min-0 {{ align_class }}">
-    {% for line in poem_lines limit: 12 %}
-      {% assign trimmed_line = line | strip %}
-      {% if trimmed_line == "" %}
-        <span class="{{ vert_verse_class }} w--full w--max-full w--min-0">&nbsp;</span>
-      {% else %}
-        <span class="{{ vert_verse_class }} w--full w--max-full w--min-0">{{ line }}</span>
-      {% endif %}
-    {% endfor %}
-    {% if actual_line_count > 12 %}
-      <span class="label label--small text--gray-30 1bit:text--black w--full w--max-full w--min-0">
-        ... +{{ actual_line_count | minus: 12 }} more lines
+  <div class="outline p--3 lg:p--5 flex flex--col flex--space-between gap--small lg:gap--medium w--full h--full w--min-0">
+    <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0 {{ align_class }}">
+      <span class="title title--small md:title--base lg:title--large w--full w--max-full w--min-0" data-clamp="2">
+        {{ poem_title }}
       </span>
-    {% endif %}
+      <span class="description text--gray-30 1bit:text--black w--full w--max-full w--min-0" data-clamp="1">
+        <em>by {{ poem_author }}</em>
+      </span>
+      <div class="divider"></div>
+    </div>
+
+    <div class="flex flex--col flex--center-y gap--none w--full h--full w--max-full w--min-0 {{ align_class }}">
+      {% for line in poem_lines limit: 11 %}
+        {% assign trimmed_line = line | strip %}
+        {% if trimmed_line == "" %}
+          <span class="{{ vert_verse_class }} w--full w--max-full w--min-0">&nbsp;</span>
+        {% else %}
+          <span class="{{ vert_verse_class }} w--full w--max-full w--min-0">{{ line }}</span>
+        {% endif %}
+      {% endfor %}
+      {% if actual_line_count > 11 %}
+        <span class="label label--small text--gray-30 1bit:text--black w--full w--max-full w--min-0">
+          ... +{{ actual_line_count | minus: 11 }} more lines
+        </span>
+      {% endif %}
+    </div>
   </div>
   {% else %}
     {% render "empty_poem_state", size: "half_vertical", is_not_found: is_not_found %}

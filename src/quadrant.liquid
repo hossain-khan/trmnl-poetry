@@ -1,10 +1,13 @@
 {% comment %}
-  QUADRANT.LIQUID - Compact Postcard Verse (400x240 OG / 520x390 X)
+  QUADRANT.LIQUID - Framed Postcard Verse (400x240 OG / 520x390 X)
 {% endcomment %}
 
 <div class="layout layout--col layout--center gap--xsmall lg:gap--small">
   {% if has_poem %}
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small w--full w--max-full w--min-0 {{ align_class }}">
+  <div class="flex flex--col flex--center-y gap--xsmall lg:gap--small w--full h--full w--max-full w--min-0 {{ align_class }}">
+    <div>
+      <img class="image image--adaptive w--4 h--4 lg:w--5 lg:h--5" src="{{ quote_icon_data_uri }}" alt="" />
+    </div>
     <div class="description lg:description--large w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="5">
       {% for line in poem_lines limit: 5 %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}
     </div>

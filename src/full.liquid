@@ -1,28 +1,36 @@
 {% comment %}
-  FULL.LIQUID - Full-screen Editorial Book Layout (800x480 OG / 1040x780 X / 2560x1440 Frame)
+  FULL.LIQUID - Framed Editorial Book-Page Layout (800x480 OG / 1040x780 X / 2560x1440 Frame)
 {% endcomment %}
 
 <div class="layout layout--col gap--medium lg:gap--large">
   {% if has_poem %}
   <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium lg:gap--large w--full h--full w--min-0">
-    {% comment %} Left Sidebar (Landscape) / Top Header (Portrait): Title, Poet & Line Count {% endcomment %}
-    <div class="col--span-4 flex flex--col flex--top gap--xsmall lg:gap--small w--full w--max-full w--min-0 {{ align_class }}">
-      <span class="title title--base md:title--large lg:title--xlarge w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4">
-        {{ poem_title }}
-      </span>
-      <span class="description lg:description--large text--gray-30 1bit:text--black w--full w--max-full w--min-0" data-clamp="2">
-        <em>by {{ poem_author }}</em>
-      </span>
+    {% comment %} Left Editorial Sidebar (Landscape) / Top Header (Portrait) {% endcomment %}
+    <div class="col--span-4 flex flex--col flex--space-between gap--small lg:gap--medium w--full w--max-full w--min-0 {{ align_class }}">
+      <div class="flex flex--col gap--xsmall lg:gap--small w--full w--max-full w--min-0">
+        <div>
+          <img class="image image--adaptive w--5 h--5 lg:w--6 lg:h--6" src="{{ quote_icon_data_uri }}" alt="" />
+        </div>
+        <span class="title title--base md:title--large lg:title--xlarge w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4">
+          {{ poem_title }}
+        </span>
+        <span class="description lg:description--large text--gray-30 1bit:text--black w--full w--max-full w--min-0" data-clamp="2">
+          <em>by {{ poem_author }}</em>
+        </span>
+      </div>
+
       {% if show_metadata %}
-      <div class="divider"></div>
-      <span class="label label--small lg:label--base text--gray-30 1bit:text--black w--full w--max-full w--min-0">
-        {{ actual_line_count }} lines
-      </span>
+      <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
+        <div class="divider"></div>
+        <div>
+          <span class="label label--small label--outline lg:label--base">{{ actual_line_count }} LINES</span>
+        </div>
+      </div>
       {% endif %}
     </div>
 
-    {% comment %} Right Reading Pane: Full Poem Verse {% endcomment %}
-    <div class="col--span-8 flex flex--col flex--top gap--none w--full w--max-full w--min-0 {{ align_class }}">
+    {% comment %} Right Reading Pane: Framed Book Page Vertically Centered {% endcomment %}
+    <div class="col--span-8 outline p--4 md:p--5 lg:p--6 flex flex--col flex--center-y gap--none w--full w--max-full w--min-0 {{ align_class }}">
       {% for line in poem_lines %}
         {% assign trimmed_line = line | strip %}
         {% if trimmed_line == "" %}

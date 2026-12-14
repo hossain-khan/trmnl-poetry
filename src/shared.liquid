@@ -16,7 +16,7 @@
   {% assign flex_align_class = "flex--center-x" %}
 {% else %}
   {% assign align_class = "text--left" %}
-  {% assign flex_align_class = "flex--left" %}
+  {% assign flex_align_class = "" %}
 {% endif %}
 
 {% assign raw_show_metadata = trmnl.plugin_settings.custom_fields_values.show_metadata %}
@@ -89,6 +89,13 @@
 </svg>
 {%- endcapture -%}
 {% assign plugin_icon_data_uri = svg_logo | base64_encode | prepend: "data:image/svg+xml;base64," %}
+
+{%- capture svg_quote -%}
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2H5v2h1a4 4 0 0 0 4-4V7zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2h-1v2h1a4 4 0 0 0 4-4V7z"/>
+</svg>
+{%- endcapture -%}
+{% assign quote_icon_data_uri = svg_quote | base64_encode | prepend: "data:image/svg+xml;base64," %}
 
 {% if status == 404 or author_filter != blank %}
   {% assign is_not_found = true %}

@@ -1,28 +1,28 @@
 {% comment %}
-  HALF_HORIZONTAL.LIQUID - Wide Banner Excerpt (800x240 OG / 1040x390 X)
+  HALF_HORIZONTAL.LIQUID - Framed Banner Excerpt (800x240 OG / 1040x390 X)
 {% endcomment %}
 
 <div class="layout layout--row gap--medium">
   {% if has_poem %}
-  <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium w--full w--min-0">
+  <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium w--full h--full w--min-0">
     <div class="col--span-4 flex flex--col flex--center-y gap--xsmall w--full w--max-full w--min-0 {{ align_class }}">
       <span class="title title--small lg:title--base w--full w--max-full w--min-0" data-clamp="2">
         {{ poem_title }}
       </span>
-      <span class="label label--small lg:label--base text--gray-30 1bit:text--black w--full w--max-full w--min-0" data-clamp="1">
-        by {{ poem_author }}
+      <span class="description text--gray-30 1bit:text--black w--full w--max-full w--min-0" data-clamp="1">
+        <em>by {{ poem_author }}</em>
       </span>
+      {% if actual_line_count > 4 and show_metadata %}
+      <div>
+        <span class="label label--small label--outline">{{ actual_line_count }} LINES</span>
+      </div>
+      {% endif %}
     </div>
 
-    <div class="col--span-8 flex flex--col flex--center-y gap--xsmall w--full w--max-full w--min-0 {{ align_class }}">
+    <div class="col--span-8 outline p--3 lg:p--4 flex flex--col flex--center-y gap--xsmall w--full w--max-full w--min-0 {{ align_class }}">
       <div class="description lg:description--large w--full w--max-full w--min-0" data-clamp="4" data-clamp-lg="6">
         {% for line in poem_lines limit: 6 %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}
       </div>
-      {% if actual_line_count > 4 and show_metadata %}
-      <span class="label label--small text--gray-30 1bit:text--black w--full w--max-full w--min-0">
-        {{ actual_line_count }} lines total
-      </span>
-      {% endif %}
     </div>
   </div>
   {% else %}
