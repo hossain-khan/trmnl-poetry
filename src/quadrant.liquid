@@ -2,17 +2,36 @@
   QUADRANT.LIQUID - Postcard Verse with Author Pill (400x240 OG / 520x390 X)
 {% endcomment %}
 
-<div class="layout layout--col layout--center gap--xsmall lg:gap--small">
+<div class="layout layout--col layout--center {{ quad_gap_class }}">
   {% if has_poem %}
-  <div class="flex flex--col flex--center-y gap--xsmall lg:gap--small w--full h--full w--max-full w--min-0 {{ align_class }}">
+  <div class="{{ quad_outer_class }} {{ quad_gap_class }} w--full h--full w--max-full w--min-0 {{ align_class }}">
     <div>
-      <img class="image image--adaptive w--4 h--4 lg:w--5 lg:h--5" src="{{ quote_icon_data_uri }}" alt="" />
+      <img class="{{ plaque_quote_class }}" src="{{ quote_icon_data_uri }}" alt="" />
     </div>
-    <div class="description lg:description--large w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="5" data-pixel-perfect="true">
-      {% for line in poem_lines limit: 5 %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}
+    {% if is_portrait and poem_title != first_poem_line %}
+    <span class="title {{ quad_title_class }} w--full w--max-full w--min-0" data-clamp="2">
+      {{ poem_title }}
+    </span>
+    {% endif %}
+    <div class="flex flex--col {{ quad_verse_gap_class }} {{ quad_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
+      {% for line in first_stanza_lines limit: quad_line_limit %}
+        {% assign trimmed_line = line | strip %}
+        {% if trimmed_line != "" %}
+          <span class="w--full w--max-full w--min-0">{{ line }}</span>
+        {% endif %}
+      {% endfor %}
     </div>
+    {% assign quad_shown = first_stanza_lines.size %}
+    {% if quad_shown > quad_line_limit %}
+      {% assign quad_shown = quad_line_limit %}
+    {% endif %}
+    {% if actual_line_count > quad_shown %}
+      <span class="label label--small 1bit:text--black {{ label_align_class }} w--full w--max-full w--min-0 {{ align_class }}">
+        {{ actual_line_count | minus: quad_shown }} more lines
+      </span>
+    {% endif %}
     <div>
-      <span class="label label--small lg:label--base label--outline" data-clamp="1">{{ poem_author }}</span>
+      <span class="{{ quad_author_class }}" data-clamp="1">{{ poem_author }}</span>
     </div>
   </div>
   {% else %}

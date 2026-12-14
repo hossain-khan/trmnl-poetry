@@ -72,13 +72,14 @@ Each of the 4 TRMNL views uses a purpose-built layout rather than naively scalin
 | View | Dimensions (OG / X) | Layout Strategy |
 | :--- | :--- | :--- |
 | **`full`** | `800×480` / `1040×780` (Frame `2560×1440`) | **Landscape:** 12-column editorial split (`col--span-4` left sidebar for Title, Poet, divider, and optional metadata; `col--span-8` right reading pane for the full poem so lines get maximum vertical height).<br>**Portrait (`480×800` / `780×1040`):** Collapses to 1 column (`portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1`) with header above the poem. |
-| **`half_horizontal`** | `800×240` / `1040×390` | Wide/shallow `col--span-4` + `col--span-8` split. Left shows Title & Poet; right shows opening stanza (`data-clamp="4"` on OG, `data-clamp-lg="6"` on X) plus continuation indicator if longer. |
-| **`half_vertical`** | `400×480` / `520×780` | Vertical book-page column (`layout--col`): Title & Poet header, `divider`, and poem lines sized to fit column height with continuation notice if truncated. |
-| **`quadrant`** | `400×240` / `520×390` | Compact postcard (`layout--col layout--center`): Opening couplet/quatrain (`data-clamp="3"`, `data-clamp-lg="5"`) above concise `Title — Poet` attribution. |
+| **`half_horizontal`** | `800×240` / `1040×390` | Wide/shallow `col--span-4` + `col--span-8` split. Left shows Title & Poet; right shows the opening lines with a device-aware line budget and a clean `N more lines` notice. No `data-clamp` ellipsis. |
+| **`half_vertical`** | `400×480` / `520×780` | Vertical book-page column (`layout--col`): Title & Poet header, then poem lines sized to fit the column, with a continuation notice when the poem exceeds the budget. Portrait becomes a full-height poetry column. |
+| **`quadrant`** | `400×240` / `520×390` | Landscape stays a compact postcard showing complete opening lines plus an author pill. Portrait becomes a mini poetry column with the poem title (when it differs from the first line), more complete lines, and the author. |
 
 ### Typography & E-Ink Compliance
-- **Adaptive Font Scaling:** Step poem text sizes based on line count (`<= 6`, `7–14`, `> 14` lines) and screen size (`md:`, `lg:`).
-- **Overflow Prevention:** Apply `w--full w--max-full w--min-0` on flex/grid containers and text elements so long poetic lines wrap cleanly.
+- **Adaptive Font Scaling:** Step poem text sizes based on line count (`<= 6`, `7–14`, `> 14` lines), longest line length, device width (`trmnl.device.width`), and orientation. TRMNL Frame uses a dedicated large-type ramp because the Framework has no `xl:`/`frame:` prefix and `lg:` matches both X and Frame.
+- **Complete-Stanza Excerpts:** `transform.js` emits `stanzas`, `first_stanza`, `stanza_count`, and `longest_line_length`. Compact views render complete lines and append `N more lines`; they never use `data-clamp` ellipsis or cut a word mid-glyph.
+- **Overflow Prevention:** Apply `w--full w--max-full w--min-0` on flex/grid containers and text elements so long poetic lines wrap cleanly. Long-line poems get conservative per-view line budgets.
 - **1-Bit Crispness:** Add `1bit:text--black` to small secondary labels (poet name, line count) so they remain legible on 1-bit e-ink displays.
 - **Strict Framework 3.4 Rules:** Zero inline `style="..."` attributes, zero `<style>` blocks, zero emojis, and an inline 24×24 SVG icon using `image--adaptive`.
 
@@ -91,7 +92,7 @@ Each of the 4 TRMNL views uses a purpose-built layout rather than naively scalin
 | `about` | `author_bio` | — | Marketplace bio (`category: life`), usage & refresh tips. |
 | `max_lines` | `select` | `14` | Poem length preset: Short (`8`), Classic (`14`), Extended (`20`). |
 | `author` | `string` | `""` | Optional poet filter (e.g., `Emily Dickinson`, `William Shakespeare`). |
-| `text_alignment` | `select` | `left` | Book Page (`left`) or Centered (`center`). |
+| `text_alignment` | `select` | `center` | Centered (`center`) or Book Page (`left`). |
 | `show_metadata` | `boolean` | `true` | Show or hide line-count / attribution details. |
 | `custom_title` | `string` | `""` | Optional custom title bar label (defaults to `Daily Poem`). |
 

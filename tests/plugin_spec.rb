@@ -55,11 +55,22 @@ RSpec.describe 'Daily Poem' do
       end
     end
 
-    it 'renders cleanly at large text scale without overflow' do
-      screen = trmnl.render(view: 'full', text_scale: 'large', mocks:, custom_fields:)
-      expect(screen).to have_text('To the Reader of These Sonnets')
-      expect(screen).to have_no_overflow
-      expect(screen).to have_no_problems
+    it 'renders every view at large text scale without overflow' do
+      %w[full half_horizontal half_vertical quadrant].each do |view|
+        screen = trmnl.render(view:, text_scale: 'large', mocks:, custom_fields:)
+        expect(screen.text).to include('Into these Loves who but for Passion looks,')
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
+    end
+
+    it 'keeps excerpt lines complete instead of clamping with ellipsis' do
+      %w[half_horizontal half_vertical quadrant].each do |view|
+        screen = trmnl.render(view:, mocks:, custom_fields:)
+        expect(screen.text).to include('Into these Loves who but for Passion looks,')
+        expect(screen.text).not_to include('…')
+        expect(screen.text).not_to include('....')
+      end
     end
 
     it 'hides line count metadata when show_metadata is disabled' do
@@ -183,6 +194,51 @@ RSpec.describe 'Daily Poem' do
         expected_text: 'When I heard'
       },
       {
+        id: 'twenty_lines',
+        label: 'Twenty short lines (max_lines = 20)',
+        payload: {
+          'status' => 200,
+          'author_info' => {
+            'name' => 'A. Poet',
+            'lifespan' => '1800–1880',
+            'nationality' => 'English',
+            'period' => '19th century',
+            'themes' => %w[time memory hope]
+          },
+          'data' => [
+            {
+              'title' => 'Twenty Lines of Quiet Verse',
+              'author' => 'A. Poet',
+              'linecount' => '20',
+              'lines' => [
+                'One line of verse to fill the page,',
+                'A second line to hold the light,',
+                'A third to mark the turning age,',
+                'A fourth to soften coming night.',
+                'A fifth to name the morning star,',
+                'A sixth to keep the river still,',
+                'A seventh to carry voices far,',
+                'An eighth to climb the quiet hill.',
+                'A ninth to gather dust and rain,',
+                'A tenth to measure time and tide,',
+                'An eleventh to remember pain,',
+                'A twelfth to lay the past aside.',
+                'A thirteenth to forgive the cold,',
+                'A fourteenth to begin again,',
+                'A fifteenth to let go the old,',
+                'A sixteenth to remember when.',
+                'A seventeenth to hold the thread,',
+                'An eighteenth to repair the seam,',
+                'A nineteenth to look softly ahead,',
+                'A twentieth to keep the dream.'
+              ]
+            }
+          ]
+        },
+        fields: { 'max_lines' => '20' },
+        expected_text: 'One line of verse to fill the page,'
+      },
+      {
         id: 'centered_toggled',
         label: 'Centered verse alignment with hidden metadata',
         payload: nil,
@@ -210,6 +266,13 @@ RSpec.describe 'Daily Poem' do
                 render_opts[:palette] = 'color-6a' if device == 'frame'
                 screen = trmnl.render(**render_opts)
                 expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
+                if scenario[:id] == 'short_poem'
+                  expect(screen.text).to include('The son of ecstasy.')
+                  expect(screen.text).not_to include('…')
+                end
+                if scenario[:id] == 'twenty_lines' && view == 'full'
+                  expect(screen.text).to include('A twentieth to keep the dream.')
+                end
                 expect(screen).to have_no_cut_text
                 expect(screen).to have_no_overflow
                 expect(screen).to have_no_problems

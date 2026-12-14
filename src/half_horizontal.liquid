@@ -2,31 +2,45 @@
   HALF_HORIZONTAL.LIQUID - Inverse Plaque + Framed Excerpt (800x240 OG / 1040x390 X)
 {% endcomment %}
 
-<div class="layout layout--row gap--medium">
+<div class="layout layout--row {{ half_h_gap_class }}">
   {% if has_poem %}
-  <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium w--full h--full w--min-0">
-    <div class="col--span-4 inverse rounded p--3 lg:p--4 flex flex--col flex--center-y gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
+  <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 {{ half_h_gap_class }} w--full h--full w--min-0">
+    <div class="col--span-4 inverse rounded {{ compact_pad_class }} {{ compact_flex_class }} gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
       <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
-        <span class="title title--small lg:title--base w--full w--max-full w--min-0" data-clamp="2">
+        <span class="title {{ half_h_title_class }} w--full w--max-full w--min-0" data-clamp="2">
           {{ poem_title }}
         </span>
-        <span class="description w--full w--max-full w--min-0" data-clamp="1">
+        <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="1">
           <em>by {{ poem_author }}</em>
         </span>
       </div>
       {% if show_metadata %}
-      <div>
-        <span class="label label--small" data-clamp="1">
+      <div class="flex flex--col w--full w--max-full w--min-0 {{ align_class }}">
+        <span class="{{ plaque_meta_class }} {{ label_align_class }} w--full w--max-full w--min-0" data-clamp="1">
           {% if author_lifespan != blank %}{{ author_lifespan }}{% if author_nationality != blank %} · {{ author_nationality }}{% endif %}{% else %}{{ actual_line_count }} LINES{% endif %}
         </span>
       </div>
       {% endif %}
     </div>
 
-    <div class="col--span-8 outline p--3 lg:p--4 flex flex--col flex--center-y w--full h--full w--max-full w--min-0 {{ align_class }}">
-      <div class="description lg:description--large w--full w--max-full w--min-0" data-clamp="4" data-clamp-lg="6" data-pixel-perfect="true">
-        {% for line in poem_lines limit: 6 %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}
+    <div class="col--span-8 outline {{ compact_pad_class }} flex flex--col flex--center-y gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
+      <div class="flex flex--col {{ half_h_verse_gap_class }} {{ half_h_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
+        {% for line in first_stanza_lines limit: half_h_excerpt_limit %}
+          {% assign trimmed_line = line | strip %}
+          {% if trimmed_line != "" %}
+            <span class="w--full w--max-full w--min-0">{{ line }}</span>
+          {% endif %}
+        {% endfor %}
       </div>
+      {% assign half_h_shown = first_stanza_lines.size %}
+      {% if half_h_shown > half_h_excerpt_limit %}
+        {% assign half_h_shown = half_h_excerpt_limit %}
+      {% endif %}
+      {% if actual_line_count > half_h_shown %}
+        <span class="label label--small 1bit:text--black {{ label_align_class }} w--full w--max-full w--min-0 {{ align_class }}">
+          {{ actual_line_count | minus: half_h_shown }} more lines
+        </span>
+      {% endif %}
     </div>
   </div>
   {% else %}

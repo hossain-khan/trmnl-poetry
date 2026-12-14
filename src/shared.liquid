@@ -14,9 +14,11 @@
 {% if text_alignment == "center" %}
   {% assign align_class = "text--center" %}
   {% assign flex_align_class = "flex--center-x" %}
+  {% assign label_align_class = "flex flex--center flex--center-x" %}
 {% else %}
   {% assign align_class = "text--left" %}
   {% assign flex_align_class = "" %}
+  {% assign label_align_class = "" %}
 {% endif %}
 
 {% assign raw_show_metadata = trmnl.plugin_settings.custom_fields_values.show_metadata %}
@@ -35,6 +37,10 @@
 {% assign poem_lines = nil %}
 {% assign poem_linecount = 0 %}
 {% assign poem_word_count = 0 %}
+{% assign poem_stanzas = nil %}
+{% assign first_stanza_lines = nil %}
+{% assign stanza_count = nil %}
+{% assign longest_line_length = 0 %}
 
 {% if status != 404 %}
   {% if poem and poem.title and poem.lines %}
@@ -43,6 +49,10 @@
     {% assign poem_lines = poem.lines %}
     {% assign poem_linecount = poem.linecount | default: poem.lines.size | plus: 0 %}
     {% assign poem_word_count = poem.word_count | default: 0 | plus: 0 %}
+    {% assign poem_stanzas = poem.stanzas %}
+    {% assign first_stanza_lines = poem.first_stanza %}
+    {% assign stanza_count = poem.stanza_count %}
+    {% assign longest_line_length = poem.longest_line_length | default: 0 | plus: 0 %}
   {% elsif data and data[0] and data[0].title and data[0].lines %}
     {% assign poem_title = data[0].title %}
     {% assign poem_author = data[0].author | default: "Unknown Poet" %}
@@ -77,6 +87,21 @@
   {% assign actual_line_count = 0 %}
 {% endif %}
 
+{% comment %}
+  Stanza separators are blank strings in PoetryDB's lines array. Count only the
+  visible lines so "N more lines" and the line count do not include them.
+{% endcomment %}
+{% assign nonblank_line_count = 0 %}
+{% for line in poem_lines %}
+  {% assign trimmed_line = line | strip %}
+  {% if trimmed_line != "" %}
+    {% assign nonblank_line_count = nonblank_line_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+{% if nonblank_line_count > 0 %}
+  {% assign actual_line_count = nonblank_line_count %}
+{% endif %}
+
 {% if has_poem and show_metadata %}
   {% assign resolved_instance = actual_line_count | append: " lines" %}
 {% elsif author_filter != blank %}
@@ -86,17 +111,249 @@
 {% endif %}
 
 {% comment %}
-  Adaptive typography size classes based on poem length and device resolution.
+  Fresh PoetryDB payloads do not always pass through transform.js in local
+  previews. Derive the first stanza and longest line in Liquid as a fallback so
+  the half and quadrant views can always show complete lines.
 {% endcomment %}
+{% if has_poem %}
+  {% if first_stanza_lines == nil or first_stanza_lines.size == 0 %}
+    {% assign stanza_seen = false %}
+    {% capture first_stanza_raw %}{% for line in poem_lines %}{% assign trimmed_line = line | strip %}{% if trimmed_line == "" %}{% break %}{% endif %}{% if stanza_seen %}§{% endif %}{{ line }}{% assign stanza_seen = true %}{% endfor %}{% endcapture %}
+    {% assign first_stanza_lines = first_stanza_raw | split: "§" %}
+  {% endif %}
+{% endif %}
+{% if stanza_count == nil %}
+  {% assign stanza_count = 1 %}
+{% endif %}
+{% if longest_line_length == 0 and poem_lines %}
+  {% for line in poem_lines %}
+    {% assign trimmed_line = line | strip %}
+    {% assign line_length = trimmed_line | size %}
+    {% if line_length > longest_line_length %}
+      {% assign longest_line_length = line_length %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% comment %}
+  Device and orientation detection. trmnl.device.width is the model width
+  (2560 on Frame, 1872 on TRMNL X, 800 on OG), so it distinguishes Frame from
+  X even though both match the lg: breakpoint.
+{% endcomment %}
+{% assign device_width = trmnl.device.width | default: 0 | plus: 0 %}
+{% assign is_frame = false %}
+{% assign is_x = false %}
+{% assign is_portrait = false %}
+{% if device_width > 2000 %}
+  {% assign is_frame = true %}
+{% elsif device_width > 1000 %}
+  {% assign is_x = true %}
+{% endif %}
+{% if trmnl.device.orientation == "portrait" %}
+  {% assign is_portrait = true %}
+{% endif %}
+
+{% assign title_len = poem_title | size %}
+{% assign first_poem_line = poem_lines[0] | strip %}
+{% assign has_long_lines = false %}
+{% if longest_line_length > 55 %}
+  {% assign has_long_lines = true %}
+{% endif %}
+
+{% comment %}
+  Adaptive typography and per-view line budgets. Frame gets its own ramp because
+  the framework has no xl: or frame: prefix; lg: matches both X and Frame.
+{% endcomment %}
+{% assign plaque_title_class = "title--base md:title--large lg:title--xlarge" %}
+{% assign half_h_title_class = "title--small lg:title--base" %}
+{% assign vert_title_class = "title--small md:title--base lg:title--large" %}
+{% assign quad_title_class = "title--small" %}
+{% if title_len > 35 %}
+  {% assign plaque_title_class = "title--small md:title--base lg:title--large" %}
+  {% assign vert_title_class = "title--small lg:title--base" %}
+{% endif %}
+{% assign plaque_author_class = "description lg:description--large" %}
+{% assign plaque_meta_class = "label label--small lg:label--base" %}
+{% assign plaque_stat_class = "label label--small lg:label--base" %}
+{% assign plaque_quote_class = "image image--adaptive w--5 h--5 lg:w--6 lg:h--6" %}
+{% assign quad_author_class = "label label--small lg:label--base label--outline" %}
+{% assign plaque_pad_class = "p--4 md:p--5 lg:p--6" %}
+{% assign compact_pad_class = "p--3 lg:p--4" %}
+{% assign card_pad_class = "p--3 lg:p--4" %}
+{% assign layout_gap_class = "gap--medium lg:gap--large" %}
+{% assign view_gap_class = "gap--small lg:gap--medium" %}
+{% assign half_h_gap_class = "gap--medium" %}
+{% assign quad_gap_class = "gap--xsmall lg:gap--small" %}
+{% assign full_verse_gap_class = "gap--xsmall lg:gap--small" %}
+{% assign half_h_verse_gap_class = "gap--none" %}
+{% assign vert_verse_gap_class = "gap--none" %}
+{% assign quad_verse_gap_class = "gap--xsmall" %}
+{% assign plaque_flex_class = "flex flex--col flex--center-y" %}
+{% assign compact_flex_class = "flex flex--col flex--center-y" %}
+{% assign quad_outer_class = "flex flex--col flex--center-y" %}
+{% assign vert_verse_flex_class = "flex flex--col flex--center-y" %}
+
 {% if actual_line_count <= 6 %}
-  {% assign full_verse_class = "text--base md:text--large lg:text--xlarge" %}
+  {% assign full_verse_class = "text--base md:text--large lg:text--xxlarge" %}
   {% assign vert_verse_class = "text--base lg:text--large" %}
+  {% assign half_h_verse_class = "description lg:description--xlarge" %}
+  {% assign quad_verse_class = "description" %}
 {% elsif actual_line_count <= 14 %}
   {% assign full_verse_class = "text--small md:text--base lg:text--large" %}
   {% assign vert_verse_class = "text--small lg:text--base" %}
+  {% assign half_h_verse_class = "description lg:description--xlarge" %}
+  {% assign quad_verse_class = "description" %}
 {% else %}
-  {% assign full_verse_class = "text--small md:text--small lg:text--base" %}
+  {% assign full_verse_class = "text--small md:text--small lg:text--large" %}
   {% assign vert_verse_class = "text--small lg:text--base" %}
+  {% assign half_h_verse_class = "description lg:description--xlarge" %}
+  {% assign quad_verse_class = "description" %}
+{% endif %}
+
+{% if is_frame == false and actual_line_count > 6 or is_frame == false and has_long_lines %}
+  {% assign full_verse_gap_class = "gap--none" %}
+{% endif %}
+{% if is_frame == false and actual_line_count > 14 %}
+  {% assign reading_pad_class = "p--1 md:p--2 lg:p--3" %}
+{% endif %}
+{% if has_long_lines and is_frame == false and actual_line_count <= 6 %}
+  {% assign full_verse_class = "text--base md:text--large lg:text--large" %}
+{% endif %}
+
+{% assign half_h_excerpt_limit = 6 %}
+{% assign vert_line_limit = 14 %}
+{% assign quad_line_limit = 4 %}
+{% if is_x %}
+  {% assign half_h_excerpt_limit = 10 %}
+  {% assign vert_line_limit = 20 %}
+  {% assign quad_line_limit = 10 %}
+{% endif %}
+{% if is_portrait %}
+  {% assign half_h_excerpt_limit = 8 %}
+  {% assign vert_line_limit = 14 %}
+  {% assign quad_line_limit = 6 %}
+  {% if is_x %}
+    {% assign half_h_excerpt_limit = 12 %}
+    {% assign vert_line_limit = 20 %}
+    {% assign quad_line_limit = 12 %}
+  {% endif %}
+{% endif %}
+
+{% if is_x and is_portrait and actual_line_count <= 14 %}
+  {% assign vert_verse_class = "description--xlarge" %}
+{% endif %}
+
+{% if is_frame %}
+  {% assign plaque_title_class = "title--xxlarge" %}
+  {% assign half_h_title_class = "title--xxlarge" %}
+  {% assign vert_title_class = "title--xxlarge" %}
+  {% assign quad_title_class = "title--xxlarge" %}
+  {% assign plaque_author_class = "description--xxlarge" %}
+  {% assign plaque_meta_class = "label label--xlarge" %}
+  {% assign plaque_stat_class = "label label--xlarge" %}
+  {% assign plaque_quote_class = "image image--adaptive w--12 h--12" %}
+  {% assign quad_author_class = "label label--large label--outline" %}
+  {% assign plaque_pad_class = "p--16" %}
+  {% assign compact_pad_class = "p--12" %}
+  {% assign card_pad_class = "p--8" %}
+  {% assign layout_gap_class = "gap--xxlarge" %}
+  {% assign view_gap_class = "gap--xlarge" %}
+  {% assign half_h_gap_class = "gap--xxlarge" %}
+  {% assign quad_gap_class = "gap--large" %}
+  {% assign full_verse_gap_class = "gap--medium" %}
+  {% assign half_h_verse_gap_class = "gap--small" %}
+  {% assign vert_verse_gap_class = "gap--xsmall" %}
+  {% assign quad_verse_gap_class = "gap--small" %}
+  {% assign plaque_flex_class = "flex flex--col flex--between" %}
+  {% assign quad_outer_class = "flex flex--col flex--between" %}
+  {% if actual_line_count >= 10 %}
+    {% assign vert_verse_flex_class = "flex flex--col flex--between" %}
+  {% endif %}
+  {% if is_portrait %}
+    {% assign full_verse_gap_class = "gap--xxlarge" %}
+    {% assign half_h_verse_gap_class = "gap--xlarge" %}
+  {% endif %}
+
+  {% if actual_line_count <= 6 and longest_line_length <= 35 %}
+    {% assign full_verse_class = "text--mega" %}
+  {% elsif actual_line_count <= 14 and longest_line_length <= 55 %}
+    {% assign full_verse_class = "text--xxxlarge" %}
+  {% else %}
+    {% assign full_verse_class = "text--xxlarge" %}
+  {% endif %}
+
+  {% if actual_line_count <= 6 and longest_line_length <= 35 %}
+    {% assign vert_verse_class = "text--xxxlarge" %}
+  {% else %}
+    {% assign vert_verse_class = "text--xxlarge" %}
+  {% endif %}
+
+  {% if is_portrait %}
+    {% assign half_h_verse_class = "text--xxlarge" %}
+    {% assign half_h_excerpt_limit = 12 %}
+    {% assign vert_line_limit = 20 %}
+    {% assign quad_line_limit = 12 %}
+    {% assign quad_verse_class = "text--xxlarge" %}
+    {% assign quad_verse_gap_class = "gap--xlarge" %}
+    {% if actual_line_count <= 6 and longest_line_length <= 35 %}
+      {% assign half_h_verse_class = "text--xxxlarge" %}
+      {% assign quad_verse_class = "text--xxxlarge" %}
+    {% endif %}
+  {% else %}
+    {% assign half_h_verse_class = "text--xxlarge" %}
+    {% assign half_h_excerpt_limit = 10 %}
+    {% assign quad_line_limit = 10 %}
+    {% assign quad_verse_class = "text--xxlarge" %}
+    {% if actual_line_count <= 6 and longest_line_length <= 35 %}
+      {% assign half_h_verse_class = "text--xxxlarge" %}
+      {% assign quad_verse_class = "text--xxxlarge" %}
+    {% endif %}
+    {% assign vert_line_limit = 20 %}
+  {% endif %}
+  {% if has_long_lines %}
+    {% assign quad_verse_class = "description--xxlarge" %}
+  {% endif %}
+{% endif %}
+
+{% if is_portrait and is_frame == false and is_x == false %}
+  {% if actual_line_count <= 6 %}
+    {% assign full_verse_class = "text--base md:text--large" %}
+  {% endif %}
+{% endif %}
+
+{% comment %}
+  Poetry with very long lines wraps several times at narrow widths. Keep the
+  excerpt line budgets conservative so the wrapped text cannot collide with the
+  title bar or neighbouring lines.
+{% endcomment %}
+{% if has_long_lines %}
+  {% if is_frame %}
+    {% if actual_line_count <= 6 %}
+      {% assign half_h_verse_class = "text--xxlarge" %}
+      {% assign vert_verse_class = "text--xxlarge" %}
+      {% assign half_h_excerpt_limit = 6 %}
+      {% assign vert_line_limit = 6 %}
+    {% else %}
+      {% assign half_h_verse_class = "description--xxlarge" %}
+      {% assign vert_verse_class = "description--xxlarge" %}
+      {% assign half_h_excerpt_limit = 8 %}
+      {% assign vert_line_limit = 20 %}
+    {% endif %}
+    {% assign quad_line_limit = 8 %}
+  {% elsif is_x %}
+    {% assign half_h_verse_class = "description" %}
+    {% assign half_h_excerpt_limit = 6 %}
+    {% assign quad_line_limit = 4 %}
+    {% assign vert_line_limit = 10 %}
+  {% else %}
+    {% assign half_h_verse_class = "description" %}
+    {% assign half_h_excerpt_limit = 3 %}
+    {% assign quad_line_limit = 2 %}
+    {% assign vert_line_limit = 4 %}
+    {% if is_portrait %}
+      {% assign quad_line_limit = 3 %}
+    {% endif %}
+  {% endif %}
 {% endif %}
 
 {% comment %}
@@ -139,28 +396,28 @@
 
 {% if size == 'full' %}
 <div class="flex flex--col flex--center gap--medium h--full text--center w--full w--max-full w--min-0">
-  <span class="label label--large label--inverted">{{ err_badge }}</span>
-  <span class="title title--large lg:title--xlarge w--full w--max-full w--min-0">{{ err_title }}</span>
-  <span class="description lg:description--large w--full w--max-full w--min-0" data-clamp="3">{{ err_msg }}</span>
+  <span class="{{ plaque_meta_class }} label--inverted">{{ err_badge }}</span>
+  <span class="title {{ plaque_title_class }} w--full w--max-full w--min-0">{{ err_title }}</span>
+  <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="3">{{ err_msg }}</span>
 </div>
 {% elsif size == 'half_horizontal' %}
-<div class="flex flex--row flex--center gap--medium h--full w--full w--max-full w--min-0">
-  <span class="label label--inverted">{{ err_badge }}</span>
+<div class="flex flex--row flex--center {{ half_h_gap_class }} h--full w--full w--max-full w--min-0">
+  <span class="{{ plaque_meta_class }} label--inverted">{{ err_badge }}</span>
   <div class="flex flex--col gap--xsmall w--min-0">
-    <span class="title title--small lg:title--base">{{ err_title }}</span>
-    <span class="description" data-clamp="2">{{ err_msg }}</span>
+    <span class="title {{ half_h_title_class }}">{{ err_title }}</span>
+    <span class="{{ plaque_author_class }}" data-clamp="2">{{ err_msg }}</span>
   </div>
 </div>
 {% elsif size == 'half_vertical' %}
-<div class="flex flex--col flex--center gap--small h--full text--center w--full w--max-full w--min-0">
-  <span class="label label--inverted">{{ err_badge }}</span>
-  <span class="title title--small lg:title--base">{{ err_title }}</span>
-  <span class="description" data-clamp="3">{{ err_msg }}</span>
+<div class="flex flex--col flex--center {{ view_gap_class }} h--full text--center w--full w--max-full w--min-0">
+  <span class="{{ plaque_meta_class }} label--inverted">{{ err_badge }}</span>
+  <span class="title {{ vert_title_class }}">{{ err_title }}</span>
+  <span class="{{ plaque_author_class }}" data-clamp="3">{{ err_msg }}</span>
 </div>
 {% else %}
-<div class="flex flex--col flex--center gap--xsmall h--full text--center w--full w--max-full w--min-0">
-  <span class="label label--small label--inverted">{{ err_badge }}</span>
-  <span class="description" data-clamp="2">{{ err_title }}</span>
+<div class="flex flex--col flex--center {{ quad_gap_class }} h--full text--center w--full w--max-full w--min-0">
+  <span class="{{ plaque_meta_class }} label--inverted">{{ err_badge }}</span>
+  <span class="title {{ quad_title_class }}" data-clamp="2">{{ err_title }}</span>
 </div>
 {% endif %}
 {% endtemplate %}
