@@ -32,7 +32,7 @@
         </span>
         {% endif %}
         {% if author_themes != blank %}
-        <span class="label label--small w--full w--max-full w--min-0" data-clamp="1">
+        <span class="label label--small w--full w--max-full w--min-0" data-clamp="2">
           {{ author_themes }}
         </span>
         {% endif %}
@@ -47,7 +47,7 @@
     </div>
 
     {% comment %} Right Reading Pane: Framed Book Page {% endcomment %}
-    <div class="col--span-8 outline p--4 md:p--5 lg:p--6 flex flex--col flex--center-y gap--none w--full h--full w--max-full w--min-0 {{ align_class }}">
+    <div class="col--span-8 outline p--4 md:p--5 lg:p--6 flex flex--col flex--center-y {% if actual_line_count > 14 %}gap--none{% else %}gap--xsmall lg:gap--small{% endif %} w--full h--full w--max-full w--min-0 {{ align_class }}">
       {% for line in poem_lines %}
         {% assign trimmed_line = line | strip %}
         {% if trimmed_line == "" %}

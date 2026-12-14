@@ -1,72 +1,63 @@
-# ============================================================================
-# TRMNL Private Plugin Configuration (src/settings.yml)
-# ============================================================================
 ---
-id: 569377
-name: Daily Poem
-description: Daily public-domain poems
-
-framework_version: latest
-serverless_language: node
-
 strategy: polling
-refresh_interval: 1440
-
-polling_url: "https://poetrydb.org/{% if author != blank %}author,{% endif %}linecount,random/{% if author != blank %}{{ author | strip | url_encode }};{% endif %}-{{ max_lines | default: 14 }};1"
-polling_verb: get
-polling_headers: ""
-polling_body: ""
-
 no_screen_padding: 'no'
 dark_mode: 'no'
-
+static_data: ''
+polling_verb: get
+framework_version: latest
+serverless_language: node
+refresh_interval_floor: ''
+polling_url: 'https://poetrydb.org/{% if author != blank %}author,{% endif %}linecount,random/{% if author != blank %}{{ author | strip | url_encode }};{% endif %}-{{ max_lines | default: 14 }};1'
+polling_headers:
+polling_body:
+id: 569377
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
 custom_fields:
-  - keyname: about
-    name: About This Plugin
-    field_type: author_bio
-    category: life
-    description: Displays a public-domain poem from PoetryDB with adaptive book-page typography for every TRMNL screen size. Works best with a daily (1440m) or hourly (60m) refresh interval.
-    github_url: https://github.com/hossain-khan/trmnl-poetry
-    learn_more_url: https://github.com/thundercomb/poetrydb
-
-  - keyname: max_lines
-    field_type: select
-    name: Maximum Poem Length
-    description: Filter poems by line count so they fit cleanly on your screen
-    options:
-      - Short (up to 8 lines): 8
-      - Classic (up to 14 lines): 14
-      - Extended (up to 20 lines): 20
-    default: "14"
-    optional: true
-
-  - keyname: author
-    field_type: string
-    name: Filter by Poet (Optional)
-    description: Enter a poet name (e.g. Emily Dickinson, William Shakespeare) or leave blank for any poet
-    placeholder: Any poet
-    optional: true
-
-  - keyname: text_alignment
-    field_type: select
-    name: Poem Alignment
-    description: Choose classic left-aligned book layout or centered verse
-    options:
-      - Book Page (Left): left
-      - Centered: center
-    default: left
-    optional: true
-
-  - keyname: show_metadata
-    field_type: boolean
-    name: Show Line Count
-    description: Display the poem line count in the header or sidebar
-    default: true
-    optional: true
-
-  - keyname: custom_title
-    field_type: string
-    name: Custom Plugin Title
-    description: Leave blank to use the plugin instance name or Daily Poem
-    placeholder: Daily Poem
-    optional: true
+- keyname: about
+  name: About This Plugin
+  field_type: author_bio
+  category: life
+  description: Displays a public-domain poem from PoetryDB with adaptive book-page typography for every TRMNL screen size. Works best with a daily (1440m) or hourly (60m) refresh interval.
+  github_url: https://github.com/hossain-khan/trmnl-poetry
+  learn_more_url: https://github.com/thundercomb/poetrydb
+- keyname: max_lines
+  field_type: select
+  name: Maximum Poem Length
+  description: Filter poems by line count so they fit cleanly on your screen
+  options:
+  - Short (up to 8 lines): 8
+  - Classic (up to 14 lines): 14
+  - Extended (up to 20 lines): 20
+  default: '14'
+  optional: true
+- keyname: author
+  field_type: string
+  name: Filter by Poet (Optional)
+  description: Enter a poet name (e.g. Emily Dickinson, William Shakespeare) or leave blank for any poet
+  placeholder: Any poet
+  optional: true
+- keyname: text_alignment
+  field_type: select
+  name: Poem Alignment
+  description: Choose classic left-aligned book layout or centered verse
+  options:
+  - Book Page (Left): left
+  - Centered: center
+  default: left
+  optional: true
+- keyname: show_metadata
+  field_type: boolean
+  name: Show Line Count
+  description: Display the poem line count in the header or sidebar
+  default: true
+  optional: true
+- keyname: custom_title
+  field_type: string
+  name: Custom Plugin Title
+  description: Leave blank to use the plugin instance name or Daily Poem
+  placeholder: Daily Poem
+  optional: true
+name: Daily Poem
+description: Daily public-domain poems
+refresh_interval: 1440

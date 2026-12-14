@@ -61,7 +61,7 @@ async function run(input) {
             lifespan,
             nationality: info.nationality || "",
             period: info.period || "",
-            themes: Array.isArray(info.themes) ? info.themes.slice(0, 3) : [],
+            themes: Array.isArray(info.themes) ? info.themes.slice(0, 2) : [],
             forms: Array.isArray(info.forms) ? info.forms.slice(0, 2) : [],
             poem_count: info.poem_count || null,
             summary: info.summary || "",
