@@ -59,7 +59,7 @@ Renders all 4 layouts (`full`, `half_horizontal`, `half_vertical`, `quadrant`) i
 ```bash
 ./bin/trmnlp build --png
 ```
-Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical.png`, and `_build/quadrant.png` (plus `.html` files). You can also pass `--width`, `--height`, and `--palette <id>` (e.g. `color-4bwry`, `color-6a`, `gray-4`) to test specific devices and color panels. Open and inspect `_build/*.png`, `report/og-vs-x*.png`, and **`v2` portrait renders in `report/images/`** using your vision/file-reading tool before submitting to `trmy` to verify:
+Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical.png`, and `_build/quadrant.png` (plus `.html` files). You can also pass `--width`, `--height`, and `--palette <id>` (e.g. `color-4bwry`, `color-6a`, `gray-4`) to test specific devices and color panels. When inspecting layouts, checking official TRMNL devices (**OG**, **TRMNL X**, and **Frame**) is sufficient. Open and inspect `_build/*.png`, `report/og-vs-x*.png`, and **`v2` portrait renders in `report/images/`** using your vision/file-reading tool before submitting to `trmy` to verify:
 - Zero text clipping, overlap, `...` clamping truncation, or wasted vertical whitespace across all 4 view sizes, OG, TRMNL X landscape, and TRMNL X portrait
 - Proper visual hierarchy, scaling (`md:` / `lg:` steps), and whitespace balance
 - No missing images or broken icons (remember: **no emojis** and **no custom CSS/inline `style="..."` attributes**)

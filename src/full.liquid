@@ -6,7 +6,7 @@
   {% if has_poem %}
   <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium lg:gap--large w--full h--full w--min-0">
     {% comment %} Left Dark Plaque (Landscape) / Top Banner (Portrait) {% endcomment %}
-    <div class="col--span-4 inverse rounded p--4 md:p--5 lg:p--6 flex flex--col flex--space-between gap--small lg:gap--medium w--full w--max-full w--min-0 {{ align_class }}">
+    <div class="col--span-4 inverse rounded p--4 md:p--5 lg:p--6 flex flex--col flex--center-y gap--small lg:gap--medium w--full w--max-full w--min-0 {{ align_class }}">
       <div class="flex flex--col gap--xsmall lg:gap--small w--full w--max-full w--min-0">
         <div>
           <img class="image image--adaptive w--5 h--5 lg:w--6 lg:h--6" src="{{ quote_icon_data_uri }}" alt="" />
@@ -19,27 +19,27 @@
           <em>by {{ poem_author }}</em>
         </span>
         {% if show_metadata and author_lifespan != blank or author_nationality != blank %}
-        <span class="label label--small lg:label--base w--full w--max-full w--min-0" data-clamp="2">
+        <span class="label label--small lg:label--base w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
           {{ author_lifespan }}{% if author_lifespan != blank and author_nationality != blank %} · {% endif %}{{ author_nationality }}
         </span>
         {% endif %}
       </div>
 
       {% if show_metadata %}
-      <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
+      <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0 {{ align_class }}">
         {% if author_period != blank %}
-        <span class="label label--small w--full w--max-full w--min-0" data-clamp="2">
+        <span class="label label--small w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
           {{ author_period }}
         </span>
         {% endif %}
         {% if author_themes != blank %}
-        <span class="label label--small w--full w--max-full w--min-0" data-clamp="2">
+        <span class="label label--small w--full w--max-full w--min-0 {{ align_class }}" data-clamp="2">
           {{ author_themes }}
         </span>
         {% endif %}
         <div class="divider"></div>
         <div>
-          <span class="label label--small lg:label--base">
+          <span class="label label--small lg:label--base {{ align_class }}">
             {{ actual_line_count }} LINES{% if poem_word_count > 0 %} · {{ poem_word_count }} WORDS{% endif %}
           </span>
         </div>
