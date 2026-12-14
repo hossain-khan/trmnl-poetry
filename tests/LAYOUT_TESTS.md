@@ -9,11 +9,11 @@
 
 | Scenario | Description | Passed | Failed | Total | Status |
 |---|---|---:|---:|---:|---|
-| `empty` | Empty / no-data state | 32 | 0 | 32 | PASS |
-| `minimal` | Minimal / ultra-short values | 32 | 0 | 32 | PASS |
-| `long_text` | Very long text & unbreakable words | 32 | 0 | 32 | PASS |
-| `dense` | Dense / high-volume data | 32 | 0 | 32 | PASS |
-| `toggled` | Alternate formats & custom field toggles | 32 | 0 | 32 | PASS |
+| `empty_404` | PoetryDB 404 / no matching poem | 32 | 0 | 32 | PASS |
+| `short_poem` | Short 4-line poem (Emily Dickinson) | 32 | 0 | 32 | PASS |
+| `sonnet_14` | Classic 14-line sonnet | 32 | 0 | 32 | PASS |
+| `long_lines` | Long poetic lines and long title | 32 | 0 | 32 | PASS |
+| `centered_toggled` | Centered verse alignment with hidden metadata | 32 | 0 | 32 | PASS |
 
 ## Failures
 
@@ -21,253 +21,253 @@ No layout or text-clipping failures detected across any scenario, device, orient
 
 ## Visual Preview Gallery
 
-### `empty` — Empty / no-data state
+### `empty_404` — PoetryDB 404 / no matching poem
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![empty og_png landscape full](images/empty-og_png-landscape-full.png)<br>PASS (800×480) | ![empty og_png landscape half_horizontal](images/empty-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![empty og_png landscape half_vertical](images/empty-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![empty og_png landscape quadrant](images/empty-og_png-landscape-quadrant.png)<br>PASS (800×480) |
+| ![empty_404 og_png landscape full](images/empty_404-og_png-landscape-full.png)<br>PASS (800×480) | ![empty_404 og_png landscape half_horizontal](images/empty_404-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![empty_404 og_png landscape half_vertical](images/empty_404-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![empty_404 og_png landscape quadrant](images/empty_404-og_png-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG (`og_png`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![empty og_png portrait full](images/empty-og_png-portrait-full.png)<br>PASS (480×800) | ![empty og_png portrait half_horizontal](images/empty-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![empty og_png portrait half_vertical](images/empty-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![empty og_png portrait quadrant](images/empty-og_png-portrait-quadrant.png)<br>PASS (480×800) |
+| ![empty_404 og_png portrait full](images/empty_404-og_png-portrait-full.png)<br>PASS (480×800) | ![empty_404 og_png portrait half_horizontal](images/empty_404-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![empty_404 og_png portrait half_vertical](images/empty_404-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![empty_404 og_png portrait quadrant](images/empty_404-og_png-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![empty og_bwry landscape full](images/empty-og_bwry-landscape-full.png)<br>PASS (800×480) | ![empty og_bwry landscape half_horizontal](images/empty-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![empty og_bwry landscape half_vertical](images/empty-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![empty og_bwry landscape quadrant](images/empty-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
+| ![empty_404 og_bwry landscape full](images/empty_404-og_bwry-landscape-full.png)<br>PASS (800×480) | ![empty_404 og_bwry landscape half_horizontal](images/empty_404-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![empty_404 og_bwry landscape half_vertical](images/empty_404-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![empty_404 og_bwry landscape quadrant](images/empty_404-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![empty og_bwry portrait full](images/empty-og_bwry-portrait-full.png)<br>PASS (480×800) | ![empty og_bwry portrait half_horizontal](images/empty-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![empty og_bwry portrait half_vertical](images/empty-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![empty og_bwry portrait quadrant](images/empty-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
+| ![empty_404 og_bwry portrait full](images/empty_404-og_bwry-portrait-full.png)<br>PASS (480×800) | ![empty_404 og_bwry portrait half_horizontal](images/empty_404-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![empty_404 og_bwry portrait half_vertical](images/empty_404-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![empty_404 og_bwry portrait quadrant](images/empty_404-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL X (`v2`) — Landscape (1040×780)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![empty v2 landscape full](images/empty-v2-landscape-full.png)<br>PASS (1872×1404) | ![empty v2 landscape half_horizontal](images/empty-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![empty v2 landscape half_vertical](images/empty-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![empty v2 landscape quadrant](images/empty-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
+| ![empty_404 v2 landscape full](images/empty_404-v2-landscape-full.png)<br>PASS (1872×1404) | ![empty_404 v2 landscape half_horizontal](images/empty_404-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![empty_404 v2 landscape half_vertical](images/empty_404-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![empty_404 v2 landscape quadrant](images/empty_404-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
 
 #### TRMNL X (`v2`) — Portrait (780×1040)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![empty v2 portrait full](images/empty-v2-portrait-full.png)<br>PASS (1404×1872) | ![empty v2 portrait half_horizontal](images/empty-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![empty v2 portrait half_vertical](images/empty-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![empty v2 portrait quadrant](images/empty-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
+| ![empty_404 v2 portrait full](images/empty_404-v2-portrait-full.png)<br>PASS (1404×1872) | ![empty_404 v2 portrait half_horizontal](images/empty_404-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![empty_404 v2 portrait half_vertical](images/empty_404-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![empty_404 v2 portrait quadrant](images/empty_404-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![empty frame landscape full](images/empty-frame-landscape-full.png)<br>PASS (2560×1440) | ![empty frame landscape half_horizontal](images/empty-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![empty frame landscape half_vertical](images/empty-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![empty frame landscape quadrant](images/empty-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
+| ![empty_404 frame landscape full](images/empty_404-frame-landscape-full.png)<br>PASS (2560×1440) | ![empty_404 frame landscape half_horizontal](images/empty_404-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![empty_404 frame landscape half_vertical](images/empty_404-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![empty_404 frame landscape quadrant](images/empty_404-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Portrait (1440×2560)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![empty frame portrait full](images/empty-frame-portrait-full.png)<br>PASS (1440×2560) | ![empty frame portrait half_horizontal](images/empty-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![empty frame portrait half_vertical](images/empty-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![empty frame portrait quadrant](images/empty-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
+| ![empty_404 frame portrait full](images/empty_404-frame-portrait-full.png)<br>PASS (1440×2560) | ![empty_404 frame portrait half_horizontal](images/empty_404-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![empty_404 frame portrait half_vertical](images/empty_404-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![empty_404 frame portrait quadrant](images/empty_404-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `minimal` — Minimal / ultra-short values
+### `short_poem` — Short 4-line poem (Emily Dickinson)
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![minimal og_png landscape full](images/minimal-og_png-landscape-full.png)<br>PASS (800×480) | ![minimal og_png landscape half_horizontal](images/minimal-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![minimal og_png landscape half_vertical](images/minimal-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![minimal og_png landscape quadrant](images/minimal-og_png-landscape-quadrant.png)<br>PASS (800×480) |
+| ![short_poem og_png landscape full](images/short_poem-og_png-landscape-full.png)<br>PASS (800×480) | ![short_poem og_png landscape half_horizontal](images/short_poem-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![short_poem og_png landscape half_vertical](images/short_poem-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![short_poem og_png landscape quadrant](images/short_poem-og_png-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG (`og_png`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![minimal og_png portrait full](images/minimal-og_png-portrait-full.png)<br>PASS (480×800) | ![minimal og_png portrait half_horizontal](images/minimal-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![minimal og_png portrait half_vertical](images/minimal-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![minimal og_png portrait quadrant](images/minimal-og_png-portrait-quadrant.png)<br>PASS (480×800) |
+| ![short_poem og_png portrait full](images/short_poem-og_png-portrait-full.png)<br>PASS (480×800) | ![short_poem og_png portrait half_horizontal](images/short_poem-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![short_poem og_png portrait half_vertical](images/short_poem-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![short_poem og_png portrait quadrant](images/short_poem-og_png-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![minimal og_bwry landscape full](images/minimal-og_bwry-landscape-full.png)<br>PASS (800×480) | ![minimal og_bwry landscape half_horizontal](images/minimal-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![minimal og_bwry landscape half_vertical](images/minimal-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![minimal og_bwry landscape quadrant](images/minimal-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
+| ![short_poem og_bwry landscape full](images/short_poem-og_bwry-landscape-full.png)<br>PASS (800×480) | ![short_poem og_bwry landscape half_horizontal](images/short_poem-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![short_poem og_bwry landscape half_vertical](images/short_poem-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![short_poem og_bwry landscape quadrant](images/short_poem-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![minimal og_bwry portrait full](images/minimal-og_bwry-portrait-full.png)<br>PASS (480×800) | ![minimal og_bwry portrait half_horizontal](images/minimal-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![minimal og_bwry portrait half_vertical](images/minimal-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![minimal og_bwry portrait quadrant](images/minimal-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
+| ![short_poem og_bwry portrait full](images/short_poem-og_bwry-portrait-full.png)<br>PASS (480×800) | ![short_poem og_bwry portrait half_horizontal](images/short_poem-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![short_poem og_bwry portrait half_vertical](images/short_poem-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![short_poem og_bwry portrait quadrant](images/short_poem-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL X (`v2`) — Landscape (1040×780)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![minimal v2 landscape full](images/minimal-v2-landscape-full.png)<br>PASS (1872×1404) | ![minimal v2 landscape half_horizontal](images/minimal-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![minimal v2 landscape half_vertical](images/minimal-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![minimal v2 landscape quadrant](images/minimal-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
+| ![short_poem v2 landscape full](images/short_poem-v2-landscape-full.png)<br>PASS (1872×1404) | ![short_poem v2 landscape half_horizontal](images/short_poem-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![short_poem v2 landscape half_vertical](images/short_poem-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![short_poem v2 landscape quadrant](images/short_poem-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
 
 #### TRMNL X (`v2`) — Portrait (780×1040)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![minimal v2 portrait full](images/minimal-v2-portrait-full.png)<br>PASS (1404×1872) | ![minimal v2 portrait half_horizontal](images/minimal-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![minimal v2 portrait half_vertical](images/minimal-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![minimal v2 portrait quadrant](images/minimal-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
+| ![short_poem v2 portrait full](images/short_poem-v2-portrait-full.png)<br>PASS (1404×1872) | ![short_poem v2 portrait half_horizontal](images/short_poem-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![short_poem v2 portrait half_vertical](images/short_poem-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![short_poem v2 portrait quadrant](images/short_poem-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![minimal frame landscape full](images/minimal-frame-landscape-full.png)<br>PASS (2560×1440) | ![minimal frame landscape half_horizontal](images/minimal-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![minimal frame landscape half_vertical](images/minimal-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![minimal frame landscape quadrant](images/minimal-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
+| ![short_poem frame landscape full](images/short_poem-frame-landscape-full.png)<br>PASS (2560×1440) | ![short_poem frame landscape half_horizontal](images/short_poem-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![short_poem frame landscape half_vertical](images/short_poem-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![short_poem frame landscape quadrant](images/short_poem-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Portrait (1440×2560)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![minimal frame portrait full](images/minimal-frame-portrait-full.png)<br>PASS (1440×2560) | ![minimal frame portrait half_horizontal](images/minimal-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![minimal frame portrait half_vertical](images/minimal-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![minimal frame portrait quadrant](images/minimal-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
+| ![short_poem frame portrait full](images/short_poem-frame-portrait-full.png)<br>PASS (1440×2560) | ![short_poem frame portrait half_horizontal](images/short_poem-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![short_poem frame portrait half_vertical](images/short_poem-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![short_poem frame portrait quadrant](images/short_poem-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `long_text` — Very long text & unbreakable words
+### `sonnet_14` — Classic 14-line sonnet
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![long_text og_png landscape full](images/long_text-og_png-landscape-full.png)<br>PASS (800×480) | ![long_text og_png landscape half_horizontal](images/long_text-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![long_text og_png landscape half_vertical](images/long_text-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![long_text og_png landscape quadrant](images/long_text-og_png-landscape-quadrant.png)<br>PASS (800×480) |
+| ![sonnet_14 og_png landscape full](images/sonnet_14-og_png-landscape-full.png)<br>PASS (800×480) | ![sonnet_14 og_png landscape half_horizontal](images/sonnet_14-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![sonnet_14 og_png landscape half_vertical](images/sonnet_14-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![sonnet_14 og_png landscape quadrant](images/sonnet_14-og_png-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG (`og_png`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![long_text og_png portrait full](images/long_text-og_png-portrait-full.png)<br>PASS (480×800) | ![long_text og_png portrait half_horizontal](images/long_text-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![long_text og_png portrait half_vertical](images/long_text-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![long_text og_png portrait quadrant](images/long_text-og_png-portrait-quadrant.png)<br>PASS (480×800) |
+| ![sonnet_14 og_png portrait full](images/sonnet_14-og_png-portrait-full.png)<br>PASS (480×800) | ![sonnet_14 og_png portrait half_horizontal](images/sonnet_14-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![sonnet_14 og_png portrait half_vertical](images/sonnet_14-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![sonnet_14 og_png portrait quadrant](images/sonnet_14-og_png-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![long_text og_bwry landscape full](images/long_text-og_bwry-landscape-full.png)<br>PASS (800×480) | ![long_text og_bwry landscape half_horizontal](images/long_text-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![long_text og_bwry landscape half_vertical](images/long_text-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![long_text og_bwry landscape quadrant](images/long_text-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
+| ![sonnet_14 og_bwry landscape full](images/sonnet_14-og_bwry-landscape-full.png)<br>PASS (800×480) | ![sonnet_14 og_bwry landscape half_horizontal](images/sonnet_14-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![sonnet_14 og_bwry landscape half_vertical](images/sonnet_14-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![sonnet_14 og_bwry landscape quadrant](images/sonnet_14-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![long_text og_bwry portrait full](images/long_text-og_bwry-portrait-full.png)<br>PASS (480×800) | ![long_text og_bwry portrait half_horizontal](images/long_text-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![long_text og_bwry portrait half_vertical](images/long_text-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![long_text og_bwry portrait quadrant](images/long_text-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
+| ![sonnet_14 og_bwry portrait full](images/sonnet_14-og_bwry-portrait-full.png)<br>PASS (480×800) | ![sonnet_14 og_bwry portrait half_horizontal](images/sonnet_14-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![sonnet_14 og_bwry portrait half_vertical](images/sonnet_14-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![sonnet_14 og_bwry portrait quadrant](images/sonnet_14-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL X (`v2`) — Landscape (1040×780)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![long_text v2 landscape full](images/long_text-v2-landscape-full.png)<br>PASS (1872×1404) | ![long_text v2 landscape half_horizontal](images/long_text-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![long_text v2 landscape half_vertical](images/long_text-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![long_text v2 landscape quadrant](images/long_text-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
+| ![sonnet_14 v2 landscape full](images/sonnet_14-v2-landscape-full.png)<br>PASS (1872×1404) | ![sonnet_14 v2 landscape half_horizontal](images/sonnet_14-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![sonnet_14 v2 landscape half_vertical](images/sonnet_14-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![sonnet_14 v2 landscape quadrant](images/sonnet_14-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
 
 #### TRMNL X (`v2`) — Portrait (780×1040)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![long_text v2 portrait full](images/long_text-v2-portrait-full.png)<br>PASS (1404×1872) | ![long_text v2 portrait half_horizontal](images/long_text-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![long_text v2 portrait half_vertical](images/long_text-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![long_text v2 portrait quadrant](images/long_text-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
+| ![sonnet_14 v2 portrait full](images/sonnet_14-v2-portrait-full.png)<br>PASS (1404×1872) | ![sonnet_14 v2 portrait half_horizontal](images/sonnet_14-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![sonnet_14 v2 portrait half_vertical](images/sonnet_14-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![sonnet_14 v2 portrait quadrant](images/sonnet_14-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![long_text frame landscape full](images/long_text-frame-landscape-full.png)<br>PASS (2560×1440) | ![long_text frame landscape half_horizontal](images/long_text-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![long_text frame landscape half_vertical](images/long_text-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![long_text frame landscape quadrant](images/long_text-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
+| ![sonnet_14 frame landscape full](images/sonnet_14-frame-landscape-full.png)<br>PASS (2560×1440) | ![sonnet_14 frame landscape half_horizontal](images/sonnet_14-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![sonnet_14 frame landscape half_vertical](images/sonnet_14-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![sonnet_14 frame landscape quadrant](images/sonnet_14-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Portrait (1440×2560)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![long_text frame portrait full](images/long_text-frame-portrait-full.png)<br>PASS (1440×2560) | ![long_text frame portrait half_horizontal](images/long_text-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![long_text frame portrait half_vertical](images/long_text-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![long_text frame portrait quadrant](images/long_text-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
+| ![sonnet_14 frame portrait full](images/sonnet_14-frame-portrait-full.png)<br>PASS (1440×2560) | ![sonnet_14 frame portrait half_horizontal](images/sonnet_14-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![sonnet_14 frame portrait half_vertical](images/sonnet_14-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![sonnet_14 frame portrait quadrant](images/sonnet_14-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `dense` — Dense / high-volume data
+### `long_lines` — Long poetic lines and long title
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![dense og_png landscape full](images/dense-og_png-landscape-full.png)<br>PASS (800×480) | ![dense og_png landscape half_horizontal](images/dense-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![dense og_png landscape half_vertical](images/dense-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![dense og_png landscape quadrant](images/dense-og_png-landscape-quadrant.png)<br>PASS (800×480) |
+| ![long_lines og_png landscape full](images/long_lines-og_png-landscape-full.png)<br>PASS (800×480) | ![long_lines og_png landscape half_horizontal](images/long_lines-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![long_lines og_png landscape half_vertical](images/long_lines-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![long_lines og_png landscape quadrant](images/long_lines-og_png-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG (`og_png`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![dense og_png portrait full](images/dense-og_png-portrait-full.png)<br>PASS (480×800) | ![dense og_png portrait half_horizontal](images/dense-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![dense og_png portrait half_vertical](images/dense-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![dense og_png portrait quadrant](images/dense-og_png-portrait-quadrant.png)<br>PASS (480×800) |
+| ![long_lines og_png portrait full](images/long_lines-og_png-portrait-full.png)<br>PASS (480×800) | ![long_lines og_png portrait half_horizontal](images/long_lines-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![long_lines og_png portrait half_vertical](images/long_lines-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![long_lines og_png portrait quadrant](images/long_lines-og_png-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![dense og_bwry landscape full](images/dense-og_bwry-landscape-full.png)<br>PASS (800×480) | ![dense og_bwry landscape half_horizontal](images/dense-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![dense og_bwry landscape half_vertical](images/dense-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![dense og_bwry landscape quadrant](images/dense-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
+| ![long_lines og_bwry landscape full](images/long_lines-og_bwry-landscape-full.png)<br>PASS (800×480) | ![long_lines og_bwry landscape half_horizontal](images/long_lines-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![long_lines og_bwry landscape half_vertical](images/long_lines-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![long_lines og_bwry landscape quadrant](images/long_lines-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![dense og_bwry portrait full](images/dense-og_bwry-portrait-full.png)<br>PASS (480×800) | ![dense og_bwry portrait half_horizontal](images/dense-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![dense og_bwry portrait half_vertical](images/dense-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![dense og_bwry portrait quadrant](images/dense-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
+| ![long_lines og_bwry portrait full](images/long_lines-og_bwry-portrait-full.png)<br>PASS (480×800) | ![long_lines og_bwry portrait half_horizontal](images/long_lines-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![long_lines og_bwry portrait half_vertical](images/long_lines-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![long_lines og_bwry portrait quadrant](images/long_lines-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL X (`v2`) — Landscape (1040×780)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![dense v2 landscape full](images/dense-v2-landscape-full.png)<br>PASS (1872×1404) | ![dense v2 landscape half_horizontal](images/dense-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![dense v2 landscape half_vertical](images/dense-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![dense v2 landscape quadrant](images/dense-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
+| ![long_lines v2 landscape full](images/long_lines-v2-landscape-full.png)<br>PASS (1872×1404) | ![long_lines v2 landscape half_horizontal](images/long_lines-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![long_lines v2 landscape half_vertical](images/long_lines-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![long_lines v2 landscape quadrant](images/long_lines-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
 
 #### TRMNL X (`v2`) — Portrait (780×1040)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![dense v2 portrait full](images/dense-v2-portrait-full.png)<br>PASS (1404×1872) | ![dense v2 portrait half_horizontal](images/dense-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![dense v2 portrait half_vertical](images/dense-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![dense v2 portrait quadrant](images/dense-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
+| ![long_lines v2 portrait full](images/long_lines-v2-portrait-full.png)<br>PASS (1404×1872) | ![long_lines v2 portrait half_horizontal](images/long_lines-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![long_lines v2 portrait half_vertical](images/long_lines-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![long_lines v2 portrait quadrant](images/long_lines-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![dense frame landscape full](images/dense-frame-landscape-full.png)<br>PASS (2560×1440) | ![dense frame landscape half_horizontal](images/dense-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![dense frame landscape half_vertical](images/dense-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![dense frame landscape quadrant](images/dense-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
+| ![long_lines frame landscape full](images/long_lines-frame-landscape-full.png)<br>PASS (2560×1440) | ![long_lines frame landscape half_horizontal](images/long_lines-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![long_lines frame landscape half_vertical](images/long_lines-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![long_lines frame landscape quadrant](images/long_lines-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Portrait (1440×2560)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![dense frame portrait full](images/dense-frame-portrait-full.png)<br>PASS (1440×2560) | ![dense frame portrait half_horizontal](images/dense-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![dense frame portrait half_vertical](images/dense-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![dense frame portrait quadrant](images/dense-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
+| ![long_lines frame portrait full](images/long_lines-frame-portrait-full.png)<br>PASS (1440×2560) | ![long_lines frame portrait half_horizontal](images/long_lines-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![long_lines frame portrait half_vertical](images/long_lines-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![long_lines frame portrait quadrant](images/long_lines-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `toggled` — Alternate formats & custom field toggles
+### `centered_toggled` — Centered verse alignment with hidden metadata
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![toggled og_png landscape full](images/toggled-og_png-landscape-full.png)<br>PASS (800×480) | ![toggled og_png landscape half_horizontal](images/toggled-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![toggled og_png landscape half_vertical](images/toggled-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![toggled og_png landscape quadrant](images/toggled-og_png-landscape-quadrant.png)<br>PASS (800×480) |
+| ![centered_toggled og_png landscape full](images/centered_toggled-og_png-landscape-full.png)<br>PASS (800×480) | ![centered_toggled og_png landscape half_horizontal](images/centered_toggled-og_png-landscape-half_horizontal.png)<br>PASS (800×480) | ![centered_toggled og_png landscape half_vertical](images/centered_toggled-og_png-landscape-half_vertical.png)<br>PASS (800×480) | ![centered_toggled og_png landscape quadrant](images/centered_toggled-og_png-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG (`og_png`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![toggled og_png portrait full](images/toggled-og_png-portrait-full.png)<br>PASS (480×800) | ![toggled og_png portrait half_horizontal](images/toggled-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![toggled og_png portrait half_vertical](images/toggled-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![toggled og_png portrait quadrant](images/toggled-og_png-portrait-quadrant.png)<br>PASS (480×800) |
+| ![centered_toggled og_png portrait full](images/centered_toggled-og_png-portrait-full.png)<br>PASS (480×800) | ![centered_toggled og_png portrait half_horizontal](images/centered_toggled-og_png-portrait-half_horizontal.png)<br>PASS (480×800) | ![centered_toggled og_png portrait half_vertical](images/centered_toggled-og_png-portrait-half_vertical.png)<br>PASS (480×800) | ![centered_toggled og_png portrait quadrant](images/centered_toggled-og_png-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Landscape (800×480)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![toggled og_bwry landscape full](images/toggled-og_bwry-landscape-full.png)<br>PASS (800×480) | ![toggled og_bwry landscape half_horizontal](images/toggled-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![toggled og_bwry landscape half_vertical](images/toggled-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![toggled og_bwry landscape quadrant](images/toggled-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
+| ![centered_toggled og_bwry landscape full](images/centered_toggled-og_bwry-landscape-full.png)<br>PASS (800×480) | ![centered_toggled og_bwry landscape half_horizontal](images/centered_toggled-og_bwry-landscape-half_horizontal.png)<br>PASS (800×480) | ![centered_toggled og_bwry landscape half_vertical](images/centered_toggled-og_bwry-landscape-half_vertical.png)<br>PASS (800×480) | ![centered_toggled og_bwry landscape quadrant](images/centered_toggled-og_bwry-landscape-quadrant.png)<br>PASS (800×480) |
 
 #### TRMNL OG Color (`og_bwry` / `color-4bwry`) — Portrait (480×800)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![toggled og_bwry portrait full](images/toggled-og_bwry-portrait-full.png)<br>PASS (480×800) | ![toggled og_bwry portrait half_horizontal](images/toggled-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![toggled og_bwry portrait half_vertical](images/toggled-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![toggled og_bwry portrait quadrant](images/toggled-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
+| ![centered_toggled og_bwry portrait full](images/centered_toggled-og_bwry-portrait-full.png)<br>PASS (480×800) | ![centered_toggled og_bwry portrait half_horizontal](images/centered_toggled-og_bwry-portrait-half_horizontal.png)<br>PASS (480×800) | ![centered_toggled og_bwry portrait half_vertical](images/centered_toggled-og_bwry-portrait-half_vertical.png)<br>PASS (480×800) | ![centered_toggled og_bwry portrait quadrant](images/centered_toggled-og_bwry-portrait-quadrant.png)<br>PASS (480×800) |
 
 #### TRMNL X (`v2`) — Landscape (1040×780)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![toggled v2 landscape full](images/toggled-v2-landscape-full.png)<br>PASS (1872×1404) | ![toggled v2 landscape half_horizontal](images/toggled-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![toggled v2 landscape half_vertical](images/toggled-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![toggled v2 landscape quadrant](images/toggled-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
+| ![centered_toggled v2 landscape full](images/centered_toggled-v2-landscape-full.png)<br>PASS (1872×1404) | ![centered_toggled v2 landscape half_horizontal](images/centered_toggled-v2-landscape-half_horizontal.png)<br>PASS (1872×1404) | ![centered_toggled v2 landscape half_vertical](images/centered_toggled-v2-landscape-half_vertical.png)<br>PASS (1872×1404) | ![centered_toggled v2 landscape quadrant](images/centered_toggled-v2-landscape-quadrant.png)<br>PASS (1872×1404) |
 
 #### TRMNL X (`v2`) — Portrait (780×1040)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![toggled v2 portrait full](images/toggled-v2-portrait-full.png)<br>PASS (1404×1872) | ![toggled v2 portrait half_horizontal](images/toggled-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![toggled v2 portrait half_vertical](images/toggled-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![toggled v2 portrait quadrant](images/toggled-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
+| ![centered_toggled v2 portrait full](images/centered_toggled-v2-portrait-full.png)<br>PASS (1404×1872) | ![centered_toggled v2 portrait half_horizontal](images/centered_toggled-v2-portrait-half_horizontal.png)<br>PASS (1404×1872) | ![centered_toggled v2 portrait half_vertical](images/centered_toggled-v2-portrait-half_vertical.png)<br>PASS (1404×1872) | ![centered_toggled v2 portrait quadrant](images/centered_toggled-v2-portrait-quadrant.png)<br>PASS (1404×1872) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Landscape (2560×1440)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![toggled frame landscape full](images/toggled-frame-landscape-full.png)<br>PASS (2560×1440) | ![toggled frame landscape half_horizontal](images/toggled-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![toggled frame landscape half_vertical](images/toggled-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![toggled frame landscape quadrant](images/toggled-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
+| ![centered_toggled frame landscape full](images/centered_toggled-frame-landscape-full.png)<br>PASS (2560×1440) | ![centered_toggled frame landscape half_horizontal](images/centered_toggled-frame-landscape-half_horizontal.png)<br>PASS (2560×1440) | ![centered_toggled frame landscape half_vertical](images/centered_toggled-frame-landscape-half_vertical.png)<br>PASS (2560×1440) | ![centered_toggled frame landscape quadrant](images/centered_toggled-frame-landscape-quadrant.png)<br>PASS (2560×1440) |
 
 #### TRMNL Frame (`frame` / `color-6a`) — Portrait (1440×2560)
 
 | Full | Half Horizontal | Half Vertical | Quadrant |
 |---|---|---|---|
-| ![toggled frame portrait full](images/toggled-frame-portrait-full.png)<br>PASS (1440×2560) | ![toggled frame portrait half_horizontal](images/toggled-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![toggled frame portrait half_vertical](images/toggled-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![toggled frame portrait quadrant](images/toggled-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
+| ![centered_toggled frame portrait full](images/centered_toggled-frame-portrait-full.png)<br>PASS (1440×2560) | ![centered_toggled frame portrait half_horizontal](images/centered_toggled-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![centered_toggled frame portrait half_vertical](images/centered_toggled-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![centered_toggled frame portrait quadrant](images/centered_toggled-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
