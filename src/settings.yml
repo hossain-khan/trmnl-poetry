@@ -19,6 +19,8 @@ custom_fields:
   field_type: author_bio
   category: life
   email_address: trmnl@hossain.dev
+  github_url: https://github.com/hossain-khan/trmnl-poetry
+  learn_more_url: https://hossain-khan.github.io/trmnl-poetry/
   description: Displays a public-domain poem from PoetryDB with adaptive book-page typography for every TRMNL screen size. Works best with a daily (1440m) or hourly (60m) refresh interval.
 - keyname: max_lines
   field_type: select
