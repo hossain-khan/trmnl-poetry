@@ -2,6 +2,7 @@
 # TRMNL Private Plugin Configuration (src/settings.yml)
 # ============================================================================
 ---
+id: 569377
 name: Daily Poem
 description: Daily public-domain poems
 

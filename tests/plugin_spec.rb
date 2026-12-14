@@ -88,6 +88,13 @@ RSpec.describe 'Daily Poem' do
         label: 'Short 4-line poem (Emily Dickinson)',
         payload: {
           'status' => 200,
+          'author_info' => {
+            'name' => 'Emily Dickinson',
+            'lifespan' => '1830–1886',
+            'nationality' => 'American',
+            'period' => '19th century',
+            'themes' => %w[nature death faith]
+          },
           'data' => [
             {
               'title' => 'A sloop of amber slips away',
@@ -108,7 +115,39 @@ RSpec.describe 'Daily Poem' do
       {
         id: 'sonnet_14',
         label: 'Classic 14-line sonnet',
-        payload: nil,
+        payload: {
+          'status' => 200,
+          'author_info' => {
+            'name' => 'Michael Drayton',
+            'lifespan' => '1563–1631',
+            'nationality' => 'English',
+            'period' => 'English Renaissance',
+            'themes' => %w[love devotion poetry]
+          },
+          'data' => [
+            {
+              'title' => 'To the Reader of These Sonnets',
+              'author' => 'Michael Drayton',
+              'linecount' => '14',
+              'lines' => [
+                'Into these Loves who but for Passion looks,',
+                'At this first sight here let him lay them by',
+                'And seek elsewhere, in turning other books,',
+                'Which better may his labor satisfy.',
+                "No far-fetch'd sigh shall ever wound my breast,",
+                'Love from mine eye a tear shall never wring,',
+                "Nor in Ah me's my whining sonnets drest;",
+                'A libertine, fantasticly I sing.',
+                'My verse is the true image of my mind,',
+                'Ever in motion, still desiring change,',
+                "And as thus to variety inclin'd,",
+                'So in all humours sportively I range.',
+                'My Muse is rightly of the English strain,',
+                'That cannot long one fashion entertain.'
+              ]
+            }
+          ]
+        },
         fields: {},
         expected_text: 'Into these Loves who but for Passion looks,'
       },
@@ -117,6 +156,13 @@ RSpec.describe 'Daily Poem' do
         label: 'Long poetic lines and long title',
         payload: {
           'status' => 200,
+          'author_info' => {
+            'name' => 'Walt Whitman',
+            'lifespan' => '1819–1892',
+            'nationality' => 'American',
+            'period' => '19th century',
+            'themes' => %w[nature science wonder]
+          },
           'data' => [
             {
               'title' => 'Meditations Upon Solitude and the Quiet Turning of the Seasons',
