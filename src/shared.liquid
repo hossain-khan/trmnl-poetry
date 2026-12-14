@@ -195,12 +195,12 @@
 
 {% if actual_line_count <= 6 %}
   {% assign full_verse_class = "text--base md:text--large lg:text--xxlarge" %}
-  {% assign vert_verse_class = "text--base lg:text--large" %}
+  {% assign vert_verse_class = "text--base lg:text--xlarge" %}
   {% assign half_h_verse_class = "description lg:description--xlarge" %}
   {% assign quad_verse_class = "description" %}
 {% elsif actual_line_count <= 14 %}
   {% assign full_verse_class = "text--small md:text--base lg:text--large" %}
-  {% assign vert_verse_class = "text--small lg:text--base" %}
+  {% assign vert_verse_class = "text--small lg:text--large" %}
   {% assign half_h_verse_class = "description lg:description--xlarge" %}
   {% assign quad_verse_class = "description" %}
 {% else %}
@@ -210,6 +210,7 @@
   {% assign quad_verse_class = "description" %}
 {% endif %}
 
+{% assign reading_pad_class = "p--3 lg:p--4" %}
 {% if is_frame == false and actual_line_count > 6 or is_frame == false and has_long_lines %}
   {% assign full_verse_gap_class = "gap--none" %}
 {% endif %}
@@ -241,6 +242,11 @@
 
 {% if is_x and is_portrait and actual_line_count <= 14 %}
   {% assign vert_verse_class = "description--xlarge" %}
+{% endif %}
+
+{% assign quad_shown_count = first_stanza_lines.size | at_most: quad_line_limit %}
+{% if is_frame == false and quad_shown_count <= 6 %}
+  {% assign quad_verse_class = "description lg:description--xlarge" %}
 {% endif %}
 
 {% if is_frame %}

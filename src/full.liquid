@@ -47,7 +47,7 @@
     </div>
 
     {% comment %} Right Reading Pane: Framed Book Page {% endcomment %}
-    <div class="col--span-8 outline {{ reading_pad_class }} flex flex--col flex--center-y {{ full_verse_gap_class }} w--full h--full w--max-full w--min-0 {{ align_class }}"{% if actual_line_count <= 14 %} data-pixel-perfect="true"{% endif %}>
+    <div class="col--span-8 outline {{ reading_pad_class }} flex flex--col flex--center-y {{ full_verse_gap_class }} w--full h--full w--max-full w--min-0 {{ align_class }}">
       {% for line in poem_lines %}
         {% assign trimmed_line = line | strip %}
         {% if trimmed_line == "" %}
