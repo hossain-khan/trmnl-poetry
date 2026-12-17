@@ -13,11 +13,11 @@
       {{ poem_title }}
     </span>
     {% endif %}
-    <div class="flex flex--col flex--stretch-x {{ align_class }} {{ quad_verse_gap_class }} {{ quad_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
+    <div class="flex flex--col {% if center_og_verse %}flex--center-x text--left{% elsif text_alignment == "left" %}flex--left text--left{% else %}flex--stretch-x {{ align_class }}{% endif %} {{ quad_verse_gap_class }} {{ quad_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
       {% for line in first_stanza_lines limit: quad_line_limit %}
         {% assign trimmed_line = line | strip %}
         {% if trimmed_line != "" %}
-          <span class="{{ align_class }} w--full w--max-full w--min-0">{{ line }}</span>
+          <span class="{% if center_og_verse %}w--max-full w--min-0{% else %}{{ align_class }} w--full w--max-full w--min-0{% endif %}">{{ line }}</span>
         {% endif %}
       {% endfor %}
     </div>

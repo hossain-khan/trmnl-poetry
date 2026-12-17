@@ -14,17 +14,23 @@
   </div>
 
   <div class="outline {{ card_pad_class }} {{ vert_verse_flex_class }} {{ vert_verse_gap_class }} grow w--full w--max-full w--min-0 {{ align_class }}">
+    {% unless is_frame %}
+    <div class="flex flex--col {% if center_og_verse %}flex--center-x text--left{% elsif text_alignment == "left" %}flex--left text--left{% else %}{{ align_class }}{% endif %} {{ vert_verse_gap_class }} {{ vert_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
+    {% endunless %}
     {% assign vert_shown = 0 %}
     {% for line in poem_lines %}
       {% if vert_shown >= vert_line_limit %}{% break %}{% endif %}
       {% assign trimmed_line = line | strip %}
       {% if trimmed_line == "" %}
-        <span class="{{ vert_verse_class }} w--full w--max-full w--min-0">&nbsp;</span>
+        <span class="{{ vert_verse_class }} {% if center_og_verse %}w--max-full w--min-0{% else %}{{ align_class }} w--full w--max-full w--min-0{% endif %}">&nbsp;</span>
       {% else %}
         {% assign vert_shown = vert_shown | plus: 1 %}
-        <span class="{{ vert_verse_class }} w--full w--max-full w--min-0">{{ line }}</span>
+        <span class="{{ vert_verse_class }} {% if center_og_verse %}w--max-full w--min-0{% else %}{{ align_class }} w--full w--max-full w--min-0{% endif %}">{{ line }}</span>
       {% endif %}
     {% endfor %}
+    {% unless is_frame %}
+    </div>
+    {% endunless %}
     {% if actual_line_count > vert_shown %}
       <span class="{{ vert_notice_class }} {{ label_align_class }} w--full w--max-full w--min-0">
         {{ actual_line_count | minus: vert_shown }} more lines

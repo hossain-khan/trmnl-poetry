@@ -143,14 +143,29 @@
 {% assign device_width = trmnl.device.width | default: 0 | plus: 0 %}
 {% assign is_frame = false %}
 {% assign is_x = false %}
+{% assign is_kindle = false %}
 {% assign is_portrait = false %}
 {% if device_width > 2000 %}
   {% assign is_frame = true %}
 {% elsif device_width > 1000 %}
   {% assign is_x = true %}
 {% endif %}
+{% if device_width > 1000 and device_width <= 1500 %}
+  {% assign is_kindle = true %}
+{% endif %}
+{% if trmnl.device.model == "amazon_kindle_2024" %}
+  {% assign is_kindle = true %}
+{% endif %}
+{% assign is_og = false %}
+{% if is_frame == false and is_x == false and is_kindle == false %}
+  {% assign is_og = true %}
+{% endif %}
 {% if trmnl.device.orientation == "portrait" %}
   {% assign is_portrait = true %}
+{% endif %}
+{% assign center_og_verse = false %}
+{% if is_og and text_alignment == "center" %}
+  {% assign center_og_verse = true %}
 {% endif %}
 
 {% assign title_len = poem_title | size %}
@@ -333,9 +348,17 @@
   {% endif %}
 {% endif %}
 
-{% if is_portrait and is_frame == false and is_x == false %}
+{% if is_portrait and is_frame == false and is_x == false and is_kindle == false %}
   {% if actual_line_count <= 6 %}
     {% assign full_verse_class = "text--base md:text--large" %}
+  {% endif %}
+{% endif %}
+
+{% if is_kindle and actual_line_count > 6 and actual_line_count <= 14 %}
+  {% if actual_line_count <= 10 and longest_line_length <= 55 %}
+    {% assign full_verse_class = "text--xxlarge" %}
+  {% else %}
+    {% assign full_verse_class = "text--large" %}
   {% endif %}
 {% endif %}
 
