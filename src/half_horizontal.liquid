@@ -24,11 +24,11 @@
     </div>
 
     <div class="col--span-8 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 outline {{ compact_pad_class }} flex flex--col flex--center-y gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
-      <div class="flex flex--col {{ half_h_verse_gap_class }} {{ half_h_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
+      <div class="flex flex--col flex--stretch-x {{ align_class }} {{ half_h_verse_gap_class }} {{ half_h_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
         {% for line in first_stanza_lines limit: half_h_excerpt_limit %}
           {% assign trimmed_line = line | strip %}
           {% if trimmed_line != "" %}
-            <span class="w--full w--max-full w--min-0">{{ line }}</span>
+            <span class="{{ align_class }} w--full w--max-full w--min-0">{{ line }}</span>
           {% endif %}
         {% endfor %}
       </div>
@@ -44,7 +44,7 @@
     </div>
   </div>
   {% else %}
-    {% render "empty_poem_state", size: "half_horizontal", is_not_found: is_not_found %}
+    {% render "empty_poem_state", size: "half_horizontal", is_not_found: is_not_found, plaque_meta_class: plaque_meta_class, plaque_title_class: plaque_title_class, plaque_author_class: plaque_author_class, half_h_title_class: half_h_title_class, vert_title_class: vert_title_class, quad_title_class: quad_title_class, view_gap_class: view_gap_class, half_h_gap_class: half_h_gap_class, quad_gap_class: quad_gap_class %}
   {% endif %}
 </div>
 
