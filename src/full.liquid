@@ -47,15 +47,17 @@
     </div>
 
     {% comment %} Right Reading Pane: Framed Book Page {% endcomment %}
-    <div class="{{ verse_col_span_class }} portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 outline {{ reading_pad_class }} flex flex--col flex--center-y {{ full_verse_gap_class }} w--full h--full w--max-full w--min-0 {{ align_class }}">
-      {% for line in poem_lines %}
-        {% assign trimmed_line = line | strip %}
-        {% if trimmed_line == "" %}
-          <span class="{{ full_verse_class }} w--full w--max-full w--min-0">&nbsp;</span>
-        {% else %}
-          <span class="{{ full_verse_class }} w--full w--max-full w--min-0">{{ line }}</span>
-        {% endif %}
-      {% endfor %}
+    <div class="{{ verse_col_span_class }} portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 outline {{ reading_pad_class }} flex flex--col flex--center-y w--full h--full w--max-full w--min-0 {{ align_class }}">
+      <div class="flex flex--col {% if center_og_verse %}flex--center-x text--left{% elsif text_alignment == "left" %}flex--left text--left{% else %}{{ align_class }}{% endif %} {{ full_verse_gap_class }} {{ full_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
+        {% for line in poem_lines %}
+          {% assign trimmed_line = line | strip %}
+          {% if trimmed_line == "" %}
+            <span class="{{ full_verse_class }} {% if center_og_verse %}w--max-full w--min-0{% else %}{{ align_class }} w--full w--max-full w--min-0{% endif %}">&nbsp;</span>
+          {% else %}
+            <span class="{{ full_verse_class }} {% if center_og_verse %}w--max-full w--min-0{% else %}{{ align_class }} w--full w--max-full w--min-0{% endif %}">{{ line }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
     </div>
   </div>
   {% else %}

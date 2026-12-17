@@ -3,7 +3,7 @@
   "title": "Daily Poem — Layout Render Audit",
   "subtitle": "11 variations × 5 devices × 2 orientations × 4 views = 440 renderings",
   "updated_at": "2026-12-17",
-  "audited_commit": "4ff14ed",
+  "audited_commit": "5159930",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -108,20 +108,7 @@
       "description": "text_alignment=center, show_metadata=false, blank custom_title exercising metadata hiding and fallback title."
     }
   },
-  "findings": {
-    "og-1bit-uneven-line-weight": {
-      "severity": "warning",
-      "title": "Uneven verse line weights on OG/BWRY renders",
-      "description": "On og_png and og_bwry, adjacent centered verse lines alternate between visibly heavier/bold-looking and lighter stroke weights because fractional small-text baselines snap unevenly during 1-bit rasterization (e.g. eight_lines_two_stanzas-og_png-portrait-quadrant lines 1/3 lighter than 2/4; twenty_lines-og_png-portrait-full lines alternating; similar alternation in other centered poems), rather than reflecting intended markup weights.",
-      "fix": "In src/shared.liquid move OG verse stacks to integer-friendly text steps where line budgets allow, keep 1bit:text--black on small gray text, and apply data-pixel-perfect=\"true\" consistently to verse flex containers in src/full.liquid and src/half_vertical.liquid as well as half_horizontal.liquid and quadrant.liquid (Framework 3.4 supports data-pixel-perfect for crisp ePaper rendering). Re-render with ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, and confirm uniform per-line stroke weight in tests/images/*-og_png-*.png."
-    },
-    "kindle-full-underscaled-verse": {
-      "severity": "warning",
-      "title": "Kindle full views render verse undersized with excess card whitespace",
-      "description": "On Amazon Kindle 2024 full layouts (1400×840 landscape and 840×1400 portrait), the centered 14-line sonnet occupies only about 45% of the framed reading card's width and height, leaving large blank margins inside the card while the black plaque typography is noticeably larger; Kindle uses the sm device prefix and misses the md:/lg: verse-size ramp.",
-      "fix": "In src/shared.liquid add a Kindle detection branch (e.g. trmnl.device.model == 'amazon_kindle_2024' or device_width between 1000 and 1500) and after the existing Frame/else typography ramp set full_verse_class = 'text--xxlarge' for 7–14-line Kindle full poems (falling back to text--xlarge when longest_line_length > 55) so the sonnet fills the framed card without wrapping or clipping; keep existing plaque classes and no custom CSS/inline styles. Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, then inspect the Kindle full renders."
-    }
-  },
+  "findings": {},
   "renderings": [
     {
       "id": "empty_404-og_png-landscape-full",
@@ -570,11 +557,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/short_poem-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit OG landscape full pairs the inverse plaque (title, Emily Dickinson, 1830–1886 · American, period, themes, 4 LINES · 21 WORDS) with a crisp four-line verse pane and clean title bar. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "short_poem-og_png-landscape-half_horizontal",
@@ -583,11 +568,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/short_poem-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Landscape half_horizontal shows the inverse plaque title/author/lifespan beside the complete four-line excerpt in the dotted frame, with no truncation or overflow. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "short_poem-og_png-landscape-half_vertical",
@@ -596,11 +579,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/short_poem-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Landscape half_vertical renders the inverse header title with author/lifespan above the framed verse; all four lines are centered cleanly. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "short_poem-og_png-landscape-quadrant",
@@ -609,11 +590,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/short_poem-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Landscape quadrant shows quote icon, all four lines, and the Emily Dickinson outline pill centered cleanly in the 400×240 card. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "short_poem-og_png-portrait-full",
@@ -622,11 +601,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/short_poem-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait full stacks the inverse plaque with full metadata over the four-line verse card; hierarchy and spacing stay balanced with crisp text. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "short_poem-og_png-portrait-half_horizontal",
@@ -635,11 +612,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/short_poem-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait half_horizontal places the inverse plaque with author and lifespan above the framed four-line excerpt, all fully visible and legible. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "short_poem-og_png-portrait-half_vertical",
@@ -648,11 +623,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/short_poem-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait half_vertical fits the two-line inverse title header above the verse; narrow lines wrap at word boundaries into centered readable pairs without clipping. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "short_poem-og_png-portrait-quadrant",
@@ -661,11 +634,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/short_poem-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait quadrant fits quote icon, four-line verse (wrapped cleanly to two lines where needed), and author pill inside the 240×240 card. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "short_poem-og_bwry-landscape-full",
@@ -674,11 +645,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/short_poem-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY landscape full pairs the inverse plaque (title, Emily Dickinson, 1830–1886 · American, period, themes, 4 LINES · 21 WORDS) with a crisp four-line verse pane and clean title bar. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "short_poem-og_bwry-landscape-half_horizontal",
@@ -687,11 +656,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/short_poem-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Landscape half_horizontal shows the inverse plaque title/author/lifespan beside the complete four-line excerpt in the dotted frame, with no truncation or overflow. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "short_poem-og_bwry-landscape-half_vertical",
@@ -700,11 +667,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/short_poem-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Landscape half_vertical renders the inverse header title with author/lifespan above the framed verse; all four lines are centered cleanly. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "short_poem-og_bwry-landscape-quadrant",
@@ -713,11 +678,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/short_poem-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Landscape quadrant shows quote icon, all four lines, and the Emily Dickinson outline pill centered cleanly in the 400×240 card. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "short_poem-og_bwry-portrait-full",
@@ -726,11 +689,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/short_poem-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait full stacks the inverse plaque with full metadata over the four-line verse card; hierarchy and spacing stay balanced with crisp text. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "short_poem-og_bwry-portrait-half_horizontal",
@@ -739,11 +700,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/short_poem-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait half_horizontal places the inverse plaque with author and lifespan above the framed four-line excerpt, all fully visible and legible. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "short_poem-og_bwry-portrait-half_vertical",
@@ -752,11 +711,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/short_poem-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait half_vertical fits the two-line inverse title header above the verse; narrow lines wrap at word boundaries into centered readable pairs without clipping. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "short_poem-og_bwry-portrait-quadrant",
@@ -765,11 +722,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/short_poem-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait quadrant fits quote icon, four-line verse (wrapped cleanly to two lines where needed), and author pill inside the 240×240 card. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Short 4-line poem (Emily Dickinson) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "short_poem-v2-landscape-full",
@@ -1042,11 +997,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/sonnet_14-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Full inverse plaque shows complete Drayton title, 1563–1631 · English, English Renaissance, themes and 14 LINES · 103 WORDS; all 14 lines fit cleanly in the framed page with crisp centered hierarchy. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "sonnet_14-og_png-landscape-half_horizontal",
@@ -1055,11 +1008,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/sonnet_14-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Split layout pairs the title plaque (title, author, 1563–1631 · English) with six centered verse lines and an accurate '8 more lines' notice, with no overflow. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "sonnet_14-og_png-landscape-half_vertical",
@@ -1068,11 +1019,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/sonnet_14-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Black header carries the full title and author/date line above a framed card that fits all 14 sonnet lines at high contrast without clipping. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "sonnet_14-og_png-landscape-quadrant",
@@ -1081,11 +1030,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/sonnet_14-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Quarter postcard shows the opening stanza excerpt, an accurate '10 more lines' notice and the Michael Drayton outline pill cleanly inside bounds. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "sonnet_14-og_png-portrait-full",
@@ -1094,11 +1041,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/sonnet_14-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait stacks the inverse plaque banner over the framed page; full title, metadata block and all 14 lines stay legible and contained. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "sonnet_14-og_png-portrait-half_horizontal",
@@ -1107,11 +1052,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/sonnet_14-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Full-width portrait top card shows the title plaque and first stanza with an accurate '8 more lines' notice and crisp 1-bit contrast. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "sonnet_14-og_png-portrait-half_vertical",
@@ -1120,11 +1063,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/sonnet_14-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Narrow half-screen column wraps the sonnet into short centered phrases and keeps the full plaque title, author and all 14 lines inside the card. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "sonnet_14-og_png-portrait-quadrant",
@@ -1133,11 +1074,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/sonnet_14-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Compact portrait quadrant shows title, opening stanza lines, an excerpt notice and author pill, with tight-but-clean wrapping inside the quarter slot. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "sonnet_14-og_bwry-landscape-full",
@@ -1146,11 +1085,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/sonnet_14-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY panel renders the full plaque metadata and all 14 sonnet lines in sharp black-and-white contrast with the same balanced two-column split. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "sonnet_14-og_bwry-landscape-half_horizontal",
@@ -1159,11 +1096,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/sonnet_14-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Color-panel top-half shows title plaque with author/date, six centered verse lines and '8 more lines' notice cleanly without overflow. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "sonnet_14-og_bwry-landscape-half_vertical",
@@ -1172,11 +1107,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/sonnet_14-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Half-width BWRY card presents full title/author header and all 14 lines crisply inside the framed page with no clipping. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "sonnet_14-og_bwry-landscape-quadrant",
@@ -1185,11 +1118,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/sonnet_14-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY quadrant postcard shows the opening lines, '10 more lines' notice and author pill with strong contrast inside the quarter slot. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "sonnet_14-og_bwry-portrait-full",
@@ -1198,11 +1129,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/sonnet_14-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait BWRY banner and framed page show full title, metadata and all 14 lines with clean spacing and crisp contrast. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "sonnet_14-og_bwry-portrait-half_horizontal",
@@ -1211,11 +1140,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/sonnet_14-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Top-half BWRY card shows full plaque title and opening stanza with accurate '8 more lines' notice and no text collisions. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "sonnet_14-og_bwry-portrait-half_vertical",
@@ -1224,11 +1151,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/sonnet_14-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Narrow BWRY column wraps all 14 sonnet lines within the tall card beneath a readable full-title plaque, with no overflow. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "sonnet_14-og_bwry-portrait-quadrant",
@@ -1237,11 +1162,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/sonnet_14-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY portrait quadrant fits title, opening stanza, excerpt notice and author pill cleanly inside the compact quarter panel. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "sonnet_14-v2-landscape-full",
@@ -1426,11 +1349,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/sonnet_14-amazon_kindle_2024-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "kindle-full-underscaled-verse"
-      ],
-      "assessment": "Kindle full view shows the complete title plaque metadata and all 14 sonnet lines with strong hierarchy, crisp contrast and clean margins. Kindle full view leaves the verse undersized with excess card whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet full view scales the verse to fill the Kindle framed card with balanced margins and readable contrast in landscape, without clipping or overflow."
     },
     {
       "id": "sonnet_14-amazon_kindle_2024-landscape-half_horizontal",
@@ -1472,11 +1393,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/sonnet_14-amazon_kindle_2024-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "kindle-full-underscaled-verse"
-      ],
-      "assessment": "Portrait Kindle full view shows the full plaque metadata block and all 14 lines inside the reading pane with legible type and even spacing. Kindle full view leaves the verse undersized with excess card whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Classic 14-line sonnet full view scales the verse to fill the Kindle framed card with balanced margins and readable contrast in portrait, without clipping or overflow."
     },
     {
       "id": "sonnet_14-amazon_kindle_2024-portrait-half_horizontal",
@@ -1518,11 +1437,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/long_lines-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Full 800×480 view shows the complete wrapped Whitman title, Walt Whitman, 1819–1892 · American, 19th century, themes and 6 LINES · 82 WORDS; all six long lines wrap cleanly inside the framed page. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "long_lines-og_png-landscape-half_horizontal",
@@ -1531,11 +1448,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_lines-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Horizontal landscape view on TRMNL OG (Monochrome), with readable verse and no overflow."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "long_lines-og_png-landscape-half_vertical",
@@ -1544,11 +1459,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_lines-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Half-width card shows a full two-line title plaque with author/date and four wrapped excerpt lines ending in a readable '2 more lines' notice, all within bounds. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "long_lines-og_png-landscape-quadrant",
@@ -1557,11 +1470,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_lines-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Quarter postcard presents two excerpted lines with clean hyphen-free wrapping, '4 more lines' notice and Walt Whitman pill inside the slot. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "long_lines-og_png-portrait-full",
@@ -1570,11 +1481,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_lines-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait stacks the inverse plaque with full wrapped title and metadata above all six long lines, which wrap cleanly with crisp centered alignment. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "long_lines-og_png-portrait-half_horizontal",
@@ -1583,11 +1492,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_lines-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Full-width portrait top card fits the complete two-line title plaque and three wrapped excerpt lines with an accurate '3 more lines' notice and no clipping. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "long_lines-og_png-portrait-half_vertical",
@@ -1596,11 +1503,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_lines-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Vertical portrait view on TRMNL OG (Monochrome), with readable verse and no overflow."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "long_lines-og_png-portrait-quadrant",
@@ -1609,11 +1514,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_lines-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait quadrant postcard fits two-line title, three wrapped excerpt lines, '3 more lines' note and author pill; the two-line title ellipsis is necessary in the tight 240×400 slot. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "long_lines-og_bwry-landscape-full",
@@ -1622,11 +1525,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/long_lines-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY full view shows the complete wrapped Whitman title, metadata block and all six long lines cleanly contained in sharp black-and-white contrast. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "long_lines-og_bwry-landscape-half_horizontal",
@@ -1635,11 +1536,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_lines-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Horizontal landscape view on TRMNL OG Color (BWRY), with readable verse and no overflow."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "long_lines-og_bwry-landscape-half_vertical",
@@ -1648,11 +1547,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_lines-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY half-width card shows a full two-line title plaque and four wrapped excerpt lines with a clear '2 more lines' notice and crisp contrast. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "long_lines-og_bwry-landscape-quadrant",
@@ -1661,11 +1558,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_lines-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY quadrant postcard fits two wrapped excerpt lines, '4 more lines' notice and Walt Whitman pill cleanly inside the quarter slot. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "long_lines-og_bwry-portrait-full",
@@ -1674,11 +1569,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_lines-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait BWRY full view shows the complete plaque title, metadata and all six wrapped long lines with clean spacing and high contrast. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "long_lines-og_bwry-portrait-half_horizontal",
@@ -1687,11 +1580,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_lines-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY portrait top-half card shows the full two-line title plaque and three wrapped excerpt lines with '3 more lines' notice inside bounds. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "long_lines-og_bwry-portrait-half_vertical",
@@ -1700,11 +1591,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_lines-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Vertical portrait view on TRMNL OG Color (BWRY), with readable verse and no overflow."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "long_lines-og_bwry-portrait-quadrant",
@@ -1713,11 +1602,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_lines-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY portrait quadrant fits the title, three wrapped excerpt lines, '3 more lines' note and author pill inside the tight slot; the two-line title ellipsis is necessary here. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long poetic lines and long title renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "long_lines-v2-landscape-full",
@@ -1990,11 +1877,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/twenty_lines-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "All 20 lines fit cleanly in the framed right pane beside a well-proportioned black plaque with full author metadata and 20 LINES · 128 WORDS stats. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "twenty_lines-og_png-landscape-half_horizontal",
@@ -2003,11 +1888,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/twenty_lines-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Plaque shows title, author, and lifespan while the verse pane presents 6 complete lines with an honest '14 more lines' notice above the 20 lines footer. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "twenty_lines-og_png-landscape-half_vertical",
@@ -2016,11 +1899,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/twenty_lines-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Header bar, 14 excerpt lines plus '6 more lines', and footer fit without overflow, but adjacent verse lines alternate noticeably heavier and lighter strokes on the 1-bit render."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "twenty_lines-og_png-landscape-quadrant",
@@ -2029,11 +1910,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/twenty_lines-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Four excerpt lines, '16 more lines', A. Poet pill, and title bar fit crisply in the quadrant postcard with uniform weight. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "twenty_lines-og_png-portrait-full",
@@ -2042,11 +1921,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/twenty_lines-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "All 20 lines fit the framed pane below the plaque with no clipping, but lines 5 and 9–20 render visibly bolder than neighboring lines on the 1-bit render."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "twenty_lines-og_png-portrait-half_horizontal",
@@ -2055,11 +1932,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/twenty_lines-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Title bar, 8 excerpt lines, '12 more lines' notice, and 20 lines footer fit cleanly, though line 5 ('A fifth to name the morning star,') renders heavier than surrounding lines."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "twenty_lines-og_png-portrait-half_vertical",
@@ -2068,11 +1943,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/twenty_lines-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Narrow header and footer frame 14 wrapped excerpt lines plus '6 more lines' without overflow, but wrapped lines alternate between bold-looking and lighter strokes."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "twenty_lines-og_png-portrait-quadrant",
@@ -2081,11 +1954,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/twenty_lines-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Centered title, 6 wrapped excerpt lines, '14 more lines', and author pill fit the postcard, but several excerpt lines render bolder than their neighbors on 1-bit."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "twenty_lines-og_bwry-landscape-full",
@@ -2094,11 +1965,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/twenty_lines-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY output matches the 1-bit monochrome render: all 20 lines fit cleanly beside a balanced plaque with complete metadata and stats. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "twenty_lines-og_bwry-landscape-half_horizontal",
@@ -2107,11 +1976,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/twenty_lines-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Plaque and 6-line excerpt with '14 more lines' notice sit cleanly in the top half with strong black-on-white contrast. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "twenty_lines-og_bwry-landscape-half_vertical",
@@ -2120,11 +1987,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/twenty_lines-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "All 14 excerpt lines, '6 more lines' notice, and footer fit without overflow, but the monochrome BWRY render shows the same uneven bold/light verse line weights."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "twenty_lines-og_bwry-landscape-quadrant",
@@ -2133,11 +1998,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/twenty_lines-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Four excerpt lines, '16 more lines', author pill, and footer render uniformly and crisply in the monochrome postcard. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "twenty_lines-og_bwry-portrait-full",
@@ -2146,11 +2009,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/twenty_lines-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "The 20-line verse and plaque metadata fit without clipping in monochrome, but lines 5 and 9–20 appear noticeably heavier than adjacent lines."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "twenty_lines-og_bwry-portrait-half_horizontal",
@@ -2159,11 +2020,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/twenty_lines-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Plaque and 8-line excerpt with '12 more lines' notice are cleanly aligned, though line 5 renders heavier than the other lines in the monochrome output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "twenty_lines-og_bwry-portrait-half_vertical",
@@ -2172,11 +2031,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/twenty_lines-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Narrow header, 14 wrapped excerpt lines, '6 more lines' notice, and footer fit cleanly, but line weights alternate between bold-looking and light."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "twenty_lines-og_bwry-portrait-quadrant",
@@ -2185,11 +2042,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/twenty_lines-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Title, 6 wrapped excerpt lines, '14 more lines', and author pill fit the postcard, with the same alternating heavy/light verse lines seen in the OG render."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Twenty short lines (max_lines = 20) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "twenty_lines-v2-landscape-full",
@@ -2462,11 +2317,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/eight_lines_two_stanzas-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Black plaque shows title, author, lifespan, period, themes, and 8 LINES · 32 WORDS beside all 8 lines with a clear blank gap between the two stanzas. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "eight_lines_two_stanzas-og_png-landscape-half_horizontal",
@@ -2475,11 +2328,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/eight_lines_two_stanzas-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Plaque and right pane showing the 4-line first stanza with '4 more lines' notice and an 8 lines footer are clean and overflow-free. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "eight_lines_two_stanzas-og_png-landscape-half_vertical",
@@ -2488,11 +2339,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/eight_lines_two_stanzas-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Header bar, both stanzas with a clear stanza gap, and 8 lines footer fit without overflow, but lines alternate between heavier and lighter rasterized strokes."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "eight_lines_two_stanzas-og_png-landscape-quadrant",
@@ -2501,11 +2350,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/eight_lines_two_stanzas-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Quote icon, 4-line first stanza, '4 more lines', author pill, and footer fit the postcard, though lines 2–4 render notably heavier than line 1 on 1-bit."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "eight_lines_two_stanzas-og_png-portrait-full",
@@ -2514,11 +2361,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/eight_lines_two_stanzas-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Plaque metadata and both stanzas with preserved stanza break fit cleanly, but several first-stanza lines render visibly bolder than adjacent lines."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "eight_lines_two_stanzas-og_png-portrait-half_horizontal",
@@ -2527,11 +2372,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/eight_lines_two_stanzas-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Top plaque and 4-line first stanza with '4 more lines' notice fit neatly, though the first line renders heavier than the following lines on 1-bit."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "eight_lines_two_stanzas-og_png-portrait-half_vertical",
@@ -2540,11 +2383,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/eight_lines_two_stanzas-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Narrow two-line header wraps cleanly above all 8 lines with a preserved stanza gap, but line weights alternate noticeably between regular and bold-looking strokes."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "eight_lines_two_stanzas-og_png-portrait-quadrant",
@@ -2553,11 +2394,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/eight_lines_two_stanzas-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Quote icon, title, 4-line excerpt, '4 more lines', author pill, and footer fit neatly, though excerpt lines alternate heavier and lighter."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "eight_lines_two_stanzas-og_bwry-landscape-full",
@@ -2566,11 +2405,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/eight_lines_two_stanzas-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY monochrome render matches OG: plaque metadata and all 8 lines display both stanzas with a clear blank stanza gap and clean alignment. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "eight_lines_two_stanzas-og_bwry-landscape-half_horizontal",
@@ -2579,11 +2416,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/eight_lines_two_stanzas-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Plaque and first-stanza 4-line excerpt with '4 more lines' and 8 lines footer render cleanly with strong black-on-white contrast. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "eight_lines_two_stanzas-og_bwry-landscape-half_vertical",
@@ -2592,11 +2427,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/eight_lines_two_stanzas-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Header bar, both stanzas with gap, and footer fit without overflow, but the monochrome render shows the same uneven heavy/light verse line strokes."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "eight_lines_two_stanzas-og_bwry-landscape-quadrant",
@@ -2605,11 +2438,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/eight_lines_two_stanzas-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Four excerpt lines, '4 more lines', author pill, and footer fit the postcard, with lines 2–4 visibly heavier than line 1 in the monochrome output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "eight_lines_two_stanzas-og_bwry-portrait-full",
@@ -2618,11 +2449,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/eight_lines_two_stanzas-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Plaque metadata and both stanzas with preserved spacing fit cleanly, but several verse lines look bolder than their neighbors in monochrome."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "eight_lines_two_stanzas-og_bwry-portrait-half_horizontal",
@@ -2631,11 +2460,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/eight_lines_two_stanzas-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Top plaque and first-stanza excerpt with '4 more lines' fit neatly, though the first line renders heavier than the others."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "eight_lines_two_stanzas-og_bwry-portrait-half_vertical",
@@ -2644,11 +2471,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/eight_lines_two_stanzas-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Two-line narrow header and all 8 lines with stanza gap fit cleanly, but the verse lines show alternating heavy and light weights."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "eight_lines_two_stanzas-og_bwry-portrait-quadrant",
@@ -2657,11 +2482,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/eight_lines_two_stanzas-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Title, 4-line excerpt, '4 more lines', author pill, and footer fit the postcard cleanly, with the same alternating heavy/light excerpt lines as OG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Eight lines in two stanzas (max_lines = 8) renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "eight_lines_two_stanzas-v2-landscape-full",
@@ -2848,7 +2671,7 @@
       "image": "tests/images/eight_lines_two_stanzas-amazon_kindle_2024-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Plaque title, full metadata, and 8 LINES · 32 WORDS balance both stanzas of 4 lines with a clear stanza gap on the 1400×840 canvas."
+      "assessment": "Eight lines in two stanzas (max_lines = 8) full view scales the verse to fill the Kindle framed card with balanced margins and readable contrast in landscape, without clipping or overflow."
     },
     {
       "id": "eight_lines_two_stanzas-amazon_kindle_2024-landscape-half_horizontal",
@@ -2892,7 +2715,7 @@
       "image": "tests/images/eight_lines_two_stanzas-amazon_kindle_2024-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Top plaque with complete metadata and framed pane showing both stanzas with stanza break are cleanly spaced with crisp, even text."
+      "assessment": "Eight lines in two stanzas (max_lines = 8) full view scales the verse to fill the Kindle framed card with balanced margins and readable contrast in portrait, without clipping or overflow."
     },
     {
       "id": "eight_lines_two_stanzas-amazon_kindle_2024-portrait-half_horizontal",
@@ -2934,11 +2757,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/no_author_info-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Two-pane layout balances the inverse title plaque (Orphaned Verse, by A. Poet, 4 LINES · 22 WORDS) with a crisp centered four-line verse and no empty bio block. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "no_author_info-og_png-landscape-half_horizontal",
@@ -2947,11 +2768,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/no_author_info-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Compact horizontal plaque and outlined verse frame align cleanly with the Daily Poem / 4 lines title bar and no orphaned metadata. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "no_author_info-og_png-landscape-half_vertical",
@@ -2960,11 +2779,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/no_author_info-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Half-vertical card stacks the black title plaque over the centered four-line poem with even margins and a clean footer. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "no_author_info-og_png-landscape-quadrant",
@@ -2973,11 +2790,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/no_author_info-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Compact quadrant card shows the quote glyph, all four verse lines, and the A. Poet pill cleanly inside the 400×240 slot, with title intentionally omitted by design. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "no_author_info-og_png-portrait-full",
@@ -2986,11 +2801,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/no_author_info-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait stacks the inverse banner (full title, author, stats) above the centered verse pane with balanced spacing and no stale bio metadata. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "no_author_info-og_png-portrait-half_horizontal",
@@ -2999,11 +2812,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/no_author_info-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait half-horizontal reflows into stacked plaque and verse rows that fit cleanly with crisp footer labels. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "no_author_info-og_png-portrait-half_vertical",
@@ -3012,11 +2823,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/no_author_info-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Narrow portrait column wraps the centered verse cleanly into eight short lines below the plaque without clipping or overlap. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "no_author_info-og_png-portrait-quadrant",
@@ -3025,11 +2834,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/no_author_info-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait quadrant includes the bold Orphaned Verse title, quote glyph, four-line verse, and author pill with clean spacing. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "no_author_info-og_bwry-landscape-full",
@@ -3038,11 +2845,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/no_author_info-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY panel reproduces the inverse plaque and centered verse with crisp contrast and clean 4 LINES · 22 WORDS metadata. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "no_author_info-og_bwry-landscape-half_horizontal",
@@ -3051,11 +2856,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/no_author_info-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Half-horizontal plaque and verse frame show crisp BWRY contrast and aligned footer labels without orphaned author details. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "no_author_info-og_bwry-landscape-half_vertical",
@@ -3064,11 +2867,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/no_author_info-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Half-vertical plaque and verse card stay balanced and legible on the BWRY palette with no empty bio block. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "no_author_info-og_bwry-landscape-quadrant",
@@ -3077,11 +2878,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/no_author_info-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Quadrant card renders the quote glyph, four verse lines, and A. Poet pill sharply on BWRY, with title intentionally omitted in landscape. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "no_author_info-og_bwry-portrait-full",
@@ -3090,11 +2889,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/no_author_info-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait BWRY banner and verse pane keep strong contrast and balanced spacing with no stale metadata. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "no_author_info-og_bwry-portrait-half_horizontal",
@@ -3103,11 +2900,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/no_author_info-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Stacked BWRY plaque and verse fit the portrait half view cleanly with clear hierarchy and readable footer. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "no_author_info-og_bwry-portrait-half_vertical",
@@ -3116,11 +2911,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/no_author_info-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Narrow BWRY column wraps the verse into neat centered pairs below the plaque without clipping or overflow. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "no_author_info-og_bwry-portrait-quadrant",
@@ -3129,11 +2922,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/no_author_info-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait BWRY quadrant keeps title, verse, and author pill legible and balanced inside the compact card. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Poem with no author biography renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "no_author_info-v2-landscape-full",
@@ -3846,11 +3637,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/unbreakable_word-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit monochrome OG landscape full view keeps the 45-character token on a single centered line inside the framed page while the inverse plaque shows the title, A. Poet bio and 2 LINES · 4 WORDS unclipped. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unbreakable_word-og_png-landscape-half_horizontal",
@@ -3859,11 +3648,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/unbreakable_word-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit monochrome OG landscape half_horizontal fits the token and 'ends the line.' on single lines inside the right-hand card beside a compact inverse plaque, with the Daily Poem footer showing 2 lines. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unbreakable_word-og_png-landscape-half_vertical",
@@ -3872,11 +3659,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/unbreakable_word-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit monochrome OG landscape half_vertical places a compact inverse header above the tall framed card, where the token breaks cleanly at the injected <wbr> boundary and remains legible beside the 2 lines footer. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unbreakable_word-og_png-landscape-quadrant",
@@ -3885,11 +3670,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/unbreakable_word-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit monochrome OG landscape quadrant postcard shows the quote mark, heavy but legible single-line token, 'ends the line.' and A. Poet pill all inside the card bounds. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unbreakable_word-og_png-portrait-full",
@@ -3898,11 +3681,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/unbreakable_word-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit monochrome OG portrait full view stacks the inverse plaque over the page and wraps the token across two centered lines at an injected <wbr> boundary with crisp contrast and nothing clipped. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unbreakable_word-og_png-portrait-half_horizontal",
@@ -3911,11 +3692,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/unbreakable_word-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit monochrome OG portrait half_horizontal keeps the token on one centered line in the framed card below the inverse plaque, fully legible with clear hierarchy and no edge overflow. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unbreakable_word-og_png-portrait-half_vertical",
@@ -3924,11 +3703,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/unbreakable_word-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit monochrome OG portrait half_vertical wraps the token across multiple centered lines at safe <wbr> boundaries inside the narrow framed card, with the 'ends the line.' line and footer completely inside bounds. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unbreakable_word-og_png-portrait-quadrant",
@@ -3937,11 +3714,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/unbreakable_word-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "1-bit monochrome OG portrait quadrant adds the title above the token, which wraps onto two centered lines at a safe <wbr> boundary with the A. Poet pill and footer fully legible and unclipped. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unbreakable_word-og_bwry-landscape-full",
@@ -3950,11 +3725,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/unbreakable_word-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY OG landscape full view keeps the 45-character token on a single centered line inside the framed page while the inverse plaque shows the title, A. Poet bio and 2 LINES · 4 WORDS unclipped. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unbreakable_word-og_bwry-landscape-half_horizontal",
@@ -3963,11 +3736,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/unbreakable_word-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY OG landscape half_horizontal fits the token and 'ends the line.' on single lines inside the right-hand card beside a compact inverse plaque, with the Daily Poem footer showing 2 lines. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unbreakable_word-og_bwry-landscape-half_vertical",
@@ -3976,11 +3747,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/unbreakable_word-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY OG landscape half_vertical places a compact inverse header above the tall framed card, where the token breaks cleanly at the injected <wbr> boundary and remains legible beside the 2 lines footer. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unbreakable_word-og_bwry-landscape-quadrant",
@@ -3989,11 +3758,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/unbreakable_word-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY OG landscape quadrant postcard renders the quote mark, single-line token, 'ends the line.' and A. Poet pill with crisp black-on-white contrast and all content inside bounds. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unbreakable_word-og_bwry-portrait-full",
@@ -4002,11 +3769,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/unbreakable_word-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY OG portrait full view stacks the inverse plaque over the page and wraps the token across two centered lines at an injected <wbr> boundary with crisp contrast and nothing clipped. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unbreakable_word-og_bwry-portrait-half_horizontal",
@@ -4015,11 +3780,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/unbreakable_word-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY OG portrait half_horizontal keeps the token on one centered line in the framed card below the inverse plaque, fully legible with clear hierarchy and no edge overflow. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unbreakable_word-og_bwry-portrait-half_vertical",
@@ -4028,11 +3791,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/unbreakable_word-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY OG portrait half_vertical wraps the token across multiple centered lines at safe <wbr> boundaries inside the narrow framed card, with the 'ends the line.' line and footer completely inside bounds. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unbreakable_word-og_bwry-portrait-quadrant",
@@ -4041,11 +3802,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/unbreakable_word-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "4-bit BWRY OG portrait quadrant adds the title above the token, which wraps onto two centered lines at a safe <wbr> boundary with the A. Poet pill and footer fully legible and unclipped. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Unbreakable long token renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unbreakable_word-v2-landscape-full",
@@ -4320,7 +4079,7 @@
       "image": "tests/images/left_aligned-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "1-bit monochrome OG landscape full view displays the four Dickinson lines flush left in the framed page and left-aligned plaque metadata with strong black-and-white contrast."
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left with uniform stroke weights and clean spacing in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "left_aligned-og_png-landscape-half_horizontal",
@@ -4364,7 +4123,7 @@
       "image": "tests/images/left_aligned-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "1-bit monochrome OG portrait full view keeps the Dickinson verse flush left beneath the inverse plaque, whose left-aligned title, author, dates and tags read crisply with centered quote/stat accents."
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left with uniform stroke weights and clean spacing in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "left_aligned-og_png-portrait-half_horizontal",
@@ -4386,7 +4145,7 @@
       "image": "tests/images/left_aligned-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "1-bit monochrome OG portrait half_vertical keeps the Dickinson lines left-aligned in the tall framed card under the inverse header, wrapping cleanly in the narrow column with no overflow."
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left with uniform stroke weights and clean spacing in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "left_aligned-og_png-portrait-quadrant",
@@ -4408,7 +4167,7 @@
       "image": "tests/images/left_aligned-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "4-bit BWRY OG landscape full view keeps the four-line Dickinson poem flush left in the framed page beside a left-aligned inverse plaque with high-contrast readable metadata and no clipping."
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left with uniform stroke weights and clean spacing in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "left_aligned-og_bwry-landscape-half_horizontal",
@@ -4452,7 +4211,7 @@
       "image": "tests/images/left_aligned-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "4-bit BWRY OG portrait full view keeps the four-line Dickinson poem flush left in the framed page beside a left-aligned inverse plaque with high-contrast readable metadata and no clipping."
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left with uniform stroke weights and clean spacing in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "left_aligned-og_bwry-portrait-half_horizontal",
@@ -4474,7 +4233,7 @@
       "image": "tests/images/left_aligned-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "4-bit BWRY OG portrait half_vertical keeps the Dickinson lines left-aligned in the tall framed card under the inverse header, wrapping cleanly in the narrow column with no overflow."
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left with uniform stroke weights and clean spacing in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "left_aligned-og_bwry-portrait-quadrant",
@@ -4758,11 +4517,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/centered_toggled-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Centered 14-line sonnet sits cleanly in the framed pane beside the Daily Poem plaque with author Michael Drayton and no stats or theme metadata. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "centered_toggled-og_png-landscape-half_horizontal",
@@ -4771,11 +4528,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/centered_toggled-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Compact centered six-line excerpt carries an intentional 8 more lines notice while the Daily Poem title bar fallback and plaque author stay sharp and stats remain hidden. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "centered_toggled-og_png-landscape-half_vertical",
@@ -4784,11 +4539,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/centered_toggled-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "All 14 centered lines fit inside the framed vertical card under the centered title plaque with crisp 1-bit contrast and no metadata block. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "centered_toggled-og_png-landscape-quadrant",
@@ -4797,11 +4550,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/centered_toggled-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Postcard-style quadrant centers four lines with a 10 more lines notice and Michael Drayton author pill above the Daily Poem title bar, with no line/word stats. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "centered_toggled-og_png-portrait-full",
@@ -4810,11 +4561,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/centered_toggled-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait stacks the inverse title banner above the centered 14-line sonnet card with balanced padding and Daily Poem title bar fallback. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "centered_toggled-og_png-portrait-half_horizontal",
@@ -4823,11 +4572,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/centered_toggled-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait half view centers eight excerpt lines with an honest 6 more lines notice under the inverse title card and shows no metadata statistics. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "centered_toggled-og_png-portrait-half_vertical",
@@ -4836,11 +4583,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/centered_toggled-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Narrow portrait column deliberately wraps the centered 14-line sonnet within the card with no clipping; consistent 1-bit weight variance is rendering-only and toggle behavior is correct. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "centered_toggled-og_png-portrait-quadrant",
@@ -4849,11 +4594,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/centered_toggled-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait quadrant pairs the Daily Poem title with six centered wrapped lines, an 8 more lines notice, and the outlined Michael Drayton pill without clipping or stats leakage. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "centered_toggled-og_bwry-landscape-full",
@@ -4862,11 +4605,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/centered_toggled-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY landscape full matches the monochrome composition with centered verse, readable high-contrast ink, Michael Drayton byline, and metadata correctly suppressed. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "centered_toggled-og_bwry-landscape-half_horizontal",
@@ -4875,11 +4616,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/centered_toggled-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY half-horizontal excerpt centers six lines with the intentional 8 more lines label, Daily Poem title bar, and hidden metadata line count. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "centered_toggled-og_bwry-landscape-half_vertical",
@@ -4888,11 +4627,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/centered_toggled-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Full centered sonnet fits the BWRY half-vertical card with solid contrast and clean separation between inverse plaque and verse border. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "centered_toggled-og_bwry-landscape-quadrant",
@@ -4901,11 +4638,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/centered_toggled-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Quadrant centers four lines with the 10 more lines notice and Michael Drayton outline pill on crisp BWRY monochrome ink. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "centered_toggled-og_bwry-portrait-full",
@@ -4914,11 +4649,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/centered_toggled-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "BWRY portrait full stacks the inverse title banner over the centered sonnet page with balanced margins and no metadata stats or themes. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "centered_toggled-og_bwry-portrait-half_horizontal",
@@ -4927,11 +4660,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/centered_toggled-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait BWRY half card centers eight lines plus a 6 more lines notice with Daily Poem title bar fallback and readable contrast. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "centered_toggled-og_bwry-portrait-half_vertical",
@@ -4940,11 +4671,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/centered_toggled-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Wrapped centered verse fills the narrow BWRY portrait card cleanly with no clipped descenders and no metadata statistics. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "centered_toggled-og_bwry-portrait-quadrant",
@@ -4953,11 +4682,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/centered_toggled-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-1bit-uneven-line-weight"
-      ],
-      "assessment": "Portrait quadrant preserves centered six-line excerpt, 8 more lines notice, and Michael Drayton pill inside the card with crisp BWRY ink. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata renders centered with uniform line weights, crisp alignment, and readable e-ink contrast in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "centered_toggled-v2-landscape-full",
@@ -5142,11 +4869,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/centered_toggled-amazon_kindle_2024-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "kindle-full-underscaled-verse"
-      ],
-      "assessment": "Centered verse and metadata suppression are correct, but the sonnet fills under half of the framed card with excess whitespace while the plaque title appears larger than the verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata full view scales the verse to fill the Kindle framed card with balanced margins and readable contrast in landscape, without clipping or overflow."
     },
     {
       "id": "centered_toggled-amazon_kindle_2024-landscape-half_horizontal",
@@ -5188,11 +4913,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/centered_toggled-amazon_kindle_2024-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "kindle-full-underscaled-verse"
-      ],
-      "assessment": "Toggles behave correctly and the centered sonnet is unclipped, but its small text block sits in a large empty reading card beneath a much larger inverse title banner."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered verse alignment with hidden metadata full view scales the verse to fill the Kindle framed card with balanced margins and readable contrast in portrait, without clipping or overflow."
     },
     {
       "id": "centered_toggled-amazon_kindle_2024-portrait-half_horizontal",
