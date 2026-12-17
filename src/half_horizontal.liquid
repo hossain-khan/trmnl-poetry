@@ -7,7 +7,7 @@
   <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 {{ half_h_gap_class }} w--full h--full w--min-0">
     <div class="col--span-4 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 inverse rounded {{ compact_pad_class }} {{ compact_flex_class }} gap--xsmall w--full h--full w--max-full w--min-0 {{ align_class }}">
       <div class="flex flex--col gap--xsmall w--full w--max-full w--min-0">
-        <span class="title {{ half_h_title_class }} w--full w--max-full w--min-0" data-clamp="2">
+        <span class="title {{ half_h_title_class }} w--full w--max-full w--min-0" data-clamp="3">
           {{ poem_title }}
         </span>
         <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="1">
@@ -37,7 +37,7 @@
         {% assign half_h_shown = half_h_excerpt_limit %}
       {% endif %}
       {% if actual_line_count > half_h_shown %}
-        <span class="label label--small 1bit:text--black {{ label_align_class }} w--full w--max-full w--min-0 {{ align_class }}">
+        <span class="{{ half_h_notice_class }} {{ label_align_class }} w--full w--max-full w--min-0 {{ align_class }}">
           {{ actual_line_count | minus: half_h_shown }} more lines
         </span>
       {% endif %}

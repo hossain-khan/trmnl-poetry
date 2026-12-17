@@ -6,7 +6,7 @@
   {% if has_poem %}
   <div class="grid portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 {{ layout_gap_class }} w--full h--full w--min-0">
     {% comment %} Left Dark Plaque (Landscape) / Top Banner (Portrait) {% endcomment %}
-    <div class="col--span-4 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 inverse rounded {{ plaque_pad_class }} {{ plaque_flex_class }} gap--small lg:gap--medium w--full w--max-full w--min-0 {{ align_class }}">
+    <div class="{{ plaque_col_span_class }} portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 inverse rounded {{ plaque_pad_class }} {{ plaque_flex_class }} gap--small lg:gap--medium w--full w--max-full w--min-0 {{ align_class }}">
       <div class="flex flex--col gap--xsmall lg:gap--small w--full w--max-full w--min-0">
         <div>
           <img class="{{ plaque_quote_class }}" src="{{ quote_icon_data_uri }}" alt="" />
@@ -47,7 +47,7 @@
     </div>
 
     {% comment %} Right Reading Pane: Framed Book Page {% endcomment %}
-    <div class="col--span-8 portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 outline {{ reading_pad_class }} flex flex--col flex--center-y {{ full_verse_gap_class }} w--full h--full w--max-full w--min-0 {{ align_class }}">
+    <div class="{{ verse_col_span_class }} portrait:col--span-1 md:portrait:col--span-1 lg:portrait:col--span-1 outline {{ reading_pad_class }} flex flex--col flex--center-y {{ full_verse_gap_class }} w--full h--full w--max-full w--min-0 {{ align_class }}">
       {% for line in poem_lines %}
         {% assign trimmed_line = line | strip %}
         {% if trimmed_line == "" %}

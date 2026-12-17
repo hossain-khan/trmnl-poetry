@@ -2,8 +2,8 @@
   "schema_version": 1,
   "title": "Daily Poem — Layout Render Audit",
   "subtitle": "11 variations × 5 devices × 2 orientations × 4 views = 440 renderings",
-  "updated_at": "2026-12-16",
-  "audited_commit": "163bf7e",
+  "updated_at": "2026-12-17",
+  "audited_commit": "4ff14ed",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -109,30 +109,6 @@
     }
   },
   "findings": {
-    "frame-plaque-under-scaled": {
-      "severity": "warning",
-      "title": "TRMNL Frame inverse plaque/header typography under-scaled with excess empty ink",
-      "description": "On TRMNL Frame (2560×1440 / 1440×2560), inverse plaque and header titles render at title--xxlarge (~28–37px ink) with author/metadata near OG scale inside large black panels across full, half_horizontal and half_vertical poem views, leaving excess empty black space and collapsing title-versus-verse hierarchy.",
-      "fix": "In src/shared.liquid inside the existing {% if is_frame %} branch (gated on trmnl.device.width > 2000 or trmnl.device.model == 'frame'; no frame:/xl: prefix exists), promote the plaque/header title to larger Framework 3.4 display tokens (e.g. render it with text--mega or text--xxxlarge with w--full w--max-full w--min-0 and data-clamp), raise author/meta/stat lines (description--xxlarge, label label--xlarge), shrink Frame plaque/compact padding (e.g. p--8/p--6), and use Frame-specific column spans in src/full.liquid (e.g. col--span-3 / col--span-9) so the plaque fills its slot intentionally. Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report, npm run layout:sheets, then inspect the Frame contact sheets."
-    },
-    "frame-compact-labels-under-scaled": {
-      "severity": "warning",
-      "title": "Frame compact excerpt notices and quadrant author pills under-scaled",
-      "description": "On TRMNL Frame compact views, excerpt notices ('N more lines') use unscaled label--small (~13px) and quadrant outline author pills use label--large (~14px text) beside the much larger scaled verse, making secondary labels barely legible at viewing distance and weakening hierarchy on 2560×1440 and 1440×2560.",
-      "fix": "Add a shared notice label class variable in src/shared.liquid and in the existing is_frame branch set it (and quad_author_class) to label label--xlarge (e.g. label label--xlarge label--outline for the quadrant author pill), then use it for excerpt notices in half_horizontal.liquid, half_vertical.liquid and quadrant.liquid while preserving data-clamp and w--full w--max-full w--min-0. Use Framework 3.4 classes only (no custom CSS, inline styles or emojis). Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, then re-inspect the Frame compact renders."
-    },
-    "frame-empty-error-under-scaled": {
-      "severity": "warning",
-      "title": "TRMNL Frame empty/error states under-scaled with excess whitespace",
-      "description": "On TRMNL Frame, empty_404 and unavailable_error badge, heading and guidance/retry copy render at near-OG pixel sizes (heading/body roughly 15px ink) as a tiny cluster centered in a vast 2560×1440 or 1440×2560 panel, leaving most of the Frame canvas empty.",
-      "fix": "Pass the shared class variables (plaque_meta_class, plaque_title_class, plaque_author_class, half_h_title_class, vert_title_class, quad_title_class and gap classes) explicitly as arguments into every {% render \"empty_poem_state\", ... %} call, and in src/shared.liquid inside the existing is_frame branch supply Frame-scale tokens for the empty/error state (e.g. label label--xlarge badge, larger heading token such as text--xxxlarge, description--xxlarge copy and gap--xlarge spacing) so the error cluster scales to the Frame canvas. Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, then inspect Frame error renders."
-    },
-    "premature-title-ellipsis": {
-      "severity": "warning",
-      "title": "Long Whitman title truncated with ellipsis in compact views despite available space",
-      "description": "The 54-character title 'Meditations Upon Solitude and the Quiet Turning of the Seasons' is clamped to two lines and cut off: OG/BWRY landscape half_horizontal shows '...Quiet Turning of t...', v2 landscape half_horizontal shows '...the Quiet Turning of the Seas...' even though the plaque has empty lower space, and OG/BWRY portrait half_vertical ('...Solitude and the Qui...') and Kindle portrait half_vertical also truncate while vertical space remains.",
-      "fix": "In src/half_horizontal.liquid change the poem_title span from data-clamp=\"2\" to data-clamp=\"3\" and in src/half_vertical.liquid change data-clamp=\"2\" to data-clamp=\"3\" (Framework 3.4 supports multi-line data-clamp; no inline style or custom CSS), keeping compact padding (p--3) so the extra line fits inside the existing plaque height on OG/BWRY and the taller v2 plaque. Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, then inspect the long_lines compact renders."
-    },
     "og-1bit-uneven-line-weight": {
       "severity": "warning",
       "title": "Uneven verse line weights on OG/BWRY renders",
@@ -418,11 +394,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty_404-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled NO MATCH badge, No Poems Found heading and guidance copy fill the 2560×1440 Frame full view with balanced spacing and consistent typography."
     },
     {
       "id": "empty_404-frame-landscape-half_horizontal",
@@ -431,11 +405,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled NO MATCH badge, No Poems Found heading and guidance copy fill the 2560×1440 Frame half horizontal view with balanced spacing and consistent typography."
     },
     {
       "id": "empty_404-frame-landscape-half_vertical",
@@ -444,11 +416,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty_404-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled NO MATCH badge, No Poems Found heading and guidance copy fill the 2560×1440 Frame half vertical view with balanced spacing and consistent typography."
     },
     {
       "id": "empty_404-frame-landscape-quadrant",
@@ -457,11 +427,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/empty_404-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled NO MATCH badge, No Poems Found heading and guidance copy fill the 2560×1440 Frame quadrant view with balanced spacing and consistent typography."
     },
     {
       "id": "empty_404-frame-portrait-full",
@@ -470,11 +438,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty_404-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled NO MATCH badge, No Poems Found heading and guidance copy fill the 1440×2560 Frame full view with balanced spacing and consistent typography."
     },
     {
       "id": "empty_404-frame-portrait-half_horizontal",
@@ -483,11 +449,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled NO MATCH badge, No Poems Found heading and guidance copy fill the 1440×2560 Frame half horizontal view with balanced spacing and consistent typography."
     },
     {
       "id": "empty_404-frame-portrait-half_vertical",
@@ -496,11 +460,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty_404-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled NO MATCH badge, No Poems Found heading and guidance copy fill the 1440×2560 Frame half vertical view with balanced spacing and consistent typography."
     },
     {
       "id": "empty_404-frame-portrait-quadrant",
@@ -509,11 +471,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/empty_404-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled NO MATCH badge, No Poems Found heading and guidance copy fill the 1440×2560 Frame quadrant view with balanced spacing and consistent typography."
     },
     {
       "id": "empty_404-amazon_kindle_2024-landscape-full",
@@ -906,11 +866,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/short_poem-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame landscape full renders the verse large and crisp, but the inverse plaque title and metadata cluster is tiny (~28px title ink) inside a vast black panel with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "short_poem-frame-landscape-half_horizontal",
@@ -919,11 +877,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/short_poem-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame landscape half_horizontal shows crisp scaled verse, but the inverse plaque's title/author/lifespan sit as a small cluster inside a large empty black box."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "short_poem-frame-landscape-half_vertical",
@@ -932,11 +888,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/short_poem-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame landscape half_vertical renders the verse well, but the inverse header title and author occupy a small centered cluster with wide empty black margins in the 1280px header bar."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "short_poem-frame-landscape-quadrant",
@@ -945,11 +899,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/short_poem-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame landscape quadrant scales the four-line verse nicely, but the outlined Emily Dickinson author pill is tiny (~14px text) beneath it, weakening hierarchy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "short_poem-frame-portrait-full",
@@ -958,11 +910,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/short_poem-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame portrait full renders the verse large and crisp, but the inverse plaque title and metadata cluster is tiny (~28px title ink) inside a vast black panel with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "short_poem-frame-portrait-half_horizontal",
@@ -971,11 +921,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/short_poem-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame portrait half_horizontal shows crisp scaled verse, but the inverse plaque's title/author/lifespan sit as a small cluster inside a large empty black box."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "short_poem-frame-portrait-half_vertical",
@@ -984,11 +932,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/short_poem-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame portrait half_vertical fits the inverse header title across the narrow slot and wraps the four-line verse cleanly; layout and hierarchy are balanced. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "short_poem-frame-portrait-quadrant",
@@ -997,11 +943,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/short_poem-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame portrait quadrant scales the four-line verse nicely, but the outlined Emily Dickinson author pill is tiny (~14px text) beneath it, weakening hierarchy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "short_poem-amazon_kindle_2024-landscape-full",
@@ -1394,11 +1338,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/sonnet_14-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Full 2560×1440 view keeps complete plaque metadata and all 14 lines in bounds, but the plaque is an oversized black slab around tiny text with excess reading-pane whitespace; Frame type is under-scaled."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "sonnet_14-frame-landscape-half_horizontal",
@@ -1407,12 +1349,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/sonnet_14-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame top-half preserves title and ten verse lines, yet the large black plaque dwarfs its small title and the '4 more lines' notice and footer are microscopic relative to the screen. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "sonnet_14-frame-landscape-half_vertical",
@@ -1421,12 +1360,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/sonnet_14-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Half-width Frame card shows full title header and all 14 lines without clipping, but title/author are small inside the broad black plaque and verse sits with excess whitespace. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "sonnet_14-frame-landscape-quadrant",
@@ -1435,12 +1371,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/sonnet_14-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame quadrant fits the excerpt, '4 more lines' notice and author badge, but the verse and especially the notice render very small on the 2560×1440 canvas. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "sonnet_14-frame-portrait-full",
@@ -1449,11 +1382,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/sonnet_14-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Portrait Frame full view shows complete title, metadata and all 14 lines, but the huge black banner leaves wide dead space around tiny title and metadata text."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "sonnet_14-frame-portrait-half_horizontal",
@@ -1462,12 +1393,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/sonnet_14-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Portrait top-half Frame keeps all content inside bounds, but the title plaque is under-scaled and the '2 more lines' notice and footer are nearly unreadable at screen scale. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "sonnet_14-frame-portrait-half_vertical",
@@ -1476,12 +1404,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/sonnet_14-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Portrait half-width Frame card shows the full title plaque and all 14 lines cleanly, yet typography is small for the tall 1440×2560 canvas and leaves large empty bands above and below the verse. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "sonnet_14-frame-portrait-quadrant",
@@ -1490,12 +1415,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/sonnet_14-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Portrait Frame quadrant fits title, excerpted lines, '2 more lines' note and author pill, but all typography is undersized inside the tall quarter panel. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "sonnet_14-amazon_kindle_2024-landscape-full",
@@ -1611,10 +1533,9 @@
       "image": "tests/images/long_lines-og_png-landscape-half_horizontal.png",
       "status": "warning",
       "issue_ids": [
-        "premature-title-ellipsis",
         "og-1bit-uneven-line-weight"
       ],
-      "assessment": "Verse lines wrap cleanly with an accurate '3 more lines' notice, but the plaque title truncates to '...Quiet Turning of t...' although the plaque has clear vertical room for a third line. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Horizontal landscape view on TRMNL OG (Monochrome), with readable verse and no overflow."
     },
     {
       "id": "long_lines-og_png-landscape-half_vertical",
@@ -1677,10 +1598,9 @@
       "image": "tests/images/long_lines-og_png-portrait-half_vertical.png",
       "status": "warning",
       "issue_ids": [
-        "premature-title-ellipsis",
         "og-1bit-uneven-line-weight"
       ],
-      "assessment": "Narrow column wraps four excerpt lines with '2 more lines' cleanly, but the plaque truncates the title to 'Solitude and the Qui...' even though the plaque and card have vertical slack. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Vertical portrait view on TRMNL OG (Monochrome), with readable verse and no overflow."
     },
     {
       "id": "long_lines-og_png-portrait-quadrant",
@@ -1717,10 +1637,9 @@
       "image": "tests/images/long_lines-og_bwry-landscape-half_horizontal.png",
       "status": "warning",
       "issue_ids": [
-        "premature-title-ellipsis",
         "og-1bit-uneven-line-weight"
       ],
-      "assessment": "BWRY top-half wraps verse lines with an accurate '3 more lines' notice, but the plaque truncates the title to '...Quiet Turning of t...' despite spare vertical space. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Horizontal landscape view on TRMNL OG Color (BWRY), with readable verse and no overflow."
     },
     {
       "id": "long_lines-og_bwry-landscape-half_vertical",
@@ -1783,10 +1702,9 @@
       "image": "tests/images/long_lines-og_bwry-portrait-half_vertical.png",
       "status": "warning",
       "issue_ids": [
-        "premature-title-ellipsis",
         "og-1bit-uneven-line-weight"
       ],
-      "assessment": "BWRY narrow column wraps the four excerpt lines and '2 more lines' notice cleanly, but truncates the title to 'Solitude and the Qui...' despite vertical room in the plaque. Centered verse lines alternate between heavy and light stroke weights on OG 1-bit/BWRY output."
+      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Vertical portrait view on TRMNL OG Color (BWRY), with readable verse and no overflow."
     },
     {
       "id": "long_lines-og_bwry-portrait-quadrant",
@@ -1819,11 +1737,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_lines-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "premature-title-ellipsis"
-      ],
-      "assessment": "Wide top-half shows all six lines in the reading pane, but the plaque needlessly clamps the title to '...the Quiet Turning of the Seas...' despite a large empty lower plaque area."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Horizontal landscape view on TRMNL X, with readable verse and no overflow."
     },
     {
       "id": "long_lines-v2-landscape-half_vertical",
@@ -1898,11 +1814,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/long_lines-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Full 2560×1440 view keeps the full two-line title, metadata and all six long lines in bounds, but the huge black plaque dwarfs tiny centered text and the reading pane has wide blank bands; Frame typography is undersized."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "long_lines-frame-landscape-half_horizontal",
@@ -1911,12 +1825,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/long_lines-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame top-half keeps the full title plaque and all six wrapped lines inside bounds, yet plaque/verse text and the footer are very small relative to the 2560-wide canvas. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "long_lines-frame-landscape-half_vertical",
@@ -1925,12 +1836,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/long_lines-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Half-width Frame card shows full title plaque and all six wrapped lines cleanly, but verse and title are small inside the tall card with excess whitespace. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "long_lines-frame-landscape-quadrant",
@@ -1939,12 +1847,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/long_lines-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame quadrant fits quote icon, all six wrapped lines and the Walt Whitman label inside bounds, but typography is very small against the 2560×1440 canvas. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "long_lines-frame-portrait-full",
@@ -1953,11 +1858,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/long_lines-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Portrait Frame full view shows complete title plaque, metadata and all six wrapped lines, but the wide black banner and empty card bands make the typography look undersized."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "long_lines-frame-portrait-half_horizontal",
@@ -1966,12 +1869,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/long_lines-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Portrait Frame top-half keeps the full title and all six wrapped lines contained, but title, verse and footer are tiny relative to the 1440-wide screen. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "long_lines-frame-portrait-half_vertical",
@@ -1980,12 +1880,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_lines-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Portrait half-width Frame card shows the full two-line title plaque and all six wrapped lines, yet content is small inside the tall card with large blank bands above and below. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "long_lines-frame-portrait-quadrant",
@@ -1994,12 +1891,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/long_lines-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Portrait Frame quadrant fits the full title, all six wrapped lines and author label in the tall quarter panel, but type is undersized and leaves large empty regions. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "long_lines-amazon_kindle_2024-landscape-full",
@@ -2074,11 +1968,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/long_lines-amazon_kindle_2024-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "premature-title-ellipsis"
-      ],
-      "assessment": "Narrow column wraps all six long lines cleanly inside the card, but the plaque truncates the title to 'and the Quiet Turning of th...' with room for a third line."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Long Whitman title wraps completely without ellipsis in the Half Vertical portrait view on Amazon Kindle 2024, with readable verse and no overflow."
     },
     {
       "id": "long_lines-amazon_kindle_2024-portrait-quadrant",
@@ -2394,11 +2286,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/twenty_lines-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "All 20 lines render cleanly with no overflow, but the plaque title and metadata are under-scaled (~37px title, same as verse) leaving the tall black card mostly empty."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "twenty_lines-frame-landscape-half_horizontal",
@@ -2407,12 +2297,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/twenty_lines-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled",
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Plaque and 10-line excerpt fit cleanly with '10 more lines', but the notice is tiny (~13px) relative to the 36px verse and hard to read on the 2560px canvas. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "twenty_lines-frame-landscape-half_vertical",
@@ -2421,12 +2308,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/twenty_lines-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Title bar and all 20 lines with footer fill the tall half-view with even, crisp 36px typography and no clipping. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "twenty_lines-frame-landscape-quadrant",
@@ -2435,11 +2319,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/twenty_lines-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Quote mark, 10 lines, and author pill fit without overflow, but the '10 more lines' notice is micro-sized relative to the verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "twenty_lines-frame-portrait-full",
@@ -2448,11 +2330,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/twenty_lines-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "All 20 lines fit cleanly below the black banner, but the banner title is under-scaled relative to the 1440px-wide card and verse, leaving large dead black space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "twenty_lines-frame-portrait-half_horizontal",
@@ -2461,12 +2341,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/twenty_lines-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled",
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Header plaque and 12-line excerpt with '8 more lines' fit without overflow, but the '8 more lines' notice is tiny against the 36px verse. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "twenty_lines-frame-portrait-half_vertical",
@@ -2475,12 +2352,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/twenty_lines-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Title header bar and all 20 lines plus footer fill the tall narrow view with clean spacing, crisp 36px text, and no clipping. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "twenty_lines-frame-portrait-quadrant",
@@ -2489,11 +2363,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/twenty_lines-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Quote icon, title, 12-line excerpt, author pill, and footer fit cleanly, but the '8 more lines' notice is too small relative to the verse for comfortable e-ink reading."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "twenty_lines-amazon_kindle_2024-landscape-full",
@@ -2886,11 +2758,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/eight_lines_two_stanzas-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "All 8 lines and the stanza break render cleanly, but the plaque title (37px) is smaller than the 51px verse and sits in a huge empty black card with ~20% text fill."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "eight_lines_two_stanzas-frame-landscape-half_horizontal",
@@ -2899,12 +2769,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/eight_lines_two_stanzas-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled",
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Plaque and first-stanza excerpt fit cleanly with '4 more lines', but the notice is micro-sized (~13px) relative to the 36px verse on the 2560px canvas. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "eight_lines_two_stanzas-frame-landscape-half_vertical",
@@ -2913,12 +2780,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/eight_lines_two_stanzas-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Title bar, both stanzas with clear stanza gap, and 8 lines footer fill the tall half-view with crisp even text and no overflow. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "eight_lines_two_stanzas-frame-landscape-quadrant",
@@ -2927,11 +2791,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/eight_lines_two_stanzas-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Quote icon, 4-line excerpt, and author pill fit without overflow, but the '4 more lines' notice is tiny compared with the verse and floats in large whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "eight_lines_two_stanzas-frame-portrait-full",
@@ -2940,11 +2802,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/eight_lines_two_stanzas-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Both stanzas with preserved spacing render cleanly below the banner, but the 37px plaque title is smaller than the 51px verse and leaves the ~950px-tall black banner mostly empty."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "eight_lines_two_stanzas-frame-portrait-half_horizontal",
@@ -2953,12 +2813,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/eight_lines_two_stanzas-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled",
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Header plaque and 4-line first-stanza excerpt with notice fit without overflow, but the '4 more lines' label is microscopic against the 36px verse. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "eight_lines_two_stanzas-frame-portrait-half_vertical",
@@ -2967,12 +2824,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/eight_lines_two_stanzas-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Header bar, all 8 lines with preserved stanza gap, and 8 lines footer fit neatly in the narrow tall view with crisp even text. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "eight_lines_two_stanzas-frame-portrait-quadrant",
@@ -2981,11 +2835,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/eight_lines_two_stanzas-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Quote icon, title, 4-line excerpt, author pill, and footer fit cleanly, but the '4 more lines' notice is tiny relative to the verse with large vertical gaps."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "eight_lines_two_stanzas-amazon_kindle_2024-landscape-full",
@@ -3378,11 +3230,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/no_author_info-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Verse scales boldly, but the inverse plaque's title/author/stats look undersized against the tall 2560×1440 black panel, leaving excess empty ink around a weak header hierarchy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "no_author_info-frame-landscape-half_horizontal",
@@ -3391,11 +3241,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/no_author_info-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Wide verse reads well, yet the plaque title and stats are small within the expansive black panel and tiny footer, leaving disproportionate whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "no_author_info-frame-landscape-half_vertical",
@@ -3404,11 +3252,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/no_author_info-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Verse card centers cleanly, but the top black title band renders the plaque typography small relative to the Frame canvas and panel height."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "no_author_info-frame-landscape-quadrant",
@@ -3417,11 +3263,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/no_author_info-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Poem-only Frame quadrant scales the four verse lines boldly with a clean icon, A. Poet pill, and title bar inside the card, with title intentionally omitted in landscape. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "no_author_info-frame-portrait-full",
@@ -3430,11 +3274,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/no_author_info-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Huge black portrait banner holds only small centered title/author/stats while the verse pane reads well, creating excess empty black space."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "no_author_info-frame-portrait-half_horizontal",
@@ -3443,11 +3285,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/no_author_info-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Stacked banner and verse frame are overflow-free, but the plaque title and author are under-scaled for the 1440×2560 Frame banner."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "no_author_info-frame-portrait-half_vertical",
@@ -3456,11 +3296,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/no_author_info-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Centered verse fills the narrow column well, yet the tall black header band holds undersized title/author typography relative to the Frame size."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "no_author_info-frame-portrait-quadrant",
@@ -3469,12 +3307,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/no_author_info-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Large verse fills the narrow quadrant nicely, but the small Orphaned Verse title floats with wide gaps and sits smaller than the verse, weakening Frame hierarchy. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "no_author_info-amazon_kindle_2024-landscape-full",
@@ -3835,11 +3670,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/unavailable_error-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled UNAVAILABLE badge, Poem Unavailable heading and retry copy fill the 2560×1440 Frame full view with balanced spacing and consistent typography."
     },
     {
       "id": "unavailable_error-frame-landscape-half_horizontal",
@@ -3848,11 +3681,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled UNAVAILABLE badge, Poem Unavailable heading and retry copy fill the 2560×1440 Frame half horizontal view with balanced spacing and consistent typography."
     },
     {
       "id": "unavailable_error-frame-landscape-half_vertical",
@@ -3861,11 +3692,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled UNAVAILABLE badge, Poem Unavailable heading and retry copy fill the 2560×1440 Frame half vertical view with balanced spacing and consistent typography."
     },
     {
       "id": "unavailable_error-frame-landscape-quadrant",
@@ -3874,11 +3703,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/unavailable_error-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled UNAVAILABLE badge, Poem Unavailable heading and retry copy fill the 2560×1440 Frame quadrant view with balanced spacing and consistent typography."
     },
     {
       "id": "unavailable_error-frame-portrait-full",
@@ -3887,11 +3714,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/unavailable_error-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled UNAVAILABLE badge, Poem Unavailable heading and retry copy fill the 1440×2560 Frame full view with balanced spacing and consistent typography."
     },
     {
       "id": "unavailable_error-frame-portrait-half_horizontal",
@@ -3900,11 +3725,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled UNAVAILABLE badge, Poem Unavailable heading and retry copy fill the 1440×2560 Frame half horizontal view with balanced spacing and consistent typography."
     },
     {
       "id": "unavailable_error-frame-portrait-half_vertical",
@@ -3913,11 +3736,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled UNAVAILABLE badge, Poem Unavailable heading and retry copy fill the 1440×2560 Frame half vertical view with balanced spacing and consistent typography."
     },
     {
       "id": "unavailable_error-frame-portrait-quadrant",
@@ -3926,11 +3747,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/unavailable_error-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-empty-error-under-scaled"
-      ],
-      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Scaled UNAVAILABLE badge, Poem Unavailable heading and retry copy fill the 1440×2560 Frame quadrant view with balanced spacing and consistent typography."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-landscape-full",
@@ -4323,11 +4142,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/unbreakable_word-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 landscape full view keeps the 45-character token on a single centered line inside the framed page while the inverse plaque shows the title, A. Poet bio and 2 LINES · 4 WORDS unclipped. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "unbreakable_word-frame-landscape-half_horizontal",
@@ -4336,11 +4153,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/unbreakable_word-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 landscape half_horizontal fits the token and 'ends the line.' on single lines inside the right-hand card beside a compact inverse plaque, with the Daily Poem footer showing 2 lines. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "unbreakable_word-frame-landscape-half_vertical",
@@ -4349,11 +4164,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/unbreakable_word-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 landscape half_vertical places a compact inverse header above the tall framed card, where the token breaks cleanly at the injected <wbr> boundary and remains legible beside the 2 lines footer. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "unbreakable_word-frame-landscape-quadrant",
@@ -4362,11 +4175,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/unbreakable_word-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 landscape quadrant postcard centers the quote mark, single-line token, 'ends the line.' and A. Poet pill inside the card with comfortable spacing and no clipping. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "unbreakable_word-frame-portrait-full",
@@ -4375,11 +4186,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/unbreakable_word-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 portrait full view stacks the inverse plaque over the page and wraps the token across two centered lines at an injected <wbr> boundary with crisp contrast and nothing clipped. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "unbreakable_word-frame-portrait-half_horizontal",
@@ -4388,11 +4197,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/unbreakable_word-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 portrait half_horizontal keeps the token on one centered line in the framed card below the inverse plaque, fully legible with clear hierarchy and no edge overflow. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "unbreakable_word-frame-portrait-half_vertical",
@@ -4401,11 +4208,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/unbreakable_word-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 portrait half_vertical wraps the token across multiple centered lines at safe <wbr> boundaries inside the narrow framed card, with the 'ends the line.' line and footer completely inside bounds. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "unbreakable_word-frame-portrait-quadrant",
@@ -4414,11 +4219,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/unbreakable_word-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 portrait quadrant adds the title above the token, which wraps onto two centered lines at a safe <wbr> boundary with the A. Poet pill and footer fully legible and unclipped. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "unbreakable_word-amazon_kindle_2024-landscape-full",
@@ -4779,11 +4582,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/left_aligned-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 landscape full view scales the four-line verse prominently and flush left in the framed page, with a left-aligned inverse plaque whose title, author and metadata remain fully legible. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "left_aligned-frame-landscape-half_horizontal",
@@ -4792,11 +4593,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/left_aligned-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 landscape half_horizontal shows the four Dickinson lines flush left inside the right card beside a left-aligned inverse plaque, with all text crisp, in bounds and the 4 lines footer intact. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "left_aligned-frame-landscape-half_vertical",
@@ -4805,11 +4604,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/left_aligned-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 landscape half_vertical shows all four Dickinson lines flush left beneath the inverse header, with clean spacing, legible contrast and nothing clipped. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "left_aligned-frame-landscape-quadrant",
@@ -4818,11 +4615,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/left_aligned-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 landscape quadrant keeps all four Dickinson lines flush left under the centered quote mark with the Emily Dickinson pill centered below and title intentionally omitted because it repeats the first line. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "left_aligned-frame-portrait-full",
@@ -4831,11 +4626,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/left_aligned-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 portrait full view scales the four-line verse prominently and flush left in the framed page, with a left-aligned inverse plaque whose title, author and metadata remain fully legible. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "left_aligned-frame-portrait-half_horizontal",
@@ -4844,11 +4637,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/left_aligned-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 portrait half_horizontal shows the four Dickinson lines flush left inside the right card beside a left-aligned inverse plaque, with all text crisp, in bounds and the 4 lines footer intact. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "left_aligned-frame-portrait-half_vertical",
@@ -4857,11 +4648,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/left_aligned-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 portrait half_vertical keeps the Dickinson lines left-aligned in the tall framed card under the inverse header, wrapping cleanly in the narrow column with no overflow. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "left_aligned-frame-portrait-quadrant",
@@ -4870,11 +4659,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/left_aligned-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame 2560x1440 portrait quadrant keeps all four Dickinson lines flush left under the centered quote mark with the Emily Dickinson pill centered below and title intentionally omitted because it repeats the first line. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "left_aligned-amazon_kindle_2024-landscape-full",
@@ -5267,11 +5054,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/centered_toggled-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame landscape scales the centered sonnet across most of the reading card height and keeps the inverse plaque legible with no stats or theme metadata. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in landscape (2560×1440)."
     },
     {
       "id": "centered_toggled-frame-landscape-half_horizontal",
@@ -5280,12 +5065,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/centered_toggled-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame half-horizontal centers ten macro-scaled lines with a small 4 more lines notice that fits inside the card border without clipping. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in landscape (2560×1440)."
     },
     {
       "id": "centered_toggled-frame-landscape-half_vertical",
@@ -5294,12 +5076,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/centered_toggled-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame vertical half spreads all 14 centered lines evenly under the inverse title plaque with full-height card use and crisp black frame borders. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in landscape (2560×1440)."
     },
     {
       "id": "centered_toggled-frame-landscape-quadrant",
@@ -5308,11 +5087,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/centered_toggled-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame quadrant packs ten centered lines, a 4 more lines notice, and Michael Drayton pill neatly inside the bordered card above the title bar. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in landscape (2560×1440)."
     },
     {
       "id": "centered_toggled-frame-portrait-full",
@@ -5321,11 +5098,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/centered_toggled-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled"
-      ],
-      "assessment": "Frame portrait stacks the inverse title banner over a generously scaled centered 14-line sonnet page with clean Daily Poem fallback and no metadata stats. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame full view renders a book-cover plaque with large headline and anchored metadata beside a clean, legible verse pane in portrait (1440×2560)."
     },
     {
       "id": "centered_toggled-frame-portrait-half_horizontal",
@@ -5334,12 +5109,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/centered_toggled-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame portrait half card displays ten centered lines with an honest 2 more lines notice and balanced inverse header inside the slot. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-horizontal pairs scaled inverse plaque typography with a crisp verse excerpt and legible secondary labels in portrait (1440×2560)."
     },
     {
       "id": "centered_toggled-frame-portrait-half_vertical",
@@ -5348,12 +5120,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/centered_toggled-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-plaque-under-scaled",
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Tall Frame portrait vertical card spaces the wrapped centered 14-line sonnet down the full height with clear title plaque and no clipped bottom line. Frame inverse plaque/header typography is under-scaled relative to the 2560×1440 canvas, leaving excess empty ink. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame half-vertical scales the inverse header title and author line cleanly above a centered, readable verse card in portrait (1440×2560)."
     },
     {
       "id": "centered_toggled-frame-portrait-quadrant",
@@ -5362,11 +5131,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/centered_toggled-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame-compact-labels-under-scaled"
-      ],
-      "assessment": "Frame portrait quadrant shows title, twelve centered lines, a 2 more lines notice, and Michael Drayton outline pill tightly but cleanly above the title bar. Frame compact labels (quadrant author pill and/or excerpt notice) render tiny beside the scaled verse."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Frame quadrant scales verse, excerpt notice and outlined author pill into a clear hierarchy without overflow in portrait (1440×2560)."
     },
     {
       "id": "centered_toggled-amazon_kindle_2024-landscape-full",
