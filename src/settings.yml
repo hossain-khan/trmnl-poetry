@@ -21,7 +21,7 @@ custom_fields:
   email_address: trmnl@hossain.dev
   github_url: https://github.com/hossain-khan/trmnl-poetry
   learn_more_url: https://hossain-khan.github.io/trmnl-poetry/
-  description: Displays a public-domain poem from PoetryDB with adaptive book-page typography for every TRMNL screen size. Works best with a daily (1440m) or hourly (60m) refresh interval.
+  description: A quiet verse for e-ink days. Brings timeless public-domain poems from PoetryDB to your screen, set in adaptive book-page typography crafted for every TRMNL display.
 - keyname: max_lines
   field_type: select
   name: Maximum Poem Length
