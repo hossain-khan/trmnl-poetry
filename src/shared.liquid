@@ -177,6 +177,11 @@
 {% assign plaque_stat_class = "label label--small lg:label--base" %}
 {% assign plaque_quote_class = "image image--adaptive w--5 h--5 lg:w--6 lg:h--6" %}
 {% assign quad_author_class = "label label--small lg:label--base label--outline" %}
+{% assign half_h_notice_class = "label label--small 1bit:text--black" %}
+{% assign vert_notice_class = "label label--small text--gray-30 1bit:text--black" %}
+{% assign quad_notice_class = "label label--small 1bit:text--black" %}
+{% assign plaque_col_span_class = "col--span-4" %}
+{% assign verse_col_span_class = "col--span-8" %}
 {% assign plaque_pad_class = "p--4 md:p--5 lg:p--6" %}
 {% assign compact_pad_class = "p--3" %}
 {% assign card_pad_class = "p--3 lg:p--4" %}
@@ -246,18 +251,26 @@
 {% endif %}
 
 {% if is_frame %}
-  {% assign plaque_title_class = "title--xxlarge" %}
-  {% assign half_h_title_class = "title--xxlarge" %}
-  {% assign vert_title_class = "title--xxlarge" %}
+  {% assign plaque_title_class = "text--xxxlarge" %}
+  {% if title_len <= 40 %}
+    {% assign plaque_title_class = "text--mega" %}
+  {% endif %}
+  {% assign half_h_title_class = "text--xxxlarge" %}
+  {% assign vert_title_class = "text--xxxlarge" %}
   {% assign quad_title_class = "title--xxlarge" %}
-  {% assign plaque_author_class = "description--xxlarge" %}
-  {% assign plaque_meta_class = "label label--xlarge" %}
-  {% assign plaque_stat_class = "label label--xlarge" %}
+  {% assign plaque_author_class = "text--xxlarge" %}
+  {% assign plaque_meta_class = "label label--xxlarge" %}
+  {% assign plaque_stat_class = "label label--xxlarge" %}
   {% assign plaque_quote_class = "image image--adaptive w--12 h--12" %}
-  {% assign quad_author_class = "label label--large label--outline" %}
-  {% assign plaque_pad_class = "p--16" %}
-  {% assign compact_pad_class = "p--12" %}
-  {% assign card_pad_class = "p--8" %}
+  {% assign quad_author_class = "label label--xlarge label--outline" %}
+  {% assign half_h_notice_class = "label label--xlarge" %}
+  {% assign vert_notice_class = "label label--xlarge" %}
+  {% assign quad_notice_class = "label label--xlarge" %}
+  {% assign plaque_col_span_class = "col--span-3" %}
+  {% assign verse_col_span_class = "col--span-9" %}
+  {% assign plaque_pad_class = "p--10" %}
+  {% assign compact_pad_class = "p--8" %}
+  {% assign card_pad_class = "p--6" %}
   {% assign layout_gap_class = "gap--xxlarge" %}
   {% assign view_gap_class = "gap--xlarge" %}
   {% assign half_h_gap_class = "gap--xxlarge" %}
@@ -266,7 +279,10 @@
   {% assign half_h_verse_gap_class = "gap--small" %}
   {% assign vert_verse_gap_class = "gap--xsmall" %}
   {% assign quad_verse_gap_class = "gap--small" %}
-  {% assign plaque_flex_class = "flex flex--col flex--center-y" %}
+  {% assign plaque_flex_class = "flex flex--col flex--between" %}
+  {% if show_metadata == false %}
+    {% assign plaque_flex_class = "flex flex--col flex--center-y" %}
+  {% endif %}
   {% assign quad_outer_class = "flex flex--col flex--between" %}
   {% if actual_line_count >= 10 %}
     {% assign vert_verse_flex_class = "flex flex--col flex--between" %}
@@ -294,7 +310,7 @@
     {% assign half_h_verse_class = "text--xxlarge" %}
     {% assign half_h_excerpt_limit = 12 %}
     {% assign vert_line_limit = 20 %}
-    {% assign quad_line_limit = 12 %}
+    {% assign quad_line_limit = 10 %}
     {% assign quad_verse_class = "text--xxlarge" %}
     {% assign quad_verse_gap_class = "gap--xlarge" %}
     {% if actual_line_count <= 6 and longest_line_length <= 35 %}

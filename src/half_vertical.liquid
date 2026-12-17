@@ -5,7 +5,7 @@
 <div class="layout layout--col {{ view_gap_class }}">
   {% if has_poem %}
   <div class="inverse rounded {{ compact_pad_class }} flex flex--col gap--xsmall no-shrink w--full w--max-full w--min-0 {{ align_class }}">
-    <span class="title {{ vert_title_class }} w--full w--max-full w--min-0" data-clamp="2">
+    <span class="title {{ vert_title_class }} w--full w--max-full w--min-0" data-clamp="3">
       {{ poem_title }}
     </span>
     <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="1">
@@ -26,7 +26,7 @@
       {% endif %}
     {% endfor %}
     {% if actual_line_count > vert_shown %}
-      <span class="label label--small text--gray-30 1bit:text--black {{ label_align_class }} w--full w--max-full w--min-0">
+      <span class="{{ vert_notice_class }} {{ label_align_class }} w--full w--max-full w--min-0">
         {{ actual_line_count | minus: vert_shown }} more lines
       </span>
     {% endif %}
