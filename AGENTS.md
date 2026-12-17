@@ -12,6 +12,7 @@ The bundled references in `.claude/skills/trmnl/references/` are **verbatim copi
 | 2 | [`.claude/skills/trmnl/references/agent_prompt.md`](.claude/skills/trmnl/references/agent_prompt.md) | Core rules: data-first hard gate, mandatory workflows, view dimensions (`800×480`, `800×240`, `400×480`, `400×240`), layout system, image dithering, no-custom-styles, no-emojis, common mistakes |
 | 3 | [`.claude/skills/trmnl/references/template_guide.md`](.claude/skills/trmnl/references/template_guide.md) | Complete TRMNL Framework 3.4 design system reference — every framework class, layout pattern, chart code, item component, and custom-fields YAML schema |
 | 4 | [`.claude/skills/trmnl/references/framework_v3_guide.md`](.claude/skills/trmnl/references/framework_v3_guide.md) | Framework v3 supplement: chromatic palette (`text--red`, `bg--blue`, etc.), CSS variables, label variants, `TRMNLCharts`, `TRMNLMaps`, `image--adaptive`, and v3 migration patterns |
+| 5 | [`.claude/skills/trmnl-layout-audit/SKILL.md`](.claude/skills/trmnl-layout-audit/SKILL.md) | Invocable `trmnl-layout-audit` skill — automates screenshot regeneration, contact sheets, visual inspection, JSON assessment updates, and HTML report generation |
 
 ## 2. Project Layout (`trmnlp` Standard)
 
@@ -26,9 +27,21 @@ trmnl-poetry/
 │   ├── half_horizontal.liquid    # Half horizontal view (800×240)
 │   ├── half_vertical.liquid      # Half vertical view (400×480)
 │   ├── quadrant.liquid           # Quadrant view (400×240)
-│   └── transform.js                # Node 24 serverless transform (poet info & stanza stats)
+│   └── transform.js              # Node 24 serverless transform (poet info & stanza stats)
+├── docs/
+│   ├── layout-audit/
+│   │   ├── layout-render-assessments.json  # JSON source of truth for per-screenshot visual audit & findings
+│   │   ├── layout-audit-report.html        # Generated self-contained HTML audit report (do not hand-edit)
+│   │   └── README.md                       # Audit rubric, workflow, schema & copy-paste AI reviewer prompt
+│   └── ...                       # GitHub Pages showcase site & PRD
+├── scripts/
+│   ├── generate-layout-tests-md.js         # Builds tests/LAYOUT_TESTS.md & tests/images/ from report/report.json
+│   ├── generate-layout-audit-report.py     # Validates layout-render-assessments.json & generates HTML report
+│   └── generate-contact-sheets.py          # Optional Pillow helper to tile 4 views into _build/contact-sheets/
 ├── tests/
-│   └── plugin_spec.rb            # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
+│   ├── plugin_spec.rb                      # RSpec headless browser tests (`it_behaves_like 'a publishable recipe'`)
+│   ├── LAYOUT_TESTS.md                     # Generated visual screenshot gallery
+│   └── images/                             # Rendered scenario PNGs covered by the layout audit
 └── assets/
     ├── icon.svg                  # 512×512 marketplace icon source (SVG)
     ├── icon.png                  # 512×512 marketplace icon (PNG)
@@ -63,7 +76,19 @@ Generates `_build/full.png`, `_build/half_horizontal.png`, `_build/half_vertical
 - Proper visual hierarchy, scaling (`md:` / `lg:` steps), and whitespace balance
 - No missing images or broken icons (remember: **no emojis** and **no custom CSS/inline `style="..."` attributes**)
 
-### Step 4: Pre-`trmy` & Marketplace Submission Checklist
+### Step 4: Persistent Visual Layout Audit (`docs/layout-audit/`)
+Invoke the bundled **[`trmnl-layout-audit`](.claude/skills/trmnl-layout-audit/SKILL.md)** skill (e.g. `/trmnl-layout-audit` or *"run the layout audit"*), or run the persistent visual audit loop documented in [`docs/layout-audit/README.md`](docs/layout-audit/README.md):
+```bash
+npm run layout:report    # Refresh tests/images/ and tests/LAYOUT_TESTS.md
+npm run layout:sheets    # Optional: tile 4 views per device/orientation into _build/contact-sheets/
+npm run layout:audit     # Validate 100% coverage in layout-render-assessments.json & regenerate HTML report
+```
+- Visually inspect **every** rendering in `tests/images/` (via `_build/contact-sheets/*.png` or individual PNGs) — never mark renderings `pass` without looking.
+- Record reusable findings in `docs/layout-audit/layout-render-assessments.json` with concrete Framework 3.4 + Liquid fixes verified against `.claude/skills/trmnl/references/`.
+- Re-run `npm run layout:audit` (exits non-zero if any PNG in `tests/images/` is unassessed or any status mismatches its `issue_ids`) and commit the JSON + generated HTML report together.
+
+### Step 5: Pre-`trmy` & Marketplace Submission Checklist
+- **Device-Prefix Rule (Critical for Frame)**: `sm:` targets Kindle; `md:` targets TRMNL OG **and** TRMNL Frame (`screen--frame` + `screen--md`); `lg:` targets TRMNL X (`screen--lg`). There is **no `frame:` or `xl:` CSS prefix** — branch in Liquid on `trmnl.device.model == 'frame'` or `trmnl.device.width` for Frame-specific scaling.
 - **Horizontal Blowout Prevention**: Add `w--full w--max-full w--min-0` on flex/grid containers (`.item`, `.content`, `.flex`) and `data-fit-value="true"` spans so long unbreakable words or dense metrics never push past container bounds.
 - **`data-fit-value` Height vs. Width**: `data-fit-value` / `data-value-fit-max-height` constrains height, not single-word width — step down initial `value--*` sizes in Liquid (e.g. based on string length) when long words or multi-digit values appear.
 - **Portrait Breakpoint Cascade**: Stack multi-column grids across both OG and TRMNL X portrait using `portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1`, use `md:portrait:*` / `lg:portrait:*` when overriding `md:*` / `lg:*`, and add `data-clamp` + responsive `value--*` sizes on secondary cards.

@@ -34,7 +34,11 @@ Before opening a pull request, run the local verification suite via [`bin/trmnlp
 ./bin/trmnlp lint
 ./bin/trmnlp test --report report
 ./bin/trmnlp build --png
+npm run layout:report
+npm run layout:audit
 ```
+
+For visual layout audits, invoke `/trmnl-layout-audit` (or follow [`docs/layout-audit/README.md`](docs/layout-audit/README.md)) to inspect every screenshot in `tests/images/` and update [`docs/layout-audit/layout-render-assessments.json`](docs/layout-audit/layout-render-assessments.json) and the generated HTML report.
 
 All changes must pass:
 - `trmnlp lint` with zero issues (all 36 official checks)

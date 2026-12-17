@@ -31,7 +31,9 @@
     "test": "./bin/trmnlp test --report report",
     "layout:report": "node scripts/generate-layout-tests-md.js",
     "validate": "./bin/trmnlp lint && ./bin/trmnlp test",
-    "push": "./bin/trmnlp push"
+    "push": "./bin/trmnlp push",
+    "layout:sheets": "python3 scripts/generate-contact-sheets.py",
+    "layout:audit": "python3 scripts/generate-layout-audit-report.py"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -42,6 +44,7 @@
     "assets/",
     "bin/",
     "docs/",
+    "scripts/",
     "tests/",
     ".trmnlp.yml",
     "AGENTS.md",

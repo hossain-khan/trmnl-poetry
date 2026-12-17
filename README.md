@@ -30,11 +30,13 @@ A [TRMNL](https://trmnl.com) e-ink plugin that displays public-domain English po
 ./bin/trmnlp lint --format json  # Run 36 official TRMNL lint checks
 ./bin/trmnlp test --report report # Run RSpec + headless browser suite
 ./bin/trmnlp build --png         # Render PNGs for all 4 views
-npm run layout:report            # Regenerate tests/LAYOUT_TESTS.md
+npm run layout:report            # Regenerate tests/LAYOUT_TESTS.md & tests/images/
+npm run layout:sheets            # Optional: tile 4 views into _build/contact-sheets/
+npm run layout:audit             # Validate visual audit JSON & regenerate HTML report
 ./bin/trmnlp push                # Push to TRMNL
 ```
 
-See [`docs/PRD.md`](docs/PRD.md) for the product specification and [`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md) for the full device/orientation visual test gallery.
+See [`docs/PRD.md`](docs/PRD.md) for the product specification, [`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md) for the full device/orientation visual test gallery, and [`docs/layout-audit/README.md`](docs/layout-audit/README.md) for the persistent visual layout audit system and [`trmnl-layout-audit`](.claude/skills/trmnl-layout-audit/SKILL.md) agent skill.
 
 ## License
 
