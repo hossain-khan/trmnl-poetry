@@ -3,7 +3,7 @@
   "title": "Daily Poem — Layout Render Audit",
   "subtitle": "11 variations × 5 devices × 2 orientations × 4 views = 440 renderings",
   "updated_at": "2026-12-16",
-  "audited_commit": "d1907fe",
+  "audited_commit": "163bf7e",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -127,30 +127,6 @@
       "description": "On TRMNL Frame, empty_404 and unavailable_error badge, heading and guidance/retry copy render at near-OG pixel sizes (heading/body roughly 15px ink) as a tiny cluster centered in a vast 2560×1440 or 1440×2560 panel, leaving most of the Frame canvas empty.",
       "fix": "Pass the shared class variables (plaque_meta_class, plaque_title_class, plaque_author_class, half_h_title_class, vert_title_class, quad_title_class and gap classes) explicitly as arguments into every {% render \"empty_poem_state\", ... %} call, and in src/shared.liquid inside the existing is_frame branch supply Frame-scale tokens for the empty/error state (e.g. label label--xlarge badge, larger heading token such as text--xxxlarge, description--xxlarge copy and gap--xlarge spacing) so the error cluster scales to the Frame canvas. Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, then inspect Frame error renders."
     },
-    "error-state-isolated-render-classes": {
-      "severity": "warning",
-      "title": "Empty/error state loses shared typography and gap classes through isolated render",
-      "description": "src/shared.liquid invokes the empty_poem_state template through {% render %}, which does not inherit outer variables, so plaque_meta_class, plaque_title_class, plaque_author_class, half_h_title_class, vert_title_class, quad_title_class and gap classes are blank inside the template. Visibly the guidance/retry copy falls back to default serif body text under a sans heading in full and half views, the badge drops its label typography, spacing collapses, and Frame skips its dedicated type ramp.",
-      "fix": "Pass the shared class variables explicitly into the template at every call site in full.liquid, half_horizontal.liquid, half_vertical.liquid and quadrant.liquid, e.g. {% render \"empty_poem_state\", size: \"full\", is_not_found: is_not_found, plaque_meta_class: plaque_meta_class, plaque_title_class: plaque_title_class, plaque_author_class: plaque_author_class, half_h_title_class: half_h_title_class, vert_title_class: vert_title_class, quad_title_class: quad_title_class, view_gap_class: view_gap_class, half_h_gap_class: half_h_gap_class, quad_gap_class: quad_gap_class %}, keeping badge on label label--small lg:label--base/Frame label label--xlarge and copy on description lg:description--large/Frame description--xxlarge (Framework 3.4 classes only; no custom CSS or emojis). Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, then confirm sans-serif error typography and scaled Frame copy."
-    },
-    "compact-error-badge-clipped": {
-      "severity": "broken",
-      "title": "Compact portrait error badges clip or slice glyphs",
-      "description": "In portrait half_horizontal on og_png, og_bwry and amazon_kindle_2024, the NO MATCH and UNAVAILABLE labels are compressed inside the flex row and clip mid-word ('MATC', 'UNAVAI') with no ellipsis; in portrait half_vertical on og_png and og_bwry the NO MATCH badge height collapses so white lettering is sliced at top and bottom. Clipped glyphs break the error/open-state fallback.",
-      "fix": "Pass shared classes into {% render \"empty_poem_state\" %}, add no-shrink to the badge span (e.g. <span class=\"{{ plaque_meta_class }} label--inverted no-shrink\">) and replace the half_horizontal error flex--row with a centered column stack (flex flex--col flex--center portrait:flex--col text--center h--full w--full w--max-full w--min-0) with the passed gap/class variables, letting the text column carry w--min-0 so the badge keeps single-line width/height. Framework 3.4 classes only. Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets."
-    },
-    "compact-error-text-premature-clamp": {
-      "severity": "warning",
-      "title": "Compact portrait error guidance/retry copy truncated prematurely",
-      "description": "In portrait half_horizontal and half_vertical on narrow OG/BWRY and Kindle panels, the no-match guidance and unavailable retry copy are ellipsized ('increasi...', 'Try clearing the poet fi...', 'It will retry on th…') because data-clamp=\"2\"/\"3\" is applied unconditionally to the message spans even though ample vertical whitespace remains in the centered card.",
-      "fix": "In src/shared.liquid empty_poem_state relax the message clamps for compact views (e.g. data-clamp=\"3\" data-clamp-portrait=\"4\" on the half_horizontal message and data-clamp=\"5\" or no clamp on half_vertical) and pass the shared description classes into the render so the full copy wraps cleanly inside the existing h--full centered flex column while keeping w--full w--max-full w--min-0. Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets."
-    },
-    "error-half-horizontal-row-misaligned": {
-      "severity": "warning",
-      "title": "Half-horizontal error badge detached from centered heading and copy",
-      "description": "In half_horizontal on all devices and orientations for both empty_404 and unavailable_error, the error block uses flex--row: the NO MATCH/UNAVAILABLE badge sits far left at mid-height while the heading and guidance/retry copy are centered in the remaining column, producing an unbalanced composition with a visually disconnected badge.",
-      "fix": "Change the half_horizontal branch of empty_poem_state from flex flex--row to a centered column stack matching the full/half_vertical branches: flex flex--col flex--center portrait:flex--col text--center h--full w--full w--max-full w--min-0 with the passed gap/class variables, so badge, heading and message share one center axis at every width (Framework 3.4 classes only; no custom CSS). Verify with ./bin/trmnlp lint and ./bin/trmnlp test --report report tests/plugin_spec.rb, then inspect the half_horizontal error renders."
-    },
     "premature-title-ellipsis": {
       "severity": "warning",
       "title": "Long Whitman title truncated with ellipsis in compact views despite available space",
@@ -162,12 +138,6 @@
       "title": "Uneven verse line weights on OG/BWRY renders",
       "description": "On og_png and og_bwry, adjacent centered verse lines alternate between visibly heavier/bold-looking and lighter stroke weights because fractional small-text baselines snap unevenly during 1-bit rasterization (e.g. eight_lines_two_stanzas-og_png-portrait-quadrant lines 1/3 lighter than 2/4; twenty_lines-og_png-portrait-full lines alternating; similar alternation in other centered poems), rather than reflecting intended markup weights.",
       "fix": "In src/shared.liquid move OG verse stacks to integer-friendly text steps where line budgets allow, keep 1bit:text--black on small gray text, and apply data-pixel-perfect=\"true\" consistently to verse flex containers in src/full.liquid and src/half_vertical.liquid as well as half_horizontal.liquid and quadrant.liquid (Framework 3.4 supports data-pixel-perfect for crisp ePaper rendering). Re-render with ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, and confirm uniform per-line stroke weight in tests/images/*-og_png-*.png."
-    },
-    "og-compact-views-centered-verse": {
-      "severity": "warning",
-      "title": "Left-aligned verse renders centered in OG half_horizontal and quadrant views",
-      "description": "With text_alignment=left on og_png and og_bwry in both landscape and portrait, verse alignment is honored in full and half_vertical (left aligned) but the verse renders centered in half_horizontal and quadrant. v2, Frame and Kindle remain left-aligned in all four views.",
-      "fix": "Add {{ align_class }} (and flex--stretch where needed) to the inner verse flex container in src/half_horizontal.liquid and src/quadrant.liquid and apply {{ align_class }} directly on each line span so the left alignment reaches the text nodes at OG width; use Framework 3.4 classes only (no inline styles/custom CSS). Verify with ./bin/trmnlp lint, ./bin/trmnlp test --report report tests/plugin_spec.rb, npm run layout:report and npm run layout:sheets, then inspect left_aligned-og_png-* and left_aligned-og_bwry-* renders."
     },
     "kindle-full-underscaled-verse": {
       "severity": "warning",
@@ -184,11 +154,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty_404-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "1-bit OG landscape full centers the NO MATCH badge, heading, and two-line guidance cleanly with crisp title bar and Daily Poem/PoetryDB labels. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "empty_404-og_png-landscape-half_horizontal",
@@ -197,12 +165,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Landscape half_horizontal places the two-line NO MATCH badge beside the heading and complete guidance copy, with title bar spanning the 800×240 slot cleanly. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "empty_404-og_png-landscape-half_vertical",
@@ -211,11 +176,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty_404-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Landscape half_vertical centers the single-line NO MATCH badge, heading, and wrapped guidance copy in the tall card with title bar anchored below. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "empty_404-og_png-landscape-quadrant",
@@ -226,7 +189,7 @@
       "image": "tests/images/empty_404-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Landscape quadrant shows the intended compact NO MATCH badge and No Poems Found heading centered in the 400×240 card, omitting long guidance copy deliberately."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "empty_404-og_png-portrait-full",
@@ -235,11 +198,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty_404-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait full cleanly centers the NO MATCH badge, heading, and two-line guidance copy in the 480×800 panel with clear title bar. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "empty_404-og_png-portrait-half_horizontal",
@@ -248,14 +209,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-og_png-portrait-half_horizontal.png",
-      "status": "broken",
-      "issue_ids": [
-        "compact-error-badge-clipped",
-        "compact-error-text-premature-clamp",
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Portrait half_horizontal clips the wrapped NO MATCH badge at 'MATC' and truncates the guidance to 'increasi...' despite open whitespace below. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "empty_404-og_png-portrait-half_vertical",
@@ -264,13 +220,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty_404-og_png-portrait-half_vertical.png",
-      "status": "broken",
-      "issue_ids": [
-        "compact-error-badge-clipped",
-        "compact-error-text-premature-clamp",
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait half_vertical clips the NO MATCH lettering at the top and bottom of the collapsed badge and truncates the guidance to 'Try clearing the poet fi...'. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "empty_404-og_png-portrait-quadrant",
@@ -281,7 +233,7 @@
       "image": "tests/images/empty_404-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Portrait quadrant shows the compact NO MATCH badge and heading centered cleanly in the narrow 240×240 card with no overflow."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "empty_404-og_bwry-landscape-full",
@@ -290,11 +242,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty_404-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "4-bit BWRY landscape full centers the NO MATCH badge, heading, and two-line guidance cleanly with crisp title bar and Daily Poem/PoetryDB labels. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "empty_404-og_bwry-landscape-half_horizontal",
@@ -303,12 +253,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Landscape half_horizontal places the two-line NO MATCH badge beside the heading and complete guidance copy, with title bar spanning the 800×240 slot cleanly. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "empty_404-og_bwry-landscape-half_vertical",
@@ -317,11 +264,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty_404-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Landscape half_vertical centers the single-line NO MATCH badge, heading, and wrapped guidance copy in the tall card with title bar anchored below. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "empty_404-og_bwry-landscape-quadrant",
@@ -332,7 +277,7 @@
       "image": "tests/images/empty_404-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Landscape quadrant shows the intended compact NO MATCH badge and No Poems Found heading centered in the 400×240 card, omitting long guidance copy deliberately."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "empty_404-og_bwry-portrait-full",
@@ -341,11 +286,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty_404-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait full cleanly centers the NO MATCH badge, heading, and two-line guidance copy in the 480×800 panel with clear title bar. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "empty_404-og_bwry-portrait-half_horizontal",
@@ -354,14 +297,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-og_bwry-portrait-half_horizontal.png",
-      "status": "broken",
-      "issue_ids": [
-        "compact-error-badge-clipped",
-        "compact-error-text-premature-clamp",
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Portrait half_horizontal clips the wrapped NO MATCH badge at 'MATC' and truncates the guidance to 'increasi...' despite open whitespace below. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "empty_404-og_bwry-portrait-half_vertical",
@@ -370,13 +308,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty_404-og_bwry-portrait-half_vertical.png",
-      "status": "broken",
-      "issue_ids": [
-        "compact-error-badge-clipped",
-        "compact-error-text-premature-clamp",
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait half_vertical clips the NO MATCH lettering at the top and bottom of the collapsed badge and truncates the guidance to 'Try clearing the poet fi...'. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "empty_404-og_bwry-portrait-quadrant",
@@ -387,7 +321,7 @@
       "image": "tests/images/empty_404-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Portrait quadrant shows the compact NO MATCH badge and heading centered cleanly in the narrow 240×240 card with no overflow."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "empty_404-v2-landscape-full",
@@ -396,11 +330,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty_404-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "TRMNL X landscape full centers the inverted badge, heading, and single-line guidance with balanced spacing and crisp gray title bar. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Full landscape view on TRMNL X."
     },
     {
       "id": "empty_404-v2-landscape-half_horizontal",
@@ -409,12 +341,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Landscape half_horizontal keeps the single-line NO MATCH badge beside the centered heading and full guidance copy with no truncation. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Horizontal landscape view on TRMNL X."
     },
     {
       "id": "empty_404-v2-landscape-half_vertical",
@@ -423,11 +352,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty_404-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Landscape half_vertical centers the badge, heading, and full guidance copy in the tall card with comfortable margins. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Vertical landscape view on TRMNL X."
     },
     {
       "id": "empty_404-v2-landscape-quadrant",
@@ -438,7 +365,7 @@
       "image": "tests/images/empty_404-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Landscape quadrant presents the intended minimal NO MATCH badge and heading centered in the 520×390 card."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Quadrant landscape view on TRMNL X."
     },
     {
       "id": "empty_404-v2-portrait-full",
@@ -447,11 +374,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty_404-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "TRMNL X portrait full centers the badge, heading, and two-line guidance with ample whitespace and a clean title bar. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Full portrait view on TRMNL X."
     },
     {
       "id": "empty_404-v2-portrait-half_horizontal",
@@ -460,12 +385,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Portrait half_horizontal renders the two-line NO MATCH badge intact beside the heading and untruncated two-line guidance copy. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Horizontal portrait view on TRMNL X."
     },
     {
       "id": "empty_404-v2-portrait-half_vertical",
@@ -474,11 +396,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty_404-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait half_vertical fits the intact NO MATCH badge, heading, and complete wrapped guidance comfortably in the tall narrow card. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Vertical portrait view on TRMNL X."
     },
     {
       "id": "empty_404-v2-portrait-quadrant",
@@ -489,7 +409,7 @@
       "image": "tests/images/empty_404-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Portrait quadrant cleanly centers the minimal badge and heading in the 520×390 portrait slot."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Quadrant portrait view on TRMNL X."
     },
     {
       "id": "empty_404-frame-landscape-full",
@@ -500,10 +420,9 @@
       "image": "tests/images/empty_404-frame-landscape-full.png",
       "status": "warning",
       "issue_ids": [
-        "frame-empty-error-under-scaled",
-        "error-state-isolated-render-classes"
+        "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame landscape full renders the badge, heading, and guidance at near-OG pixel sizes, leaving the 2560px canvas visually empty and under-scaled. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
     },
     {
       "id": "empty_404-frame-landscape-half_horizontal",
@@ -514,11 +433,9 @@
       "image": "tests/images/empty_404-frame-landscape-half_horizontal.png",
       "status": "warning",
       "issue_ids": [
-        "frame-empty-error-under-scaled",
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
+        "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame landscape half_horizontal squeezes a tiny badge/heading/guidance cluster into the middle of the wide slot while title bar and whitespace dominate. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
     },
     {
       "id": "empty_404-frame-landscape-half_vertical",
@@ -529,10 +446,9 @@
       "image": "tests/images/empty_404-frame-landscape-half_vertical.png",
       "status": "warning",
       "issue_ids": [
-        "frame-empty-error-under-scaled",
-        "error-state-isolated-render-classes"
+        "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame landscape half_vertical centers the empty-state message at tiny scale inside the large dotted card with excess whitespace. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
     },
     {
       "id": "empty_404-frame-landscape-quadrant",
@@ -543,10 +459,9 @@
       "image": "tests/images/empty_404-frame-landscape-quadrant.png",
       "status": "warning",
       "issue_ids": [
-        "frame-empty-error-under-scaled",
-        "error-state-isolated-render-classes"
+        "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame landscape quadrant shows only the tiny NO MATCH badge and heading in the large quadrant slot, severely under-scaled for the 2560px canvas. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
     },
     {
       "id": "empty_404-frame-portrait-full",
@@ -557,10 +472,9 @@
       "image": "tests/images/empty_404-frame-portrait-full.png",
       "status": "warning",
       "issue_ids": [
-        "frame-empty-error-under-scaled",
-        "error-state-isolated-render-classes"
+        "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame portrait full renders the badge, heading, and guidance at near-OG pixel sizes, leaving the 2560px canvas visually empty and under-scaled. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
     },
     {
       "id": "empty_404-frame-portrait-half_horizontal",
@@ -571,11 +485,9 @@
       "image": "tests/images/empty_404-frame-portrait-half_horizontal.png",
       "status": "warning",
       "issue_ids": [
-        "frame-empty-error-under-scaled",
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
+        "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame portrait half_horizontal squeezes a tiny badge/heading/guidance cluster into the middle of the wide slot while title bar and whitespace dominate. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
     },
     {
       "id": "empty_404-frame-portrait-half_vertical",
@@ -586,10 +498,9 @@
       "image": "tests/images/empty_404-frame-portrait-half_vertical.png",
       "status": "warning",
       "issue_ids": [
-        "frame-empty-error-under-scaled",
-        "error-state-isolated-render-classes"
+        "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame portrait half_vertical centers the empty-state message at tiny scale inside the large dotted card with excess whitespace. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
     },
     {
       "id": "empty_404-frame-portrait-quadrant",
@@ -600,10 +511,9 @@
       "image": "tests/images/empty_404-frame-portrait-quadrant.png",
       "status": "warning",
       "issue_ids": [
-        "frame-empty-error-under-scaled",
-        "error-state-isolated-render-classes"
+        "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame portrait quadrant shows only the tiny NO MATCH badge and heading in the large quadrant slot, severely under-scaled for the 2560px canvas. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and guidance copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
     },
     {
       "id": "empty_404-amazon_kindle_2024-landscape-full",
@@ -612,11 +522,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/empty_404-amazon_kindle_2024-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Kindle landscape full centers the NO MATCH badge, heading, and two-line guidance with crisp contrast and balanced title bar. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Full landscape view on Amazon Kindle 2024."
     },
     {
       "id": "empty_404-amazon_kindle_2024-landscape-half_horizontal",
@@ -625,12 +533,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-amazon_kindle_2024-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Landscape half_horizontal shows an intact two-line NO MATCH badge, heading, and complete two-line guidance inside the framed card. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Horizontal landscape view on Amazon Kindle 2024."
     },
     {
       "id": "empty_404-amazon_kindle_2024-landscape-half_vertical",
@@ -639,11 +544,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/empty_404-amazon_kindle_2024-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Landscape half_vertical centers the badge, heading, and complete wrapped guidance in the tall card with clean spacing. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Vertical landscape view on Amazon Kindle 2024."
     },
     {
       "id": "empty_404-amazon_kindle_2024-landscape-quadrant",
@@ -654,7 +557,7 @@
       "image": "tests/images/empty_404-amazon_kindle_2024-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Landscape quadrant cleanly shows the intended compact NO MATCH badge and heading in the 400×240 card."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Quadrant landscape view on Amazon Kindle 2024."
     },
     {
       "id": "empty_404-amazon_kindle_2024-portrait-full",
@@ -663,11 +566,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/empty_404-amazon_kindle_2024-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Kindle portrait full centers the badge, heading, and two-line guidance nicely in the 840×1400 panel with crisp title bar. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Full portrait view on Amazon Kindle 2024."
     },
     {
       "id": "empty_404-amazon_kindle_2024-portrait-half_horizontal",
@@ -676,14 +577,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/empty_404-amazon_kindle_2024-portrait-half_horizontal.png",
-      "status": "broken",
-      "issue_ids": [
-        "compact-error-badge-clipped",
-        "compact-error-text-premature-clamp",
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Portrait half_horizontal clips the NO MATCH badge at 'MATC' and truncates the guidance to 'or increasi...' despite free vertical space. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state. Half-horizontal error badge sits detached left of the centered heading and copy."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Horizontal portrait view on Amazon Kindle 2024."
     },
     {
       "id": "empty_404-amazon_kindle_2024-portrait-half_vertical",
@@ -692,12 +588,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/empty_404-amazon_kindle_2024-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "compact-error-text-premature-clamp",
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait half_vertical keeps the badge intact but prematurely truncates the guidance to 'Try clearing the poet fi...' with empty space below. Guidance/retry copy falls back to serif default typography and shared label/gap classes are lost because render variables are not passed into empty_poem_state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Half Vertical portrait view on Amazon Kindle 2024."
     },
     {
       "id": "empty_404-amazon_kindle_2024-portrait-quadrant",
@@ -708,7 +601,7 @@
       "image": "tests/images/empty_404-amazon_kindle_2024-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Portrait quadrant shows the compact badge and heading centered cleanly in the narrow card with no overflow."
+      "assessment": "Centered NO MATCH badge, No Poems Found heading and full guidance copy render cleanly and consistently in the Quadrant portrait view on Amazon Kindle 2024."
     },
     {
       "id": "short_poem-og_png-landscape-full",
@@ -3678,11 +3571,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/unavailable_error-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Error badge, Poem Unavailable title, and retry copy are centered with no stale poem metadata, but the message falls back to default serif text unlike the sans poem views."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Full landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unavailable_error-og_png-landscape-half_horizontal",
@@ -3691,12 +3582,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Badge sits detached at the far left of the centered heading and serif retry copy, making the error row visibly unbalanced."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Horizontal landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unavailable_error-og_png-landscape-half_vertical",
@@ -3705,11 +3593,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Centered error stack fits the tall card cleanly with no metadata leak, though the retry message uses default serif styling."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Vertical landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unavailable_error-og_png-landscape-quadrant",
@@ -3720,7 +3606,7 @@
       "image": "tests/images/unavailable_error-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact quadrant shows a centered UNAVAILABLE badge and Poem Unavailable title with a clean PoetryDB footer and intentional compact omission of body copy."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Quadrant landscape view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unavailable_error-og_png-portrait-full",
@@ -3729,11 +3615,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/unavailable_error-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait error card centers badge, heading, and wrapped serif retry copy with balanced whitespace and no poem metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Full portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unavailable_error-og_png-portrait-half_horizontal",
@@ -3742,13 +3626,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-og_png-portrait-half_horizontal.png",
-      "status": "broken",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned",
-        "compact-error-badge-clipped"
-      ],
-      "assessment": "Badge is clipped mid-word to 'UNAVAI' and squeezed beside the centered heading and copy in a misaligned row, breaking the error state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Horizontal portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unavailable_error-og_png-portrait-half_vertical",
@@ -3757,12 +3637,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "compact-error-text-premature-clamp"
-      ],
-      "assessment": "Narrow card truncates the retry copy at 'It will retry on th…' despite ample empty height below, and the copy falls back to serif."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Vertical portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unavailable_error-og_png-portrait-quadrant",
@@ -3773,7 +3650,7 @@
       "image": "tests/images/unavailable_error-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Portrait quadrant renders a crisp centered badge and Poem Unavailable title inside the narrow card with a clean PoetryDB footer."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Quadrant portrait view on TRMNL OG (Monochrome)."
     },
     {
       "id": "unavailable_error-og_bwry-landscape-full",
@@ -3782,11 +3659,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/unavailable_error-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "BWRY error card centers the badge, heading, and retry copy without stale metadata, but the body falls back to default serif text."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Full landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unavailable_error-og_bwry-landscape-half_horizontal",
@@ -3795,12 +3670,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "BWRY badge floats detached at left of the centered heading and serif copy, leaving the half-horizontal error row misaligned."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Horizontal landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unavailable_error-og_bwry-landscape-half_vertical",
@@ -3809,11 +3681,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "BWRY half-vertical stack is centered and overflow-free, though the serif retry copy loses the sans typography scale."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Vertical landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unavailable_error-og_bwry-landscape-quadrant",
@@ -3824,7 +3694,7 @@
       "image": "tests/images/unavailable_error-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact BWRY quadrant shows a crisp centered badge and title with a clean PoetryDB footer."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Quadrant landscape view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unavailable_error-og_bwry-portrait-full",
@@ -3833,11 +3703,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/unavailable_error-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait BWRY error card centers badge, heading, and wrapped serif message cleanly with no metadata leakage."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Full portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unavailable_error-og_bwry-portrait-half_horizontal",
@@ -3846,13 +3714,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-og_bwry-portrait-half_horizontal.png",
-      "status": "broken",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned",
-        "compact-error-badge-clipped"
-      ],
-      "assessment": "BWRY badge clips to 'UNAVAI' mid-word next to the centered copy and heading, producing a broken misaligned error row."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Horizontal portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unavailable_error-og_bwry-portrait-half_vertical",
@@ -3861,12 +3725,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "compact-error-text-premature-clamp"
-      ],
-      "assessment": "BWRY narrow card clamps the serif retry copy to 'It will retry on th…' while unused vertical space remains below."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Vertical portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unavailable_error-og_bwry-portrait-quadrant",
@@ -3877,7 +3738,7 @@
       "image": "tests/images/unavailable_error-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Portrait BWRY quadrant centers UNAVAILABLE and Poem Unavailable cleanly in the narrow slot."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Quadrant portrait view on TRMNL OG Color (BWRY)."
     },
     {
       "id": "unavailable_error-v2-landscape-full",
@@ -3886,11 +3747,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/unavailable_error-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "1872×1404 error card centers badge, heading, and message with ample whitespace, but body copy uses default serif instead of sans description type."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Full landscape view on TRMNL X."
     },
     {
       "id": "unavailable_error-v2-landscape-half_horizontal",
@@ -3899,12 +3758,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Badge sits far left of the centered heading and serif retry line, creating a detached, unbalanced half-horizontal error composition."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Horizontal landscape view on TRMNL X."
     },
     {
       "id": "unavailable_error-v2-landscape-half_vertical",
@@ -3913,11 +3769,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Tall card centers badge, title, and wrapped serif retry copy with clean spacing and no metadata leak."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Vertical landscape view on TRMNL X."
     },
     {
       "id": "unavailable_error-v2-landscape-quadrant",
@@ -3928,7 +3782,7 @@
       "image": "tests/images/unavailable_error-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact quadrant displays a centered UNAVAILABLE badge and Poem Unavailable heading with a clean PoetryDB footer."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Quadrant landscape view on TRMNL X."
     },
     {
       "id": "unavailable_error-v2-portrait-full",
@@ -3937,11 +3791,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/unavailable_error-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait error card centers the badge, heading, and serif retry copy cleanly with balanced whitespace and no poem metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Full portrait view on TRMNL X."
     },
     {
       "id": "unavailable_error-v2-portrait-half_horizontal",
@@ -3950,12 +3802,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Badge is detached far left while the heading and serif copy sit offset right with a left-aligned 'refresh.' wrap, leaving the block unbalanced."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Horizontal portrait view on TRMNL X."
     },
     {
       "id": "unavailable_error-v2-portrait-half_vertical",
@@ -3964,11 +3813,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Narrow card fits the complete serif retry copy in two lines with no truncation, though typography falls back to serif."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Vertical portrait view on TRMNL X."
     },
     {
       "id": "unavailable_error-v2-portrait-quadrant",
@@ -3979,7 +3826,7 @@
       "image": "tests/images/unavailable_error-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Portrait v2 quadrant centers the badge and heading cleanly within the compact card."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Quadrant portrait view on TRMNL X."
     },
     {
       "id": "unavailable_error-frame-landscape-full",
@@ -3990,10 +3837,9 @@
       "image": "tests/images/unavailable_error-frame-landscape-full.png",
       "status": "warning",
       "issue_ids": [
-        "error-state-isolated-render-classes",
         "frame-empty-error-under-scaled"
       ],
-      "assessment": "Error block is tiny on 2560×1440 with serif body copy and vast empty whitespace around the small centered title."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
     },
     {
       "id": "unavailable_error-frame-landscape-half_horizontal",
@@ -4004,11 +3850,9 @@
       "image": "tests/images/unavailable_error-frame-landscape-half_horizontal.png",
       "status": "warning",
       "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned",
         "frame-empty-error-under-scaled"
       ],
-      "assessment": "Tiny badge sits detached left of the centered heading and serif copy with severe Frame under-scaling and a misaligned row."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
     },
     {
       "id": "unavailable_error-frame-landscape-half_vertical",
@@ -4019,10 +3863,9 @@
       "image": "tests/images/unavailable_error-frame-landscape-half_vertical.png",
       "status": "warning",
       "issue_ids": [
-        "error-state-isolated-render-classes",
         "frame-empty-error-under-scaled"
       ],
-      "assessment": "Error stack is microscopic relative to the full-height card, leaving excess whitespace and serif fallback typography."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
     },
     {
       "id": "unavailable_error-frame-landscape-quadrant",
@@ -4033,10 +3876,9 @@
       "image": "tests/images/unavailable_error-frame-landscape-quadrant.png",
       "status": "warning",
       "issue_ids": [
-        "error-state-isolated-render-classes",
         "frame-empty-error-under-scaled"
       ],
-      "assessment": "Frame quadrant renders a barely readable tiny UNAVAILABLE pill and heading inside the large card due to missing responsive classes."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 2560×1440 Frame canvas with excess whitespace."
     },
     {
       "id": "unavailable_error-frame-portrait-full",
@@ -4047,10 +3889,9 @@
       "image": "tests/images/unavailable_error-frame-portrait-full.png",
       "status": "warning",
       "issue_ids": [
-        "error-state-isolated-render-classes",
         "frame-empty-error-under-scaled"
       ],
-      "assessment": "Vertical Frame canvas shows a tiny centered error speck with tiny serif copy and huge unused whitespace."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
     },
     {
       "id": "unavailable_error-frame-portrait-half_horizontal",
@@ -4061,11 +3902,9 @@
       "image": "tests/images/unavailable_error-frame-portrait-half_horizontal.png",
       "status": "warning",
       "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned",
         "frame-empty-error-under-scaled"
       ],
-      "assessment": "Tiny badge is misaligned left of the centered heading and serif copy inside the under-scaled portrait half-horizontal panel."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
     },
     {
       "id": "unavailable_error-frame-portrait-half_vertical",
@@ -4076,10 +3915,9 @@
       "image": "tests/images/unavailable_error-frame-portrait-half_vertical.png",
       "status": "warning",
       "issue_ids": [
-        "error-state-isolated-render-classes",
         "frame-empty-error-under-scaled"
       ],
-      "assessment": "Tiny centered error block with serif copy sits in a very tall card dominated by empty space."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
     },
     {
       "id": "unavailable_error-frame-portrait-quadrant",
@@ -4090,10 +3928,9 @@
       "image": "tests/images/unavailable_error-frame-portrait-quadrant.png",
       "status": "warning",
       "issue_ids": [
-        "error-state-isolated-render-classes",
         "frame-empty-error-under-scaled"
       ],
-      "assessment": "Tiny pill and title sit in a large empty quadrant card, under-scaled for Frame and missing label/title classes."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and retry copy are consistent, but the error cluster renders small in the 1440×2560 Frame canvas with excess whitespace."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-landscape-full",
@@ -4102,11 +3939,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/unavailable_error-amazon_kindle_2024-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "1400×840 error card centers badge, heading, and retry copy cleanly with no metadata leak, though the body falls back to serif default text."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Full landscape view on Amazon Kindle 2024."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-landscape-half_horizontal",
@@ -4115,12 +3950,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-amazon_kindle_2024-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned"
-      ],
-      "assessment": "Badge sits detached at far left of the centered heading and serif copy, making the half-horizontal error row unbalanced."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Horizontal landscape view on Amazon Kindle 2024."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-landscape-half_vertical",
@@ -4129,11 +3961,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-amazon_kindle_2024-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Tall card centers the wrapped serif retry copy cleanly without truncation or metadata leakage."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Vertical landscape view on Amazon Kindle 2024."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-landscape-quadrant",
@@ -4144,7 +3974,7 @@
       "image": "tests/images/unavailable_error-amazon_kindle_2024-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Compact quadrant cleanly centers the UNAVAILABLE badge and Poem Unavailable heading above the PoetryDB footer."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Quadrant landscape view on Amazon Kindle 2024."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-portrait-full",
@@ -4153,11 +3983,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/unavailable_error-amazon_kindle_2024-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes"
-      ],
-      "assessment": "Portrait card centers badge, heading, and wrapped serif retry copy with balanced spacing and no stale metadata."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Full portrait view on Amazon Kindle 2024."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-portrait-half_horizontal",
@@ -4166,13 +3994,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/unavailable_error-amazon_kindle_2024-portrait-half_horizontal.png",
-      "status": "broken",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "error-half-horizontal-row-misaligned",
-        "compact-error-badge-clipped"
-      ],
-      "assessment": "Badge is clipped to 'UNAVAI' mid-word beside the centered heading and serif copy in a misaligned row, breaking the error state."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Horizontal portrait view on Amazon Kindle 2024."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-portrait-half_vertical",
@@ -4181,12 +4005,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/unavailable_error-amazon_kindle_2024-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "error-state-isolated-render-classes",
-        "compact-error-text-premature-clamp"
-      ],
-      "assessment": "Narrow card clamps the serif retry copy to 'It will retry on th…' even though plenty of vertical card space remains."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Half Vertical portrait view on Amazon Kindle 2024."
     },
     {
       "id": "unavailable_error-amazon_kindle_2024-portrait-quadrant",
@@ -4197,7 +4018,7 @@
       "image": "tests/images/unavailable_error-amazon_kindle_2024-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Portrait quadrant centers the badge and title crisply in the compact card."
+      "assessment": "Centered UNAVAILABLE badge, Poem Unavailable heading and full retry copy render cleanly and consistently in the Quadrant portrait view on Amazon Kindle 2024."
     },
     {
       "id": "unbreakable_word-og_png-landscape-full",
@@ -4705,11 +4526,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/left_aligned-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-compact-views-centered-verse"
-      ],
-      "assessment": "1-bit monochrome OG landscape half_horizontal centers the four Dickinson lines inside the right card instead of left-aligning them, contradicting text_alignment=left though all text is legible and overflow-free."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left in the Half Horizontal landscape view on TRMNL OG (Monochrome) with clean spacing and readable contrast."
     },
     {
       "id": "left_aligned-og_png-landscape-half_vertical",
@@ -4729,11 +4548,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/left_aligned-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-compact-views-centered-verse"
-      ],
-      "assessment": "1-bit monochrome OG landscape quadrant centers all four Dickinson lines under the quote mark despite text_alignment=left, with the Emily Dickinson pill and footer still legible and in bounds."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left in the Quadrant landscape view on TRMNL OG (Monochrome) with clean spacing and readable contrast."
     },
     {
       "id": "left_aligned-og_png-portrait-full",
@@ -4753,11 +4570,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/left_aligned-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-compact-views-centered-verse"
-      ],
-      "assessment": "1-bit monochrome OG portrait half_horizontal centers the four Dickinson lines inside the right card instead of left-aligning them, contradicting text_alignment=left though all text is legible and overflow-free."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left in the Half Horizontal portrait view on TRMNL OG (Monochrome) with clean spacing and readable contrast."
     },
     {
       "id": "left_aligned-og_png-portrait-half_vertical",
@@ -4777,11 +4592,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/left_aligned-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-compact-views-centered-verse"
-      ],
-      "assessment": "1-bit monochrome OG portrait quadrant centers all four Dickinson lines under the quote mark despite text_alignment=left, with the Emily Dickinson pill and footer still legible and in bounds."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left in the Quadrant portrait view on TRMNL OG (Monochrome) with clean spacing and readable contrast."
     },
     {
       "id": "left_aligned-og_bwry-landscape-full",
@@ -4801,11 +4614,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/left_aligned-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-compact-views-centered-verse"
-      ],
-      "assessment": "4-bit BWRY OG landscape half_horizontal centers the four Dickinson lines inside the right card instead of left-aligning them, contradicting text_alignment=left though all text is legible and overflow-free."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left in the Half Horizontal landscape view on TRMNL OG Color (BWRY) with clean spacing and readable contrast."
     },
     {
       "id": "left_aligned-og_bwry-landscape-half_vertical",
@@ -4825,11 +4636,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/left_aligned-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-compact-views-centered-verse"
-      ],
-      "assessment": "4-bit BWRY OG landscape quadrant centers all four Dickinson lines under the quote mark despite text_alignment=left, with the Emily Dickinson pill and footer still legible and in bounds."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left in the Quadrant landscape view on TRMNL OG Color (BWRY) with clean spacing and readable contrast."
     },
     {
       "id": "left_aligned-og_bwry-portrait-full",
@@ -4849,11 +4658,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/left_aligned-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-compact-views-centered-verse"
-      ],
-      "assessment": "4-bit BWRY OG portrait half_horizontal centers the four Dickinson lines inside the right card instead of left-aligning them, contradicting text_alignment=left though all text is legible and overflow-free."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left in the Half Horizontal portrait view on TRMNL OG Color (BWRY) with clean spacing and readable contrast."
     },
     {
       "id": "left_aligned-og_bwry-portrait-half_vertical",
@@ -4873,11 +4680,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/left_aligned-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og-compact-views-centered-verse"
-      ],
-      "assessment": "4-bit BWRY OG portrait quadrant centers all four Dickinson lines under the quote mark despite text_alignment=left, with the Emily Dickinson pill and footer still legible and in bounds."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Left-aligned Dickinson verse honors text_alignment=left in the Quadrant portrait view on TRMNL OG Color (BWRY) with clean spacing and readable contrast."
     },
     {
       "id": "left_aligned-v2-landscape-full",

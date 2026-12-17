@@ -397,29 +397,27 @@
 {% endif %}
 
 {% if size == 'full' %}
-<div class="flex flex--col flex--center gap--medium h--full text--center w--full w--max-full w--min-0">
-  <span class="{{ plaque_meta_class }} label--inverted">{{ err_badge }}</span>
+<div class="flex flex--col flex--center {{ view_gap_class }} h--full text--center w--full w--max-full w--min-0">
+  <span class="{{ plaque_meta_class }} label--inverted no-shrink">{{ err_badge }}</span>
   <span class="title {{ plaque_title_class }} w--full w--max-full w--min-0">{{ err_title }}</span>
-  <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="3">{{ err_msg }}</span>
+  <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="4">{{ err_msg }}</span>
 </div>
 {% elsif size == 'half_horizontal' %}
-<div class="flex flex--row flex--center {{ half_h_gap_class }} h--full w--full w--max-full w--min-0">
-  <span class="{{ plaque_meta_class }} label--inverted">{{ err_badge }}</span>
-  <div class="flex flex--col gap--xsmall w--min-0">
-    <span class="title {{ half_h_title_class }}">{{ err_title }}</span>
-    <span class="{{ plaque_author_class }}" data-clamp="2">{{ err_msg }}</span>
-  </div>
+<div class="flex flex--col flex--center {{ half_h_gap_class }} h--full text--center w--full w--max-full w--min-0">
+  <span class="{{ plaque_meta_class }} label--inverted no-shrink">{{ err_badge }}</span>
+  <span class="title {{ half_h_title_class }} w--full w--max-full w--min-0">{{ err_title }}</span>
+  <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="3" data-clamp-portrait="4">{{ err_msg }}</span>
 </div>
 {% elsif size == 'half_vertical' %}
 <div class="flex flex--col flex--center {{ view_gap_class }} h--full text--center w--full w--max-full w--min-0">
-  <span class="{{ plaque_meta_class }} label--inverted">{{ err_badge }}</span>
-  <span class="title {{ vert_title_class }}">{{ err_title }}</span>
-  <span class="{{ plaque_author_class }}" data-clamp="3">{{ err_msg }}</span>
+  <span class="{{ plaque_meta_class }} label--inverted no-shrink">{{ err_badge }}</span>
+  <span class="title {{ vert_title_class }} w--full w--max-full w--min-0">{{ err_title }}</span>
+  <span class="{{ plaque_author_class }} w--full w--max-full w--min-0" data-clamp="5">{{ err_msg }}</span>
 </div>
 {% else %}
 <div class="flex flex--col flex--center {{ quad_gap_class }} h--full text--center w--full w--max-full w--min-0">
-  <span class="{{ plaque_meta_class }} label--inverted">{{ err_badge }}</span>
-  <span class="title {{ quad_title_class }}" data-clamp="2">{{ err_title }}</span>
+  <span class="{{ plaque_meta_class }} label--inverted no-shrink">{{ err_badge }}</span>
+  <span class="title {{ quad_title_class }} w--full w--max-full w--min-0" data-clamp="2">{{ err_title }}</span>
 </div>
 {% endif %}
 {% endtemplate %}

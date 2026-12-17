@@ -13,11 +13,11 @@
       {{ poem_title }}
     </span>
     {% endif %}
-    <div class="flex flex--col {{ quad_verse_gap_class }} {{ quad_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
+    <div class="flex flex--col flex--stretch-x {{ align_class }} {{ quad_verse_gap_class }} {{ quad_verse_class }} w--full w--max-full w--min-0" data-pixel-perfect="true">
       {% for line in first_stanza_lines limit: quad_line_limit %}
         {% assign trimmed_line = line | strip %}
         {% if trimmed_line != "" %}
-          <span class="w--full w--max-full w--min-0">{{ line }}</span>
+          <span class="{{ align_class }} w--full w--max-full w--min-0">{{ line }}</span>
         {% endif %}
       {% endfor %}
     </div>
@@ -35,7 +35,7 @@
     </div>
   </div>
   {% else %}
-    {% render "empty_poem_state", size: "quadrant", is_not_found: is_not_found %}
+    {% render "empty_poem_state", size: "quadrant", is_not_found: is_not_found, plaque_meta_class: plaque_meta_class, plaque_title_class: plaque_title_class, plaque_author_class: plaque_author_class, half_h_title_class: half_h_title_class, vert_title_class: vert_title_class, quad_title_class: quad_title_class, view_gap_class: view_gap_class, half_h_gap_class: half_h_gap_class, quad_gap_class: quad_gap_class %}
   {% endif %}
 </div>
 
