@@ -8,27 +8,43 @@ RSpec.describe 'Daily Poem' do
   end
 
   let(:author_info_sample) do
-    [
-      {
-        'name' => 'Michael Drayton',
-        'born' => '1563',
-        'died' => '1631',
-        'nationality' => 'English',
-        'period' => 'English Renaissance',
-        'themes' => %w[love devotion poetry],
-        'forms' => ['Sonnet sequence'],
-        'poem_count' => 43,
-        'summary' => 'Michael Drayton was an English poet of the Elizabethan era.'
-      }
-    ]
+    {
+      'name' => 'Michael Drayton',
+      'lifespan' => '1563–1631',
+      'nationality' => 'English',
+      'period' => 'English Renaissance',
+      'themes' => %w[love devotion],
+      'forms' => ['Sonnet sequence'],
+      'poem_count' => 43,
+      'summary' => 'Michael Drayton was an English poet of the Elizabethan era.'
+    }
+  end
+
+  let(:gateway_sample) do
+    raw = sample_data.first
+    {
+      'has_data' => true,
+      'mode' => 'daily',
+      'date' => '2026-12-18',
+      'fallback_used' => false,
+      'poem' => {
+        'title' => raw['title'],
+        'author' => raw['author'],
+        'lines' => raw['lines'],
+        'linecount' => raw['linecount'].to_i,
+        'word_count' => raw['lines'].join(' ').split.size,
+        'stanza_count' => 1,
+        'stanzas' => [raw['lines']],
+        'first_stanza' => raw['lines'],
+        'longest_line_length' => raw['lines'].map(&:length).max
+      },
+      'author_info' => author_info_sample
+    }
   end
 
   let(:mocks) do
     {
-      'https://poetrydb.org/linecount,random/-8;1' => { json: sample_data },
-      'https://poetrydb.org/linecount,random/-14;1' => { json: sample_data },
-      'https://poetrydb.org/linecount,random/-20;1' => { json: sample_data },
-      'https://poetrydb.org/author/Michael%20Drayton/info' => { json: author_info_sample }
+      'https://api.trmnl.us/poetry/v1/poem' => { json: gateway_sample }
     }
   end
 
@@ -276,25 +292,36 @@ RSpec.describe 'Daily Poem' do
         id: 'no_author_info',
         label: 'Poem with no author biography',
         payload: {
-          'status' => 200,
-          'data' => [
-            {
-              'title' => 'Orphaned Verse',
-              'author' => 'A. Poet',
-              'linecount' => '4',
-              'lines' => [
-                'A poem with no biography,',
-                'Still finds its way to light,',
-                'No lifespan and no period,',
-                'Just lines to read at night.'
-              ]
-            }
-          ]
-        },
-        mocks: {
-          'https://poetrydb.org/author/A.%20Poet/info' => {
-            json: { 'status' => 404, 'reason' => 'Not found' }
-          }
+          'has_data' => true,
+          'mode' => 'daily',
+          'fallback_used' => false,
+          'poem' => {
+            'title' => 'Orphaned Verse',
+            'author' => 'A. Poet',
+            'linecount' => 4,
+            'word_count' => 20,
+            'stanza_count' => 1,
+            'longest_line_length' => 27,
+            'lines' => [
+              'A poem with no biography,',
+              'Still finds its way to light,',
+              'No lifespan and no period,',
+              'Just lines to read at night.'
+            ],
+            'stanzas' => [[
+              'A poem with no biography,',
+              'Still finds its way to light,',
+              'No lifespan and no period,',
+              'Just lines to read at night.'
+            ]],
+            'first_stanza' => [
+              'A poem with no biography,',
+              'Still finds its way to light,',
+              'No lifespan and no period,',
+              'Just lines to read at night.'
+            ]
+          },
+          'author_info' => nil
         },
         fields: {},
         expected_text: 'A poem with no biography,'
@@ -310,7 +337,9 @@ RSpec.describe 'Daily Poem' do
         id: 'unbreakable_word',
         label: 'Unbreakable long token',
         payload: {
-          'status' => 200,
+          'has_data' => true,
+          'mode' => 'daily',
+          'fallback_used' => false,
           'author_info' => {
             'name' => 'A. Poet',
             'lifespan' => '1800–1880',
@@ -318,17 +347,26 @@ RSpec.describe 'Daily Poem' do
             'period' => '19th century',
             'themes' => %w[language form]
           },
-          'data' => [
-            {
-              'title' => 'An Unbreakable Word',
-              'author' => 'A. Poet',
-              'linecount' => '2',
-              'lines' => [
-                'Pneumonoultramicroscopicsilicovolcanoconiosis',
-                'ends the line.'
-              ]
-            }
-          ]
+          'poem' => {
+            'title' => 'An Unbreakable Word',
+            'author' => 'A. Poet',
+            'linecount' => 2,
+            'word_count' => 4,
+            'stanza_count' => 1,
+            'longest_line_length' => 45,
+            'lines' => [
+              'Pneumonoultramic<wbr>roscopicsilicovo<wbr>lcanoconiosis',
+              'ends the line.'
+            ],
+            'stanzas' => [[
+              'Pneumonoultramic<wbr>roscopicsilicovo<wbr>lcanoconiosis',
+              'ends the line.'
+            ]],
+            'first_stanza' => [
+              'Pneumonoultramic<wbr>roscopicsilicovo<wbr>lcanoconiosis',
+              'ends the line.'
+            ]
+          }
         },
         fields: {},
         expected_text: 'Pneumonoultramicroscopicsilicovolcanoconiosis'
@@ -379,16 +417,13 @@ RSpec.describe 'Daily Poem' do
           %w[landscape portrait].each do |orientation|
             %w[full half_horizontal half_vertical quadrant].each do |view|
               it "renders on #{device} (#{orientation}, #{view})" do
-                vars = scenario[:payload] ? scenario[:payload] : { 'data' => sample_data }
+                vars = scenario[:payload] ? scenario[:payload] : gateway_sample
                 render_opts = {
                   view:,
                   device:,
                   orientation:,
                   variables: vars,
-                  custom_fields: custom_fields.merge(scenario[:fields]),
-                  mocks: {
-                    'https://poetrydb.org/author/Michael%20Drayton/info' => { json: author_info_sample }
-                  }.merge(scenario[:mocks] || {})
+                  custom_fields: custom_fields.merge(scenario[:fields])
                 }
                 render_opts[:palette] = 'color-6a' if device == 'frame'
                 screen = trmnl.render(**render_opts)
@@ -433,9 +468,8 @@ RSpec.describe 'Daily Poem' do
               device:,
               orientation:,
               text_scale: 'large',
-              variables: { 'data' => sample_data },
-              custom_fields:,
-              mocks: { 'https://poetrydb.org/author/Michael%20Drayton/info' => { json: author_info_sample } }
+              variables: gateway_sample,
+              custom_fields:
             }
             render_opts[:palette] = 'color-6a' if device == 'frame'
             screen = trmnl.render(**render_opts)

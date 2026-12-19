@@ -111,9 +111,9 @@
 {% endif %}
 
 {% comment %}
-  Fresh PoetryDB payloads do not always pass through transform.js in local
-  previews. Derive the first stanza and longest line in Liquid as a fallback so
-  the half and quadrant views can always show complete lines.
+  Raw PoetryDB payloads do not include precomputed stanza or line-length
+  fields (the gateway at api.trmnl.us/poetry/v1/poem provides them). Derive
+  them in Liquid as a fallback so compact views can always show complete lines.
 {% endcomment %}
 {% if has_poem %}
   {% if first_stanza_lines == nil or first_stanza_lines.size == 0 %}

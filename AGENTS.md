@@ -26,8 +26,7 @@ trmnl-poetry/
 │   ├── full.liquid               # Full screen view (800×480 OG / 1040×780 X)
 │   ├── half_horizontal.liquid    # Half horizontal view (800×240)
 │   ├── half_vertical.liquid      # Half vertical view (400×480)
-│   ├── quadrant.liquid           # Quadrant view (400×240)
-│   └── transform.js              # Node 24 serverless transform (poet info & stanza stats)
+│   └── quadrant.liquid           # Quadrant view (400×240)
 ├── docs/
 │   ├── layout-audit/
 │   │   ├── layout-render-assessments.json  # JSON source of truth for per-screenshot visual audit & findings
