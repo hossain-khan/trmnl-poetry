@@ -5,9 +5,9 @@ dark_mode: 'no'
 static_data: ''
 polling_verb: get
 framework_version: latest
-serverless_language: node
+serverless_language: ''
 refresh_interval_floor: ''
-polling_url: 'https://poetrydb.org/{% if author != blank %}author,{% endif %}linecount,random/{% if author != blank %}{{ author | strip | url_encode }};{% endif %}-{{ max_lines | default: 14 }};1'
+polling_url: 'https://api.trmnl.us/poetry/v1/poem?max_lines={{ max_lines | default: 14 }}&author={{ author | strip | url_encode }}&tz={{ trmnl.user.utc_offset }}'
 polling_headers:
 polling_body:
 id: 569377
